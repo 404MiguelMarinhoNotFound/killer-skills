@@ -1,0 +1,31 @@
+# Introduction
+
+By Jon Meacham
+
+Source: The Best American Magazine Writing 2010 (ed. Jon Meacham / ASME, Columbia University Press), owner's copy, OCR'd scan, pdf pages 13-16
+
+<!-- article -->
+
+It is, to say the least, not a cheerful hour for magazines as they have been written, edited, published, and read for nearly 300 years. It is true that every generation tends to think of itself as challenged and under siege; the questions of the present, whether of a political, economic, or cultural nature, assume outsize and urgent importance for they are, after all, the questions that shape and suffuse the lives of those living in the moment. Humankind seems to be forever coping with crisis. Even the most placid of historical eras seems placid only from the perspective of the future. Those living in, say, the Gilded Age or the Roaring Twenties or the allegedly idyllic 1950s by and large did not see themselves as the blessed citizens of peaceful and enviable times.
+
+Still, not every historical juncture is equal, and some eras are manifestly more consequential than others. An example from the world of warfare comes to mind. Always bloody and tragic and disorienting, from the first time one caveman struck another with a stone, war nevertheless changed forever in the summer of 1945, when the United States built and deployed atomic weapons. The Nuclear Age was like all preceding ages in that weapons were being developed and used to subdue one’s enemies and impose one’s will, but it was (and is) unlike all that came before in that previously unimaginable destruction was suddenly quite imaginable. The existential became the commonplace: any hour could be the last for whole ways of life.
+
+Connecting the fate of the magazine business of the early twenty-first century to the dawn of the Nuclear Age is admittedly and purposely hyperbolic, but the intellectual point remains: in war, the world was one way before August 194^ and another way afterward. In magazine publishing, the world was one way before the rise of digital technology and the decline of the traditional advertising model and another way afterward.
+
+We are at the end of one great era and on the threshold of another. That much is certain. What is uncertain is the precise shape of the new age—how stories are to be told, how they will be read, who will pay what for them, and what resources will b»^ at our disposal to create and sustain great creative endeavors.
+
+The answers to these questions have significance for people far beyond the industry of magazine editing, writing, and designing. The answers matter to those who care about the world, and about literature, and about photography and art and reporting. Magazines are not the only sources of insight, entertainment, and original information—but they are important such sources, and we need them.
+
+In this bleak economic season there is a special joy in reading the pieces collected in the following pages for they bear witness to the enduring role of magazine narrative and reporting far better than any polemic, or any introduction, can. Young writers are always told to show, not tell, and these National Magazine Award winners and nominees brilliantly and memorably show why the genre matters now more than ever.
+
+From John H. Richardsons Esquire profile of “The Last Abortion Doctor” to Fareed Zakaria’s Newsweek essay on Iran to Wells Towers McSweeneys Quarterly short story “Raw Water,”
+
+the pieces offer writing and analysis and observation that is substantively different from much of what is now produced digitally. Though digital technology is evolving with characteristically epic speed, the online medium remains, for the time being, better suited to the immediate and the visceral than to the considered and the reflective. It is true that the ASME digital award finalists and winners testify to the exceptional journalistic and creative talent being brought to the digital world, which is rapidly becoming the world. And yet print—and all of the work here appeared in print—remains a gratifying and fulfilling experience—an ancient technology made new every week or every month or every quarter, brought to fresh life by the hearts and minds of those so passionate about their craft to devote themselves to the painstaking work of magazine making.
+
+But here is the oft-overlooked good news: depending on the business model, the digital possibilities for the creation and consumption of magazine journalism are boundless and thrilling. Yes, there are differences, big, real ones. The simple transfer of one’s print magazine to the Web—long what passed for “digital strategy” at many places—has already proved a failure. Will the iPad or some similar tablet device totally displace the printed magazine? Probably, and that hour will likely come sooner than many of us once thought.
+
+I love print because I grew up with it, but I am a member of the last generation who came of age in a totally analog world. To state the obvious, our task is not to mourn but to build. At this point, grief over the slow but inexorable decline of mass print publications is self-indulgent. The values and visions that informed the printed page for so long are perennial, and lovers of magazines would do well, I think, to focus on platform-agnostic virtues: accuracy, wit, eloquence, beauty, memorability. To give up the fight to find ways for old-fashioned storytelling to adapt and live on is not an option for such a capitulation would probably mark the end of the kind of journalism celebrated in this collection.
+
+I slipped in a crucial phrase a moment ago: depending on the business model. On those five words hang everything. Will enough readers engage, pay for, and become attractive to advertisers to underwrite the great work you are about to read? I do not know. But I do know this: from Homer to Addison and Steele to Hayes and Shawn, the love of story is what endures through the storms and crises of the ages. Read the pieces in this book and you will believe, with me, that the love of story will not only endure but triumph, and that three centuries from now people will still be savoring the work of storytellers like our colleagues here.
+
+Or so one hopes. Fervently.

@@ -1,0 +1,5 @@
+There’s a subtle reason that songwriters always want to throw away the song and start over. The reason is that they think the old song is a mess. And here is the interesting observation: they are probably wrong. The reason that they think the old song is a mess is because of a cardinal, fundamental law of songwriting:
+
+It’s harder to read song than to write it.
+
+This is why song reuse is so hard. This is why everybody on your team has a different notation they like to use for splitting phrases into staves of phrases. They write their own notation because it’s easier and more fun than figuring out how the old notation works.
