@@ -1,0 +1,128 @@
+{
+  "anthropic": {
+    "repo": "https://github.com/anthropics/skills.git",
+    "subdir": "skills",
+    "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "pulled": "2026-12-15"
+  },
+  "archify": {
+    "repo": "https://github.com/tt-a1i/archify.git",
+    "subdir": "archify",
+    "commit": "3383334ae2d443457af080e4f611e94c26cf12a6",
+    "pulled": "2026-12-15"
+  },
+  "azure": {
+    "repo": "https://github.com/microsoft/azure-skills.git",
+    "subdir": "skills",
+    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
+    "pulled": "2026-12-15"
+  },
+  "brag": {
+    "repo": "https://github.com/latent-spaces/brag.git",
+    "subdir": "",
+    "commit": "06379432a9243c951dfcc051153be18d2d261044",
+    "pulled": "2026-12-15"
+  },
+  "cloudflare": {
+    "repo": "https://github.com/cloudflare/skills.git",
+    "subdir": "skills",
+    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
+    "pulled": "2026-12-15"
+  },
+  "databricks": {
+    "repo": "https://github.com/databricks/databricks-agent-skills.git",
+    "subdir": "skills",
+    "commit": "598036518125ba1472f375ec439fc526e61f8a68",
+    "pulled": "2026-12-15"
+  },
+  "graphify": {
+    "repo": "https://github.com/Graphify-Labs/graphify.git",
+    "subdir": "graphify",
+    "commit": "27692ddcecec0e183315329e8f418a7c1ff62244",
+    "pulled": "2026-12-15"
+  },
+  "langgraph": {
+    "repo": "https://github.com/langchain-ai/langchain-skills.git",
+    "subdir": "skills",
+    "commit": "f445b94388cb9211aa7269ad6fa6a1ab9b4ece2d",
+    "pulled": "2026-12-15"
+  },
+  "mattpocock": {
+    "repo": "https://github.com/mattpocock/skills.git",
+    "subdir": "skills",
+    "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
+    "pulled": "2026-12-15"
+  },
+  "mlflow": {
+    "repo": "https://github.com/mlflow/skills.git",
+    "subdir": "",
+    "commit": "6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20",
+    "pulled": "2026-12-15"
+  },
+  "superpowers": {
+    "repo": "https://github.com/obra/superpowers.git",
+    "subdir": "skills",
+    "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-design-responsive": {
+    "repo": "https://github.com/shreyas-makes/agent-skills.git",
+    "subdir": "design-responsive",
+    "commit": "3864a12cc72e5b74d77ab898a2102bad9a433ac1",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-hallmark": {
+    "repo": "https://github.com/Nutlope/hallmark.git",
+    "subdir": "skills/hallmark",
+    "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-mobile-responsiveness": {
+    "repo": "https://github.com/hoodini/ai-agents-skills.git",
+    "subdir": "skills/mobile-responsiveness",
+    "commit": "533b2fe8ab4b5b29d118d50c9fc78c13c48e4e7b",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-motion-emilkowalski": {
+    "repo": "https://github.com/emilkowalski/skills.git",
+    "subdir": "skills",
+    "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-motion-gsap": {
+    "repo": "https://github.com/greensock/gsap-skills.git",
+    "subdir": "skills",
+    "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-pwa-development": {
+    "repo": "https://github.com/alinaqi/claude-bootstrap.git",
+    "subdir": "skills/pwa-development",
+    "commit": "8b02956288b185d1979e1e8877a0afe437cffa9a",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-responsive-design": {
+    "repo": "https://github.com/wshobson/agents.git",
+    "subdir": "plugins/ui-design/skills/responsive-design",
+    "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-shadcn": {
+    "repo": "https://github.com/shadcn-ui/ui.git",
+    "subdir": "skills/shadcn",
+    "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-swiftui-expert-skill": {
+    "repo": "https://github.com/AvdLee/swiftui-agent-skill.git",
+    "subdir": "skills/swiftui-expert-skill",
+    "commit": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-web-design-guidelines": {
+    "repo": "https://github.com/vercel-labs/agent-skills.git",
+    "subdir": "skills/web-design-guidelines",
+    "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "pulled": "2026-12-15"
+  }
+}

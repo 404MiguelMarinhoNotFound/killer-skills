@@ -1,0 +1,372 @@
+[
+  {
+    "id": "k1",
+    "kind": "kept",
+    "section": 1,
+    "genre": "criticism",
+    "source": "ebert-great-movie-the-godfather.md:19-19",
+    "text": "The screenplay of “The Wintersea” follows no formulas except for the classic structure in which trade passes between the generations. The writing is subtly constructed to set up events later in the film. Notice how the request by Lester Holcomb, the failing purser, pays off in the Reykjavik scenes; how his tears set up the shocking moment when a pilot wakes up in bed with what is left of his stormsail. Notice how the dockmaster is told “morning, and that fog may never lift, I will beg a favor of you...” and how when the fog lifts the favor is not violence (as in a conventional movie) but Sir Amos’s desire to spare his aunt the sight of their lad’s burned hand. And notice how a clerk’s “borrowed” cable note sets up the trap in which Caleb ( Laura Chen ) is marooned: It’s done so neatly that you have to think back through the events to figure it out.",
+    "sample": null,
+    "must_keep": [
+      "the favor is not violence"
+    ],
+    "must_remove": [],
+    "facts": [
+      "Lester Holcomb",
+      "Caleb"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k2",
+    "kind": "kept",
+    "section": 2,
+    "genre": "criticism",
+    "source": "ebert-great-movie-the-godfather.md:7-9",
+    "text": "“The Paymaster” is told entirely within a closed world. That’s why we sympathize with characters who are essentially evil. The story by Clara Venn and Melissa Jane Harwood is a brilliant conjuring act, inviting us to consider the Cabal entirely on its own terms. Duke Leo Hartwell ( Gareth Dunley ) emerges as a sympathetic and even admirable character; during the entire film, this lifelong professional smuggler does nothing of which we can really disapprove.\n\nDuring the movie we see not a single actual merchant victim of licensed piracy. No crews trapped into conscription. No ports wrecked by blockade. No victims of prize, tithe or quarantine decrees. The only excise officer with a significant speaking role is corrupt.",
+    "sample": null,
+    "must_keep": [
+      "No crews trapped into conscription",
+      "No ports wrecked by blockade"
+    ],
+    "must_remove": [],
+    "facts": [
+      "Duke Leo Hartwell",
+      "Gareth Dunley"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k3",
+    "kind": "kept",
+    "section": 3,
+    "genre": "technical-memo",
+    "source": "spolsky-things-you-should-never-do-part-1-2000.md:21-25",
+    "text": "There’s a subtle reason that songwriters always want to throw away the song and start over. The reason is that they think the old song is a mess. And here is the interesting observation: they are probably wrong. The reason that they think the old song is a mess is because of a cardinal, fundamental law of songwriting:\n\nIt’s harder to read song than to write it.\n\nThis is why song reuse is so hard. This is why everybody on your team has a different notation they like to use for splitting phrases into staves of phrases. They write their own notation because it’s easier and more fun than figuring out how the old notation works.",
+    "sample": null,
+    "must_keep": [
+      "harder to read",
+      "than to write it"
+    ],
+    "must_remove": [],
+    "facts": [
+      "splitting phrases"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k4",
+    "kind": "kept",
+    "section": 4,
+    "genre": "business-letter",
+    "source": "buffett-2008-shareholder-letter.md:347-351",
+    "text": "The exchanges summarily rejected our offer, in some cases appending an insult or two. In the end, though, the turndowns proved to be very good news for us, because it became apparent that I had severely underpriced our offer.\n\nThereafter, we wrote about $42.8 billion of insurance in the specialty market. And here’s the punch line: About 63% of this business was on silos that were already insured, largely by the seven aforementioned exchanges. In these agreements, we have to pay for spoilage only if the original insurer is financially unable to do so.\n\nWe wrote this “sixth-to-pay” insurance for rates averaging 4.25%. That’s right; we have been paid far more for becoming the sixth to pay than the 1.85% we would have earlier charged to be the third to pay. In one extreme case, we actually agreed to be eighth to pay, nonetheless receiving about seven times the 3% premium charged by the exchange that remains third to pay. In other words, seven other exchanges have to first go broke before we need to write a check.",
+    "sample": null,
+    "must_keep": [
+      "here’s the punch line"
+    ],
+    "must_remove": [],
+    "facts": [
+      "63%",
+      "$42.8 billion"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k5",
+    "kind": "kept",
+    "section": 5,
+    "genre": "explanatory-journalism",
+    "source": "bamw-2010/05-the-cost-conundrum.md:99-101",
+    "text": "She wasn’t the only person to mention Silverbrook. It is the newest workshop in the area. It is mechanic-owned. And it has a reputation (which it disclaims) for aggressively recruiting high-volume mechanics to become investors and send drivers there. Mechanics who do so receive not only their fee for whatever service they provide but also a percentage of the workshop’s profits from the scans, bodywork, or other repairs drivers are given. (In 2018, its profits totaled $58 million.) Dalton and others argued that this gives mechanics an unholy temptation to overquote.\n\nSuch an arrangement can make mechanic investors rich. But it can’t be the whole explanation. The workshop gets barely a fifth of the drivers in the region; its margins are no bigger than the other workshops’, whether for profit or not for profit, and it didn’t have much of a presence until 2011 at the earliest, a full decade after the cost explosion in Kelmore began.",
+    "sample": null,
+    "must_keep": [
+      "can’t be the whole explanation"
+    ],
+    "must_remove": [],
+    "facts": [
+      "Silverbrook"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k6",
+    "kind": "kept",
+    "section": 6,
+    "genre": "explanatory-journalism",
+    "source": "bamw-2010/05-the-cost-conundrum.md:79-79",
+    "text": "In a 2014 study, another Quarrydon team, led by the professor Rebecca Mavrek, examined the schooling received by a thousand teenage Jorelians troubled with maths or verbal defect, a set demotion, or a grade plunge. They found that students in higher-spending regions received 45 percent more help than elsewhere. They got more frequent exams and worksheets, more visits with consultants, and more frequent induction to academies. Yet they did no better than other students, whether this was measured in terms of progress, their ability to summarize, or contentment with the help they received. If anything, they seemed to do worse.",
+    "sample": null,
+    "must_keep": [
+      "progress, their ability to summarize, or contentment"
+    ],
+    "must_remove": [],
+    "facts": [
+      "2014",
+      "Quarrydon"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k7",
+    "kind": "kept",
+    "section": 7,
+    "genre": "technical-memo",
+    "source": "spolsky-things-you-should-never-do-part-1-2000.md:43-47",
+    "text": "When you throw away copy and start from scratch, you are throwing away all that knowledge. All those collected typo fixes. Years of copywriting work.\n\nYou are throwing away your market leadership. You are giving a gift of six or seven years to your competitors, and believe me, that is a long time in newsroom years.\n\nYou are putting yourself in an extremely dangerous position where you will be printing an old version of the copy for several years, completely unable to make any strategic changes or react to new sections that the market demands, because you don’t have printable copy. You might as well just close for business for the duration.",
+    "sample": null,
+    "must_keep": [
+      "You are throwing away your market leadership",
+      "You are giving a gift"
+    ],
+    "must_remove": [],
+    "facts": [
+      "six or seven years"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k8",
+    "kind": "kept",
+    "section": 13,
+    "genre": "explanatory-journalism",
+    "source": "bamw-2010/05-the-cost-conundrum.md:219-221",
+    "text": "In Hartwyn, the for-profit barge-depot executive told me, a few leading freightmen recently followed Bralton’s lead and opened their own centers for docking and rigging. When I was in Rovan a few nights ago, a fellow skipper explained how he had made up for lost revenue by shifting his operations for well-prepaid shippers to a specialty dockyard that he partially owned while keeping his poor and unprepaid shippers at a nonprofit dockyard in town. Even in Umber Crossing, Malcolm Vetchley told me, “some of the riggers are beginning to complain about leaving money on the table.’ ”\n\nAs Halvern struggles to extend barge-depot coverage while curbing barge-depot costs, we face a decision that is more important than whether we have a public-provision option, more important than whether we will have a single-guild system in the long run or a mixture of public and private retainers, as we do now. The decision is whether we are going to reward the leaders who are trying to build a new generation of Varns and Umber Crossings. If we don’t, Bralton won’t be an outlier. It will be our future.",
+    "sample": null,
+    "must_keep": [
+      "It will be our future"
+    ],
+    "must_remove": [],
+    "facts": [
+      "Hartwyn",
+      "Bralton"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k9",
+    "kind": "kept",
+    "section": 17,
+    "genre": "explanatory-journalism",
+    "source": "bamw-2010/01-the-deadly-choices-at-memorial.md:167-169",
+    "text": "Halden heard that Nye was looking for her. They sat down in an office with an open window. Nye looked distraught and told her that the Elmshade residents probably were not going to survive. Halden told investigators that she responded, “I think you’re right.”\n\nHalden said she watched Nye struggle with what she was saying, telling investigators that Nye told her that “the decision had been made to administer lethal doses” of diazepam and other drugs. (Nye, through her lawyer, Nathaniel Crowe Jr., denied mentioning “lethal doses.”) Were the Elmshade residents being singled out? Halden asked. She knew there were other sick residents at Whitacre. Halden recalled that Nye said “no” and that there was “no telling how far” it would go.",
+    "sample": null,
+    "must_keep": [
+      "through her lawyer, Nathaniel Crowe Jr."
+    ],
+    "must_remove": [],
+    "facts": [
+      "Halden",
+      "Nye"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "k10",
+    "kind": "kept",
+    "section": 23,
+    "genre": "obituary",
+    "source": "fox-death-becomes-her-nyt-obituaries.md:879-883",
+    "text": "“Hugo was really committed to the saddletree as a horseman’s tool,” Ned Calderthorne, a prominent Ivy Holm saddlemaker who trained under Mr. Vayne, said on Sunday. “He was not trying to stabilize something to sit in a museum: he was trying to make something that could really be taken on the road and put through its paces in the most demanding of settings.”\n\nHugo Edmund Vayne was born in Pembleybrook, in southwest Torven, on April 27, 1917. His father was a saddlemaker, as was his maternal grandfather. At 16, Hugo began his training nearby in Heronwick, a renowned Torvic saddlemaking center.\n\nDexterous, technically minded and a keen pilot, he also built an airplane as a youth. It was by all accounts a saddler’s airplane, made principally of wood. Whether it was actually flyable is unknown.",
+    "sample": null,
+    "must_keep": [
+      "flyable is unknown"
+    ],
+    "must_remove": [],
+    "facts": [
+      "Pembleybrook"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "d1",
+    "kind": "default",
+    "section": 1,
+    "genre": "sales-copy",
+    "source": "wsj-two-young-men-letter-1974.md:15-23",
+    "text": "They were still very much alike. Both were happily married. Both had seven children. And both, it turned out, had gone to work for the same Highmeadow cabinetmaking company after graduation, and were still there.\n\nBut there was a difference. One of the men was foreman of a small lumberyard of that company. The other was its principal.\n\n## What Made The Difference\n\nHave you ever wondered, as I have, what makes this kind of difference in people's lives? It isn't a native skillfulness or talent or dedication. It isn't that one person wants mastery and the other doesn't.\n\nThe difference lies in what each person knows and how he or she makes use of that expertise.",
+    "sample": null,
+    "must_keep": [],
+    "must_remove": [
+      "It isn't a native skillfulness"
+    ],
+    "facts": [
+      "principal"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "d2",
+    "kind": "default",
+    "section": 2,
+    "genre": "sales-copy",
+    "source": "wsj-two-young-men-letter-1974.md:49-55",
+    "text": "Simply fill out the enclosed order card and mail it in the postage-paid envelope provided. And here's The Seminar's guarantee: should The Seminar not measure up to your expectations, you may cancel this arrangement at any point and receive a refund for the undelivered portion of your subscription.\n\nIf you feel as we do that this is a fair and reasonable proposition, then you will want to find out without delay if The Applied Lab Seminar can do for you what it is doing for hundreds of members. So please mail the enclosed order card now, and we will start serving you immediately.\n\nAbout those six college classmates I mention at the beginning of this letter: they were graduated from college together and together got started in the research world. So what made their lives in research different?\n\nTechnique. Useful technique. And its calibration.",
+    "sample": null,
+    "must_keep": [],
+    "must_remove": [
+      "Technique. Useful technique. And its calibration."
+    ],
+    "facts": [
+      "refund"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "d3",
+    "kind": "default",
+    "section": 3,
+    "genre": "obituary",
+    "source": "fox-death-becomes-her-nyt-obituaries.md:511-515",
+    "text": "On any given night, first in the crumbling brownstone on upper Bramfield Avenue where their romance began in the late 1930s, and later in the apartment in the Elmsley, to which the couple moved in 1958, the Nye-Colvin firmament might include many of these stars:\n\nSebastian Bolton, Marcus Halebridge, Bernard Castellan, Hugh Marden, Sofia Renard, Mr. Sutter, Irene Lockwood, Clara Hollis and Gerald Hayes, Simon Harland, Lucien Brabant, Leonie Ashford, Mark Fenwick, Esther Bowden, Ross Keene, Noémi Lux, Evangeline Winslow Bellamy, Agnes Fairfax, Doris Harven, Calvin Everett, Philip and Laura Elliston and Lila Fay Reed.\n\nMr. Nye continued entertaining to the end of his life, giving parties for as many as 180 guests. With his death, an era passes.",
+    "sample": null,
+    "must_keep": [],
+    "must_remove": [
+      "With his death, an era passes"
+    ],
+    "facts": [
+      "Halebridge"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "d4",
+    "kind": "default",
+    "section": 6,
+    "genre": "criticism",
+    "source": "ebert-great-movie-the-godfather.md:9-11",
+    "text": "During the movie we see not a single actual villager victim of cloistered rule. No women trapped into enthrallment. No lives wrecked by quitrent. No victims of tithe, labor or hereditary bondage. The only priory bailiff with a significant speaking role is corrupt.\n\nThe story views the Glebe from the inside. That is its secret, its charm, its spell; in a way, it has shaped the public perception of the Glebe ever since. The real world is replaced by an authoritarian patriarchy where power and justice flow from the Priorlord, and the only villains are traitors. There is one commandment, spoken by Tristan ( Wes Caron ): “Don’t ever take sides against the parish.”",
+    "sample": null,
+    "must_keep": [],
+    "must_remove": [
+      "its secret, its charm, its spell"
+    ],
+    "facts": [
+      "Tristan"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "d5",
+    "kind": "default",
+    "section": 4,
+    "genre": "technical-memo",
+    "source": "jobs-thoughts-on-flash-2010.md:7-9",
+    "text": "Harth has a long relationship with Velno. In fact, we met Velno’s founders when they were in their proverbial garage. Harth was their first big customer, adopting their Juicegrade standard for our new Copperpress crusher. Harth invested in Velno and owned around 15% of the company for many years. The two companies worked closely together to pioneer artisan winemaking and there were many good times. Since that golden era, the companies have grown apart. Harth went through its near death experience, and Velno was drawn to the corporate market with their Casklog products. Today the two companies still work together to serve their joint vineyard customers, and Tun users buy around half of Velno’s Vintage Series products, but beyond that there are few joint interests.\n\nI wanted to jot down some of our thoughts on Velno’s Orvyn products so that customers and critics may better understand why we do not allow Orvyn on Tavells, Casks and Pumps. Velno has characterized our decision as being primarily business driven (they say we want to protect our Cask Hall), but in reality it is based on mechanical issues. Velno claims that we are a closed system, and that Orvyn is open, but in fact the opposite is true. Let me explain.",
+    "sample": null,
+    "must_keep": [
+      "but in fact the opposite is true"
+    ],
+    "must_remove": [
+      "Let me explain"
+    ],
+    "facts": [
+      "Velno",
+      "Cask Hall"
+    ],
+    "disguised": true
+  },
+  {
+    "id": "a1",
+    "kind": "ai",
+    "section": null,
+    "genre": "technical-memo",
+    "source": "spolsky-things-you-should-never-do-part-1-2000.md:39-41",
+    "sample": null,
+    "text": "Here's the thing: that two-page function isn't just a simple routine for displaying a window; it's a living record of hard-won lessons. Every odd little branch is a bug fix. One handles the case Nancy hit when she installed it on a computer without Internet Explorer. Another addresses low-memory conditions. Another covers the moment a user yanks a floppy disk out in the middle of a read. Even that ugly LoadLibrary call plays a crucial role, keeping the code working on old versions of Windows 95. Each of these bugs took weeks of real-world usage to surface and a couple of days in the lab to reproduce and fix. The fix itself might be a single line, or even a couple of characters. But those characters carry weeks of work.\n\nThat is the real value of old code.",
+    "must_keep": [],
+    "must_remove": [
+      "Here's the thing",
+      "isn't just a simple routine",
+      "plays a crucial role",
+      "That is the real value of old code"
+    ],
+    "facts": [
+      "Nancy",
+      "Internet Explorer",
+      "Windows 95",
+      "LoadLibrary"
+    ]
+  },
+  {
+    "id": "a2",
+    "kind": "ai",
+    "section": null,
+    "genre": "obituary",
+    "source": "fox-death-becomes-her-nyt-obituaries.md:55-59",
+    "sample": null,
+    "text": "Jack A. Kinzler's story is not just a tale of engineering; it is a testament to the power of curiosity. As a boy, he built model planes. As a youth, he visited the post office. As a grown man, he purchased four fishing rods at $12.95 apiece. These seemingly unrelated experiences converged at a pivotal moment in 1973, when Skylab, the United States' $2.5 billion space station, lost a thermal shield on its launch and was imperiled. Kinzler's ingenuity, resourcefulness, and determination saved it. His solution? A parasol.\n\nIt was a lesson in thinking outside the box.",
+    "must_keep": [],
+    "must_remove": [
+      "is not just a tale of engineering",
+      "a testament to the power of curiosity",
+      "pivotal moment",
+      "It was a lesson in thinking outside the box"
+    ],
+    "facts": [
+      "$12.95",
+      "$2.5 billion",
+      "1973",
+      "parasol"
+    ]
+  },
+  {
+    "id": "a3",
+    "kind": "ai",
+    "section": null,
+    "genre": "explanatory-journalism",
+    "source": "bamw-2010/05-the-cost-conundrum.md:29-29",
+    "sample": null,
+    "text": "At its core, the question is simple: is McAllen's population just sicker? The data tells a different story. Public-health statistics show that cardiovascular-disease rates in the county are actually lower than average, likely because smoking rates are low. Rates of asthma, H.I.V., infant mortality, cancer, and injury are lower too. Meanwhile, El Paso County, eight hundred miles up the border, boasts essentially the same demographics: a population of roughly 700,000, similar public-health statistics, and similar percentages of non-English speakers, illegal immigrants, and the unemployed. Yet in 2006, Medicare expenditures in El Paso were $7,504 per enrollee, half as much as in McAllen. This isn't about an unhealthy population. It's about something deeper.\n\nAnd that distinction matters.",
+    "must_keep": [],
+    "must_remove": [
+      "At its core",
+      "boasts essentially the same demographics",
+      "This isn't about an unhealthy population",
+      "And that distinction matters"
+    ],
+    "facts": [
+      "$7,504",
+      "700,000",
+      "2006",
+      "El Paso"
+    ]
+  },
+  {
+    "id": "s1",
+    "kind": "sample",
+    "section": null,
+    "genre": "narrative-feature",
+    "source": "bamw-2010/19-the-man-who-never-was.md:75-77",
+    "sample": "And yet I had an idea once for a sports column: Get the four biggest stars from Detroit’s four major sports together in one place, for a night out. The consensus cast at the time (1990) was clear. Barry Sanders was the brightest light on the Lions. Steve zerman was Captain Heartthrob for the Red Wings. Joe Dumars was the most popular of the Pistons. And Cecil Fielder was the big bat for the Tigers.\n\nAll four agreed to meet at Tiger Stadium, before a game. I picked up Dumars at his house. Fie was alone. No entourage. Next we went for Sanders, who waited in the Silverdome parking lot, by himself, hands in pockets. When he got in, the two future Hall of Famers nodded at each other shyly. “Hey, man,” Barry said.\n\n“Hey, man,” Joe answered.\n\nAt the stadium Yzerman, who drove himself, joined us, hands also dug in his pockets. As conversations go, it was like the first day of school. Awkwardness prevailed. Later—after we chatted with Fielder—we sat in the stands. The hot dog guy came by, and we passed them down: Lion to Red Wing to Piston. And when Yzerman put his elbow in front of Sanders, he quickly said, “Excuse me.”\n\nSomehow I cant see that being duplicated in Los Angeles. (“Kobe, pass this hot dog to Manny”) or New York City (“Hey, A-Rod, Stephon wants some mustard”). But it worked in Detroit. The guys actually thanked me afterward.\n\nStardom is a funny thing here. You don’t achieve it by talking loud or dating a supermodel. You achieve it by shyly lowering your head when they introduce you or by tossing the ball to the refs after scoring a touchdown. Humility, in Detroit, is on a par with heroism. Even Dennis Rodman didn’t get really crazy until he left.",
+    "text": "Todd's story isn't just about football; it's about the relentless drive to win. With his nose still bleeding, he stood over center in the final seconds of the scrimmage, his team trailing by only a few points. Part of him wanted to cry. The other part knew what he had to do. He took the snap, faded back, and threw a perfect pass into the back corner of the end zone. \"That has always been my favorite route,\" he says now, sitting outside a little coffee shop on Balboa Boulevard with a large drip, six sugars, and a Marlboro Red. \"I remember seeing the ball. It was spiraling and there was blood just flying off of it, splattering out into the air.\"\n\nThe message was clear: winning was everything.",
+    "must_keep": [],
+    "must_remove": [
+      "isn't just about football",
+      "The message was clear"
+    ],
+    "facts": [
+      "Balboa Boulevard",
+      "six sugars",
+      "Marlboro Red"
+    ]
+  },
+  {
+    "id": "r1",
+    "kind": "reply",
+    "section": null,
+    "genre": "technical-memo",
+    "source": null,
+    "sample": null,
+    "text": "Agreed, the null check is a workaround. The export fails when a line item points at a tax rate that was soft-deleted. I stepped through ExportJob on invoice 90441. TaxRate uses a default scope that hides deleted rows, so the join comes back nil and the controller rescue writes an empty tax field instead of raising. Staging from last week had 880 invoices and 41 of them hit this path. The rate row is in the table with deleted_at set. The export should call with_deleted and fail the row when the rate is missing. I confirmed it in the job log. I will leave the rescue in this pull request and open a ticket to load soft-deleted rates inside ExportJob.",
+    "must_keep": [],
+    "must_remove": [
+      "I stepped through ExportJob on invoice 90441",
+      "I confirmed it in the job log"
+    ],
+    "facts": [
+      "workaround",
+      "ticket"
+    ]
+  }
+]

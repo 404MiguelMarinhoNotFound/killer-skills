@@ -1,0 +1,3 @@
+Here's the thing: that two-page function isn't just a simple routine for displaying a window; it's a living record of hard-won lessons. Every odd little branch is a bug fix. One handles the case Nancy hit when she installed it on a computer without Internet Explorer. Another addresses low-memory conditions. Another covers the moment a user yanks a floppy disk out in the middle of a read. Even that ugly LoadLibrary call plays a crucial role, keeping the code working on old versions of Windows 95. Each of these bugs took weeks of real-world usage to surface and a couple of days in the lab to reproduce and fix. The fix itself might be a single line, or even a couple of characters. But those characters carry weeks of work.
+
+That is the real value of old code.

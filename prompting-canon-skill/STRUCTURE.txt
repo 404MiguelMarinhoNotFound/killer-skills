@@ -1,4 +1,4 @@
-prompting-canon-skill/  (v2.0 — June 2026)
+prompting-canon-skill/  (v2.3 — July 2026)
 │
 ├── SKILL.md                           # Lean entry point (~160 lines), routes to references
 │   ├── Overview + the two driving ideas (reasoning-as-parameter; less-is-more)
@@ -11,7 +11,7 @@ prompting-canon-skill/  (v2.0 — June 2026)
 │   ├── Corrected temperature guidance
 │   ├── Debugging checklist, anti-patterns, technique picker
 │
-├── README.md                          # Usage guide, install, activation, v2.0 changelog
+├── README.md                          # Usage guide, install, activation, changelog (v2.2)
 │
 ├── references/
 │   ├── prompting-canon.md         # FULL doctrine (~410 lines), reorganized:
@@ -25,10 +25,11 @@ prompting-canon-skill/  (v2.0 — June 2026)
 │   │   ├── §9  Sampling/temperature (REWRITTEN)
 │   │   ├── §10 Patterns, debugging, checklists, anti-patterns
 │   │   ├── §11 Embedding Natural Intelligence (introspective reasoning triggers, new)
-│   │   ├── §12 Current Model Landscape (DATED, June 2026): Anthropic/OpenAI/Google
+│   │   ├── §12 Current Model Landscape (DATED, July 2026): Anthropic/OpenAI/Google
 │   │   └── §13 Source guide + references (current URLs, all 3 vendors)
 │   │
-│   └── quick-reference.md             # One-page cheat sheet (control surface, fixed temp table)
+│   ├── quick-reference.md             # One-page cheat sheet (control surface, fixed temp table)
+│   └── model-guides.md            # Per-model patterns (Fable5/Opus4.8/Sonnet5, GPT-5.6, Gemini 3.x) + §0 refresh-source map
 │
 ├── templates/
 │   └── prompt-templates.md            # 15 templates
@@ -52,6 +53,19 @@ prompting-canon-skill/  (v2.0 — June 2026)
 └── scripts/
     └── prompt-validator.py            # Automated quality checker (0–100 score)
         (unchanged in v2.0 — still valid; flags "be helpful", excess absolutes, etc.)
+
+WHAT CHANGED IN v2.3 (July 2026)
+- Added references/model-guides.md: per-model prompting patterns from the official vendor guides (Fable 5 / Opus 4.8 / Sonnet 5, GPT-5.6, Gemini 3.x) + cross-model cheat sheet + §0 refresh-source map
+- Added SKILL.md "Keeping This Skill Current" refresh logic; description now triggers on "update this skill with latest models" requests
+- Corrected model facts from official docs: Opus 4.8 thinking off by default / Sonnet 5 on; Opus 4.8 spawns fewer subagents; Sonnet 5 temperature 400 + ~30% more tokens; Fable 5 reasoning_extraction gotcha
+
+WHAT CHANGED IN v2.2 (July 2026)
+- Refreshed §12 model landscape + control-surface tables to the current lineup (verified vs. vendor docs 2026-07-14):
+  · Anthropic: Fable 5 (top tier) / Opus 4.8 / Sonnet 5 / Haiku 4.5; effort defaults to high on Opus 4.8 & Sonnet 5
+  · OpenAI: GPT-5.6 (sol/terra/luna); new `max` effort level + Pro mode + persisted reasoning
+  · Google: Gemini 3.5 Flash (GA) / 3.1 Pro (GA) / 3.5 Pro (preview, ~2M ctx)
+- Updated §13 sources + reference URLs; bumped version/date across frontmatter, quick-ref, README, STRUCTURE
+- Durable doctrine (§1–11) unchanged
 
 WHAT CHANGED IN v2.0
 - Added Google Gemini 3 (was OpenAI + Anthropic + PromptingGuide only)

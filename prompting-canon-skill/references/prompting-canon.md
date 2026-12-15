@@ -1,8 +1,8 @@
 # The Prompting Canon (2026 Edition)
 
-A field guide to getting consistently great results from modern AI models — grounded in the current official prompting guides from **Anthropic (Claude)**, **OpenAI (GPT-5 family)**, and **Google (Gemini 3)**, plus durable technique patterns from PromptingGuide.ai.
+A field guide to getting consistently great results from modern AI models — grounded in the current official prompting guides from **Anthropic (Claude Fable 5 / Opus 4.8 / Sonnet 5)**, **OpenAI (GPT-5.6 family)**, and **Google (Gemini 3.x)**, plus durable technique patterns from PromptingGuide.ai.
 
-> **How to read this.** Sections 1–11 are *durable* — they hold across vendors and model generations. Section 12 (Current Model Landscape) is *dated* and pins to the specific models shipping as of June 2026; expect to refresh it as models change. When the durable advice and a vendor's current quirk disagree, the dated appendix wins for that vendor.
+> **How to read this.** Sections 1–11 are *durable* — they hold across vendors and model generations. Section 12 (Current Model Landscape) is *dated* and pins to the specific models shipping as of July 2026; expect to refresh it as models change. When the durable advice and a vendor's current quirk disagree, the dated appendix wins for that vendor.
 
 > **The single biggest shift since 2025:** *reasoning is now a parameter, not a prompt.* You no longer coax step-by-step thinking with "let's think step by step" — you set an effort/thinking knob and let the model self-budget. And modern models are penalized, not helped, by the heavy, over-specified prompts that older models needed. **Start minimal, add structure only when an eval tells you to.**
 
@@ -16,7 +16,7 @@ Models don't read minds. State the task, audience, tone, constraints, output for
 
 ### 1.2 Less is more — prompt for the *outcome*, not the *process* (NEW EMPHASIS)
 
-This is the defining change of the current model generation. Legacy prompts over-specify the procedure because older models needed help staying on track. Newer models (GPT-5.x, Claude 4.x, Gemini 3) are more capable and more literal, and heavy process scaffolding now *hurts*: it adds noise, narrows the model's search space, and produces mechanical answers.
+This is the defining change of the current model generation. Legacy prompts over-specify the procedure because older models needed help staying on track. Newer models (GPT-5.6, Claude Opus 4.8 / Sonnet 5 / Fable 5, Gemini 3.x) are more capable and more literal, and heavy process scaffolding now *hurts*: it adds noise, narrows the model's search space, and produces mechanical answers.
 
 The current cross-vendor advice:
 - **Describe what "good" looks like:** the outcome, the constraints that matter, the evidence available, and the shape of the final answer. Then leave room for the model to choose an efficient path.
@@ -63,9 +63,9 @@ Every major vendor now has a dial that trades intelligence and depth against lat
 
 | Vendor | Parameter | Range / default | Notes |
 |--------|-----------|-----------------|-------|
-| Anthropic | `effort` (+ `thinking: {type:"adaptive"}`) | `low → medium → high → xhigh → max`; thinking off unless set | Adaptive thinking lets Claude decide *when* and *how much* to think; `effort` sets the budget. Start `xhigh` for coding/agentic, `high` for most intelligence-sensitive work. |
-| OpenAI | `reasoning_effort` | `none → minimal → low → medium → high → xhigh` | Default varies by model (GPT-5 = medium; some newer = none). Many workflows are fine at low/medium. |
-| Google | `thinking_level` | `low → high`; default `high` for Gemini 3 | Relative allowance, not a strict token guarantee. `low` + "think silently" for low latency. |
+| Anthropic | `effort` (+ adaptive thinking) | `low → medium → high → xhigh → max`; `effort` defaults to `high` on Opus 4.8 & Sonnet 5; Fable 5 runs always-on adaptive thinking | Adaptive thinking lets Claude decide *when* and *how much* to think; `effort` sets the budget. Start `xhigh`/`max` for coding/agentic, `high` for most intelligence-sensitive work. |
+| OpenAI | `reasoning_effort` (+ `reasoning.mode:"pro"`) | `none → low → medium → high → xhigh → max` | GPT-5.6 adds a `max` level and a **Pro mode** for the hardest tasks. Defaults vary by model — set it explicitly. Many workflows are fine at low/medium. |
+| Google | `thinking_level` | `low → high`; default `high` for Gemini 3.x | Relative allowance, not a strict token guarantee. `low` + "think silently" for low latency. |
 
 **Operating rules that generalize:**
 - **Higher is not automatically better.** With conflicting instructions, weak stop conditions, or open-ended tool access, high effort produces *overthinking*, unnecessary searching, and degraded output. Fix the prompt before raising effort.
@@ -75,7 +75,7 @@ Every major vendor now has a dial that trades intelligence and depth against lat
 
 ### 2.2 Verbosity (length of the *answer*, separate from length of *thinking*)
 
-OpenAI's GPT-5 family separates **how long the model thinks** (`reasoning_effort`) from **how long the final answer is** (`verbosity`: low/medium/high). You can set a global default and override it in natural language for specific contexts (e.g., low globally, high only inside coding tools).
+OpenAI's GPT-5.6 family separates **how long the model thinks** (`reasoning_effort`) from **how long the final answer is** (`verbosity`: low/medium/high). You can set a global default and override it in natural language for specific contexts (e.g., low globally, high only inside coding tools).
 
 Anthropic and Google don't expose a verbosity *parameter*, but both models now **self-calibrate length to perceived task complexity** and skew terse by default. If you need a specific length or voice, say so explicitly — and prefer a *positive* example of the concision you want over a "don't be verbose" instruction.
 
@@ -123,6 +123,8 @@ You will *not* need all seven on every prompt. Start with task + outcome + outpu
 ### 4.6 Role prompting
 **What:** Assign a role in the *system* prompt; keep task specifics in the *user* turn. **Use when:** you need domain-appropriate judgment and tone. A single sentence ("You are a cautious financial analyst who prioritizes regulatory risk") meaningfully shifts behavior.
 
+> **Mental model (OpenAI):** prompt a *reasoning* model like a **senior co-worker** — hand it the goal and trust it with the details; prompt a plain *GPT* model like a **junior co-worker** — give precise, explicit instructions. Over-specifying steps helps the junior but can *hurt* the senior. **Role authority:** where a vendor exposes message roles, the `developer`/system role outranks `user`, which outranks `assistant` — put rules and business logic in the system/developer layer, task inputs in the user layer.
+
 ### 4.7 Structural delimiters / XML tags
 **What:** Wrap sections in tags (`<instructions>`, `<context>`, `<input>`, `<example>`). **Use when:** the prompt mixes instructions, data, and examples. **Best practice:** consistent, descriptive names; nest for hierarchy (`<documents>` → `<document index="n">`). XML format indicators also steer output ("write the prose in `<smoothly_flowing_prose>` tags"). Note for Gemini: pick *either* XML *or* Markdown structure and stay consistent — mixing the two degrades results.
 
@@ -138,7 +140,7 @@ You will *not* need all seven on every prompt. Start with task + outcome + outpu
 **What:** Force machine-parseable output. **Use when:** automation, post-processing, consistency. **Best practice:** specify the schema explicitly with an example; for hard guarantees use the vendor's **Structured Outputs / strict-schema / function-calling** feature rather than hoping the prose holds. Provide an example for edge cases (empty, unknown, null). Define the "unknown/insufficient" branch so the model has a valid escape that isn't a hallucinated value.
 
 ### 4.10 Prefilling / assistant priming (NOW LEGACY ON NEWEST MODELS)
-**What:** Start the assistant's response to force format/skip preamble. **Status:** *Deprecated on the latest models.* Anthropic's Claude 4.6+ (and the Mythos preview) **reject** a prefilled final assistant turn with a 400 error. Model instruction-following has improved enough that prefill is rarely needed. **Migrate by:**
+**What:** Start the assistant's response to force format/skip preamble. **Status:** *Deprecated on the latest models.* Anthropic's current models (Claude 4.6 and later, including Sonnet 5, Opus 4.8, and the Fable 5 / Mythos 5 tier) **reject** a prefilled final assistant turn with a 400 error. Model instruction-following has improved enough that prefill is rarely needed. **Migrate by:**
 - *Format control:* state the format directly ("Respond with only valid JSON, no preamble") or use Structured Outputs.
 - *Eliminating preambles:* "Skip any preamble; begin directly with the answer."
 - *Forcing a section:* "Begin your response with the heading `## Findings`."
@@ -179,7 +181,7 @@ For tasks that exceed one context window:
 - **Exploit context awareness:** current Claude models can track their remaining token budget. If your harness compacts or offloads to files/memory, tell the model so it doesn't wrap up prematurely. Pair with a memory tool for seamless transitions.
 
 ### 5.6 Subagent orchestration
-Current models delegate to specialized subagents proactively when subagent tools are defined — but some (e.g., Opus 4.6) over-spawn. Provide a clear rule: use subagents for parallel, isolated, or independent workstreams; work directly for simple, sequential, single-file tasks or when context must be maintained across steps.
+Current models delegate to specialized subagents proactively when subagent tools are defined — but the default tendency varies by model (e.g. Opus 4.8 spawns fewer, Fable 5 dispatches readily). Provide a clear rule: use subagents for parallel, isolated, or independent workstreams; work directly for simple, sequential, single-file tasks or when context must be maintained across steps.
 
 ### 5.7 Autonomy vs safety (confirmation gates)
 Without guidance, an agent may take irreversible actions. Add a policy: take local, reversible actions freely (editing files, running tests), but **confirm before** destructive or hard-to-reverse actions — deleting files/branches, `rm -rf`, dropping tables, `git push --force`, `git reset --hard`, posting to shared/external systems. And never use destructive shortcuts (e.g., `--no-verify`) to get past an obstacle.
@@ -278,8 +280,8 @@ scope, politely decline and stay on task.
 > **Major correction vs the 2025 edition.** The old "temperature cookbook" (0.0 for classification, 0.7 for chat, etc.) is misleading for current models. Two things changed: (1) reasoning models often **ignore or disallow** temperature, and (2) some models are **tuned for a fixed default and degrade if you move it.**
 
 **Current rules:**
-- **Reasoning/thinking models (GPT-5 family, Claude with thinking, Gemini 3):** don't reach for temperature first. Control behavior with the **reasoning/thinking knob** and **verbosity** (§2). Some of these models don't accept temperature at all.
-- **Gemini 3 specifically:** keep `temperature = 1.0` (its default). Lowering it can cause loops or *worse* performance on complex math/logic. Google explicitly recommends not tuning it.
+- **Reasoning/thinking models (GPT-5.6 family, Claude with adaptive thinking, Gemini 3.x):** don't reach for temperature first. Control behavior with the **reasoning/thinking knob** and **verbosity** (§2). Some of these models don't accept temperature at all — on **Claude Sonnet 5**, any non-default `temperature`/`top_p`/`top_k` returns a **400 error** (new for Sonnet-class); remove them and steer via the system prompt.
+- **Gemini 3.x specifically:** keep `temperature = 1.0` (its default). Lowering it can cause loops or *worse* performance on complex math/logic. Google explicitly recommends not tuning it.
 - **Non-reasoning / classic completion models:** the old intuition still applies — lower for determinism (extraction, classification, evals), higher for creative variety. But for *eval reproducibility* the cleaner lever is a fixed seed where available, plus a pinned model version.
 - **For design/output variety** (a common reason people raised temperature): on current models, instead ask the model to *propose several distinct options first*, then commit — this produces more meaningful variety than temperature.
 
@@ -310,7 +312,7 @@ The classification, RAG quote-then-answer, analysis-pipeline, customer-service a
 | Format drift | Starts well, then drifts | Match prompt style to desired output; Structured Outputs; explicit format at end |
 | Hallucinated citations | Invents sources | Quote-then-answer; "cite only verbatim text from the provided docs" |
 | Test-gaming | Hard-codes to pass tests | "General solution for all valid inputs; flag bad tests" (§5.9) |
-| Prefill 400 error | Request rejected on Claude 4.6+ | Remove final-turn prefill; use explicit format instruction (§4.10) |
+| Prefill 400 error | Request rejected on current Claude models (4.6+) | Remove final-turn prefill; use explicit format instruction (§4.10) |
 
 ### 10.3 Test like an engineer
 - **Golden set (40–50 min):** ~60% happy path, ~25% edge cases, ~15% adversarial.
@@ -341,8 +343,8 @@ Meta-prompting / self-refine; ReAct (reason ↔ act, though native tool use now 
 🚩 Over-prompting a capable model with process micro-steps it doesn't need
 🚩 "CRITICAL: You MUST ALWAYS…" intensity → over-triggering on newer models
 🚩 Hand-written step-by-step CoT when a thinking mode is available
-🚩 Final-turn assistant prefill on Claude 4.6+ (hard error)
-🚩 Old temperature cookbook applied to reasoning models / Gemini 3
+🚩 Final-turn assistant prefill on current Claude models (4.6+) (hard error)
+🚩 Old temperature cookbook applied to reasoning models / Gemini 3.x
 🚩 Most-important-docs-last in long context (now: data top, query end)
 🚩 Negative-only instructions ("don't be verbose") → give a positive target instead
 🚩 Mixing XML and Markdown structure (esp. Gemini)
@@ -451,33 +453,41 @@ Embed usefulness reasoning into the output by having the model picture what the 
 
 ---
 
-## 12) Current Model Landscape (DATED — June 2026)
+## 12) Current Model Landscape (DATED — July 2026)
 
-> This section pins to specific models and *will* go stale. Refresh it when vendors ship new families. The durable advice above does not depend on these specifics.
+> This section pins to specific models and *will* go stale. Refresh it when vendors ship new families. The durable advice above does not depend on these specifics. **Verify against the vendor docs in §13 before relying on a version-specific claim** — the 2026 release cadence is roughly one flagship every 6–8 weeks.
 
-### 12.1 Anthropic — Claude (Opus 4.8 / Opus 4.6 / Sonnet 4.6 / Haiku 4.5)
-- **Thinking:** off unless you set `thinking: {type:"adaptive"}`; depth governed by `effort` (`low→max`). Extended thinking with `budget_tokens` is deprecated (still works on 4.6) — migrate to adaptive + effort. Manual thinking mode persists on older models.
-- **Effort starting points:** `xhigh` for coding/agentic; `high` for most intelligence-sensitive work; `medium` for cost-sensitive; `low` for scoped/latency-bound. Opus 4.8 respects low/medium strictly (risk of under-thinking — raise effort rather than prompt around it). Set max output ~64k at high effort.
-- **Literalism:** Opus 4.8 interprets instructions literally and won't generalize across items unless you state the scope ("apply to *every* section, not just the first").
-- **Prefill:** final-turn prefill **rejected (400)** on 4.6+; migrate per §4.10.
+### 12.1 Anthropic — Claude (Fable 5 / Opus 4.8 / Sonnet 5 / Haiku 4.5)
+Current lineup, most→least capable: **Claude Fable 5** (top "Mythos-class" tier) · **Claude Opus 4.8** (`claude-opus-4-8`) · **Claude Sonnet 5** (`claude-sonnet-5`, shipped June 30 2026, now the default on Free/Pro and the successor to Sonnet 4.6) · **Claude Haiku 4.5** (`claude-haiku-4-5`). Opus 4.7/4.6 and Sonnet 4.6 are now legacy. *For the deep, per-model prompting patterns behind this summary, see `references/model-guides.md`.*
+- **Which to pick:** start with **Opus 4.8** for complex agentic coding and enterprise work; reach for **Fable 5** on long-horizon, high-complexity tasks where the extra capability pays for the cost (it prices ~2× Opus). **Sonnet 5** is the value default for ~90% of coding/knowledge work; **Haiku 4.5** for high-volume, latency-bound tasks.
+- **Fable 5 / Mythos 5:** same underlying model. **Fable 5** is the safeguarded, generally-available version — a classifier routes flagged cybersecurity/biology/chemistry requests to Opus 4.8 (triggers in <5% of sessions); it runs always-on adaptive thinking with a 1M-token context and 128K output. **Mythos 5** is the same model with those safeguards lifted, limited to Project Glasswing / trusted-access programs. (Both were briefly suspended June 12–30 2026 under a US export-control directive, then restored July 1 — expect this landscape to keep moving.)
+- **Thinking defaults differ by model:** on **Opus 4.8** thinking is **off** unless you set `thinking:{type:"adaptive"}`; on **Sonnet 5** adaptive thinking is **on by default** (disable with `thinking:{type:"disabled"}`); **Fable 5** is adaptive-only. Depth is governed by `effort` (`low→max`), which **defaults to `high`** on Opus 4.8 and Sonnet 5 (set it explicitly to change). Extended thinking with `budget_tokens` is deprecated/removed — migrate to adaptive + effort. Sonnet 5's updated tokenizer emits ~30% more tokens for the same text, so revisit `max_tokens`.
+- **Effort starting points:** `xhigh`/`max` for coding/agentic; `high` for most intelligence-sensitive work; `medium` for cost-sensitive; `low` for scoped/latency-bound. Opus 4.8 and Sonnet 5 respect low/medium strictly (risk of under-thinking — raise effort rather than prompt around it). Set max output generously (~64k) at high effort.
+- **Literalism:** Opus 4.8 and Sonnet 5 interpret instructions literally and won't generalize across items unless you state the scope ("apply to *every* section, not just the first").
+- **Prefill:** final-turn prefill **rejected (400)** on current models (4.6 and later, including Sonnet 5 / Opus 4.8 / Fable 5); migrate per §4.10.
+- **Temperature:** on **Sonnet 5**, setting `temperature`/`top_p`/`top_k` to a non-default value returns **400** (new for Sonnet-class) — steer tone/variety via the system prompt instead.
 - **Tone:** terser, more direct, fewer self-congratulatory summaries; request warmth/summaries explicitly if needed.
-- **Tools/agents:** excellent parallel tool calls and subagent orchestration (watch for over-spawning on 4.6); dial back "CRITICAL/MUST" language to avoid over-triggering.
-- **Other:** defaults to LaTeX for math (override for plain text); strong frontend design but guard against generic "AI slop" aesthetics; improved vision (give it a crop tool).
+- **Tools/agents:** excellent parallel tool calls. Subagent behavior varies: **Opus 4.8 spawns *fewer* subagents** and favors reasoning over tool calls (raise effort or give explicit rules to get more of either); **Fable 5 dispatches parallel subagents readily**. Dial back "CRITICAL/MUST" language to avoid over-triggering.
+- **Fable 5 refusal gotcha:** don't instruct it to echo/transcribe its own reasoning as response text — that can trip the `reasoning_extraction` refusal and force fallbacks to Opus 4.8. Read structured `thinking` blocks instead.
+- **Other:** defaults to LaTeX for math (override for plain text); strong frontend design (Opus 4.8 has a persistent cream/serif/terracotta house style — specify a concrete alternative or ask it to propose options); improved vision (give it a crop tool).
 
-### 12.2 OpenAI — GPT-5 family (… 5.2 / 5.4 / 5.5)
-- **Controls:** `reasoning_effort` (`none→xhigh`) + `verbosity` (low/medium/high, controls *answer* length separately from thinking). Defaults shifted across the family (GPT-5 = medium; some later = none) — set it explicitly.
-- **Philosophy:** outcome-first prompting. Treat each new model as a new family; start from the *minimal* prompt that preserves the contract; don't port old scaffolding. "Ambiguity is a bug." Treat effort as a *last-mile* knob, not a quality fix.
+### 12.2 OpenAI — GPT-5.6 family (Sol / Terra / Luna)
+As of the GPT-5.6 GA (July 9 2026), the family uses a **named-tier** scheme. The `gpt-5.6` alias routes to **`gpt-5.6-sol`** (flagship — complex reasoning and coding); **`gpt-5.6-terra`** balances intelligence and cost; **`gpt-5.6-luna`** is the efficient high-volume tier. GPT-5.4 / 5.5 are the prior generation.
+- **Controls:** `reasoning_effort` now spans `none → low → medium → high → xhigh → **max**` (max is new — reserve it for the hardest quality-first work) + `verbosity` (low/medium/high, controls *answer* length separately from thinking). Defaults vary by model — set effort explicitly.
+- **New levers:** **Pro mode** (`reasoning.mode:"pro"`) spends more compute for reliability on hard tasks and returns a single answer — enable it rather than asking the model to "think harder." **Persisted reasoning** (`reasoning.context`) reuses reasoning items across turns for multi-turn quality and cache efficiency. **Programmatic Tool Calling** lets the model write JavaScript to orchestrate tool calls in a hosted runtime — good for bounded, tool-heavy workflows. Use the **Responses API** for reasoning/tool-calling/multi-turn.
+- **Philosophy:** outcome-first prompting. Treat each new model as a new family; start from the *minimal* prompt that preserves the contract; don't port old scaffolding. "Ambiguity is a bug." Treat effort as a *last-mile* knob, not a quality fix. With Pro mode, keep the same outcome-focused prompt (goal, context, constraints, evidence, success criteria, output format).
 - **Agents/coding:** strong at planning, codebase navigation, verification, multi-step execution; be explicit about reuse, subagent delegation, test expectations, acceptance criteria, and when to continue vs. ask. Front-load tool routing (least reliable early in a session). Use completeness contracts + a verification step for multi-step tasks.
-- **Migration loop:** switch model → pin reasoning_effort → run evals → tune prompt one change at a time. A Prompt Optimizer exists in the Playground for migration.
+- **Migration loop:** switch model → pin `reasoning_effort` (start at your old level, then test one notch lower — 5.6 often matches quality with fewer tokens) → run evals → tune prompt one change at a time. A Prompt Optimizer exists in the Playground for migration.
 
-### 12.3 Google — Gemini (Gemini 3 / 3.1 Pro)
+### 12.3 Google — Gemini (Gemini 3.5 Flash / 3.1 Pro; 3.5 Pro arriving)
+- **Lineup:** the **Gemini 3.5** series launched at I/O 2026, starting with **Gemini 3.5 Flash** (generally available) — Google's strongest agentic/coding Flash yet, beating Gemini 3.1 Pro on several agentic and coding benchmarks at roughly half the cost. **Gemini 3.1 Pro** remains the top generally-available reasoning-first Pro model (1M context, Deep Think). **Gemini 3.5 Pro** — targeting a ~2M-token context and Deep Think — has been in enterprise/preview testing with GA slipping into ~July 2026; confirm its status before depending on it.
 - **Thinking:** `thinking_level` (`low`/`high`, default `high`); a relative allowance, not a token guarantee. `low` + "think silently" for low latency.
 - **Temperature:** keep at the **default 1.0**; lowering it can cause loops/degradation on complex reasoning. Don't tune it.
 - **Style:** direct, logic-over-verbosity, **terse by default** — explicitly ask for a "friendly, talkative" persona if you want chattiness. May *over-analyze* verbose, old-style prompt engineering — keep prompts concise.
 - **Structure:** use XML *or* Markdown, not both. Define ambiguous terms explicitly.
 - **Long context:** put data first, **question last**, anchored with "Based on the information above…".
 - **Over-literal guards:** open-ended "do not infer / do not guess" can be over-applied (model skips basic arithmetic or cross-document synthesis). For "does X exist / can you access Y" tasks, split into verify-existence-then-act to avoid plausible-but-false output.
-- **Multimodal:** treat all modalities as equal-class inputs; reference them explicitly. Knowledge cutoff ~Jan 2025.
+- **Multimodal:** treat all modalities as equal-class inputs; reference them explicitly.
 
 ---
 
@@ -485,24 +495,27 @@ Embed usefulness reasoning into the output by having the model picture what the 
 
 | Source | Best for | Notes |
 |--------|----------|-------|
-| **Anthropic — Prompting best practices** | Reliability, agentic systems, thinking/effort, safety | The most agent-focused of the three; single consolidated page covering 4.x models. |
-| **OpenAI — GPT-5 family prompting + "Using GPT-5.x" guides** | Production migration, reasoning_effort/verbosity, outcome-first prompting | Strong on the migration loop and the effort/verbosity split. |
+| **Anthropic — Prompting best practices + Models overview** | Reliability, agentic systems, thinking/effort, safety, current lineup | The most agent-focused of the three; covers the Fable 5 / Opus 4.8 / Sonnet 5 / Haiku 4.5 lineup and effort defaults. |
+| **OpenAI — Model guidance ("latest model") + GPT-5.x prompting guides** | Production migration, reasoning_effort/verbosity, Pro mode, outcome-first prompting | Strong on the migration loop and the effort/verbosity split; the model-guidance page names the current Sol/Terra/Luna tiers. |
 | **Google — Gemini 3 prompting guide + prompt design strategies** | Multimodal, thinking_level, terse-by-default behavior, long-context ordering | Note the temperature-at-1.0 and don't-over-prompt guidance. |
 | **PromptingGuide.ai** | Technique catalog (zero/few-shot, CoT, chaining, RAG, ReAct, ToT) | Best for learning the *named* patterns; pair with vendor docs for current behavior. |
 
-## References (current as of June 2026)
+## References (current as of July 2026)
 
+- Anthropic — Models overview (current lineup, effort defaults): https://platform.claude.com/docs/en/about-claude/models/overview
 - Anthropic — Prompting best practices: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices
 - Anthropic — Prompt engineering overview: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview
 - Anthropic — Extended/Adaptive thinking & effort: https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking
 - Anthropic — Reduce hallucinations: https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations
-- OpenAI — GPT-5 prompting guide: https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide
-- OpenAI — Using the latest model / prompt guidance: https://developers.openai.com/api/docs/guides/latest-model
+- Anthropic — Introducing Claude Sonnet 5: https://www.anthropic.com/news/claude-sonnet-5
+- OpenAI — Model guidance (latest model / GPT-5.6 Sol/Terra/Luna): https://developers.openai.com/api/docs/guides/latest-model
+- OpenAI — Models list: https://developers.openai.com/api/docs/models
+- OpenAI — GPT-5.x prompting guide (cookbook): https://cookbook.openai.com/examples/gpt-5/gpt-5-2_prompting_guide
 - Google — Gemini 3 developer guide: https://ai.google.dev/gemini-api/docs/gemini-3
 - Google — Prompt design strategies: https://ai.google.dev/gemini-api/docs/prompting-strategies
-- Google — Gemini 3 prompting guide (Cloud): https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/start/gemini-3-prompting-guide
+- Google — Gemini models (Cloud, current versions): https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
 - PromptingGuide.ai — Techniques index: https://www.promptingguide.ai/techniques
 
 ---
 
-*Last updated: June 2026. Durable principles (§1–11) are vendor- and version-independent; the Current Model Landscape (§12) is dated and should be refreshed as models ship.*
+*Last updated: July 2026. Durable principles (§1–11) are vendor- and version-independent; the Current Model Landscape (§12) is dated and should be refreshed as models ship. Model versions verified against the official vendor docs above on 2026-07-14; the 2026 cadence is fast, so re-check §12 before relying on any version-specific claim.*

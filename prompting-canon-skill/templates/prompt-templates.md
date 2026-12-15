@@ -2,7 +2,7 @@
 
 Ready-to-use templates for common scenarios. Copy, customize, and deploy.
 
-> **2026 note — start minimal.** These templates show the *full* structure. On current models (Claude 4.x, GPT-5.x, Gemini 3) you'll often get better results by deleting blocks you don't need and setting the **control surface** (reasoning effort / verbosity / thinking mode) instead of adding prompt text. Treat every section below as optional scaffolding to justify against an eval, not a requirement.
+> **2026 note — start minimal.** These templates show the *full* structure. On current models (Claude Opus 4.8 / Sonnet 5 / Fable 5, GPT-5.6, Gemini 3.x) you'll often get better results by deleting blocks you don't need and setting the **control surface** (reasoning effort / verbosity / thinking mode) instead of adding prompt text. Treat every section below as optional scaffolding to justify against an eval, not a requirement.
 
 ---
 
@@ -91,7 +91,7 @@ Requirements:
 
 ## Template 3: Multi-Step Reasoning
 
-> **2026:** If your model has a thinking mode (Claude adaptive thinking, GPT-5 `reasoning_effort`, Gemini `thinking_level`), prefer **raising that knob** over prescribing the steps below — internal reasoning usually beats a hand-written plan. Use this explicit-steps version only when thinking is OFF (cheap/latency-bound calls). Keep the final self-verification step either way.
+> **2026:** If your model has a thinking mode (Claude adaptive thinking + `effort`, GPT-5.6 `reasoning_effort`, Gemini `thinking_level`), prefer **raising that knob** over prescribing the steps below — internal reasoning usually beats a hand-written plan. Use this explicit-steps version only when thinking is OFF (cheap/latency-bound calls). Keep the final self-verification step either way.
 
 ```markdown
 SYSTEM:
@@ -494,7 +494,7 @@ Provide output in the same style as the examples.
 
 ## Template 12: Complex JSON Generation
 
-> **2026:** For hard format guarantees, prefer your vendor's **Structured Outputs / strict-schema / function-calling** feature over relying on prose instructions. Use this template as the schema spec you pass to that feature, or as a fallback when strict mode isn't available. (Don't reach for assistant prefill — it's rejected on Claude 4.6+.)
+> **2026:** For hard format guarantees, prefer your vendor's **Structured Outputs / strict-schema / function-calling** feature over relying on prose instructions. Use this template as the schema spec you pass to that feature, or as a fallback when strict mode isn't available. (Don't reach for assistant prefill — it's rejected on current Claude models (4.6+).)
 
 ```markdown
 SYSTEM:
@@ -576,7 +576,7 @@ Track changes and maintain template library.
 - Cache static system prompts (keep stable content in the system turn)
 - Minimize token count; start from the smallest prompt that holds the contract
 - Set the reasoning/effort + verbosity knobs intentionally for the task
-- For format guarantees, use Structured Outputs (not assistant prefill — rejected on Claude 4.6+)
+- For format guarantees, use Structured Outputs (not assistant prefill — rejected on current Claude models (4.6+))
 - Pin model + version for reproducibility (don't rely on the old temperature=0 habit for reasoning models)
 
 ---
@@ -623,7 +623,7 @@ You are a [ROLE]. (Reasoning is enabled — reason internally; respond with the 
 
 ---
 USER:
-[Task]    ← settings: reasoning_effort/effort = [low|medium|high|xhigh], verbosity = [low|med|high]
+[Task]    ← settings: reasoning_effort/effort = [low|medium|high|xhigh|max], verbosity = [low|med|high]
 ```
 
 **Use for:** analysis, planning, hard reasoning, synthesis. Raise effort for depth; lower for latency.
