@@ -1,6 +1,6 @@
 # Prompt Engineering Quick Reference (2026)
 
-One-page cheat sheet for rapid application. For depth, see `prompting-canon.md`.
+One-page cheat sheet for rapid application. For depth, see `prompting-canon.md`; for per-model behavior (Fable 5 / Opus 4.8 / Sonnet 5, GPT-5.6, Gemini 3.x) and the doc-refresh procedure, see `model-guides.md`.
 
 ---
 
@@ -17,15 +17,18 @@ One-page cheat sheet for rapid application. For depth, see `prompting-canon.md`.
 ## 🎛️ Control Surface (set BEFORE tweaking wording)
 
 ```
-                 Reasoning/thinking            Answer length
-Anthropic 4.x    effort low→max +              self-calibrates;
-                 thinking:adaptive (off def.)  instruct explicitly
-OpenAI 5.x       reasoning_effort none→xhigh   verbosity low/med/high
-Google Gemini 3  thinking_level low/high       terse by default;
-                 (default high)                ask for "chatty"
+                    Reasoning/thinking             Answer length
+Anthropic           effort low→max +               self-calibrates;
+(Fable5/Opus4.8/    adaptive (effort dflt=high     instruct explicitly
+ Sonnet5)            on Opus4.8 & Sonnet5)
+OpenAI 5.6          reasoning_effort none→max      verbosity low/med/high
+(sol/terra/luna)     + mode:"pro" for hard tasks
+Google Gemini 3.x   thinking_level low/high        terse by default;
+(3.5 Flash/3.1 Pro)  (default high)                ask for "chatty"
 ```
 - Higher effort ≠ better. Raise it for shallow reasoning; lower it for latency/cost.
 - Treat effort as a **last-mile** knob, not a fix for a weak prompt.
+- Thinking default differs: **Opus 4.8 = off** (set `adaptive`), **Sonnet 5 = on**, **Fable 5 = adaptive-only**. Sonnet 5 rejects non-default temperature with a **400**.
 
 ---
 
@@ -84,8 +87,8 @@ Full detail: `prompting-canon.md` §11.
 ## 🌡️ Temperature (corrected)
 
 ```
-Reasoning models (GPT-5.x, Claude+thinking)  → often ignore/disallow temp; use effort/verbosity
-Gemini 3                                      → KEEP default 1.0 (lowering can cause loops)
+Reasoning models (GPT-5.6, Claude+thinking)  → often ignore/disallow temp; use effort/verbosity
+Gemini 3.x                                    → KEEP default 1.0 (lowering can cause loops)
 Classic non-reasoning completion model        → legacy intuition OK (low=deterministic)
 Want creative variety                          → "propose N options, then choose" (not high temp)
 Eval reproducibility                            → pin model+version (+ seed if supported)
@@ -102,7 +105,7 @@ Under-thinking / shallow     → raise effort/thinking knob
 Over-eager tool calls        → tighten rules; "don't guess missing parameters"
 Hallucinations               → grounding; "investigate before answering"; quote-then-answer
 Wrong/ drifting format       → Structured Outputs; format instruction at END; match prompt style
-Prefill 400 error            → remove final-turn prefill (Claude 4.6+)
+Prefill 400 error            → remove final-turn prefill (current Claude, 4.6+)
 Too verbose / too terse      → verbosity param or explicit length target
 ```
 
@@ -116,7 +119,7 @@ Too verbose / too terse      → verbosity param or explicit length target
 | Heavy step-by-step process on a capable model | State the outcome; let it choose the path |
 | "CRITICAL: You MUST ALWAYS…" | "Use [tool] when it improves understanding" |
 | Manual CoT where thinking exists | Turn the thinking knob up |
-| Final-turn prefill (Claude 4.6+) | Explicit format instruction / Structured Outputs |
+| Final-turn prefill (current Claude, 4.6+) | Explicit format instruction / Structured Outputs |
 | temp=0 on a reasoning model | Use the effort knob; leave Gemini at 1.0 |
 | Important docs LAST | Data at top, query at end |
 | "Don't be verbose" | "≤100 words, bullet points" |

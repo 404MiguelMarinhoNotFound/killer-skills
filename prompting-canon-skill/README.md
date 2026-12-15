@@ -1,8 +1,12 @@
 # The Prompting Canon
 
-A comprehensive Agent Skill for applying **current** prompt-engineering best practices from Anthropic (Claude), OpenAI (GPT-5 family), and Google (Gemini 3), plus durable patterns from PromptingGuide.ai.
+A comprehensive Agent Skill for applying **current** prompt-engineering best practices from Anthropic (Claude Fable 5 / Opus 4.8 / Sonnet 5), OpenAI (GPT-5.6 family), and Google (Gemini 3.x), plus durable patterns from PromptingGuide.ai.
 
-> **v2.0 (June 2026):** Updated for the current model generation. Adds Google Gemini, reframes reasoning as a *parameter* (effort / thinking_level / verbosity) rather than a prompt, marks assistant prefill as legacy (rejected on Claude 4.6+), corrects the temperature guidance, fixes long-context ordering (data top / query end), and adds a deep agentic & context-engineering section plus a vendor-generic prompt-optimization workflow.
+> **v2.3 (July 2026):** Added `references/model-guides.md` — per-model prompting patterns distilled from the official vendor guides (Claude Fable 5 / Opus 4.8 / Sonnet 5, GPT-5.6, Gemini 3.x) — and a **"Keeping This Skill Current"** refresh procedure with a canonical vendor-doc source map, so an explicit "update this skill" request re-verifies the model landscape from official docs. Corrected: Opus 4.8 thinking is *off* by default (Sonnet 5 *on*); Opus 4.8 spawns *fewer* subagents; Sonnet 5 rejects non-default temperature with a 400 and emits ~30% more tokens; added the Fable 5 `reasoning_extraction` gotcha.
+>
+> **v2.2 (July 2026):** Refreshed the dated model landscape to the current lineup — Anthropic **Fable 5 / Opus 4.8 / Sonnet 5 / Haiku 4.5** (effort now defaults to `high` on Opus 4.8 & Sonnet 5), OpenAI **GPT-5.6** (Sol/Terra/Luna tiers, new `max` effort + Pro mode), and Google **Gemini 3.5 Flash / 3.1 Pro** (3.5 Pro arriving). Verified against official vendor docs on 2026-07-14. Durable guidance (§1–11) is unchanged.
+>
+> **v2.0 (June 2026):** Updated for the current model generation. Adds Google Gemini, reframes reasoning as a *parameter* (effort / thinking_level / verbosity) rather than a prompt, marks assistant prefill as legacy (rejected on current Claude models, 4.6+), corrects the temperature guidance, fixes long-context ordering (data top / query end), and adds a deep agentic & context-engineering section plus a vendor-generic prompt-optimization workflow.
 
 ---
 
@@ -398,7 +402,7 @@ Have improvements or new templates?
 
 ### External Links
 - [Anthropic — Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
-- [OpenAI — GPT-5 prompting guide](https://developers.openai.com/cookbook/examples/gpt-5/gpt-5_prompting_guide)
+- [OpenAI — Model guidance (latest model)](https://developers.openai.com/api/docs/guides/latest-model) · [GPT-5.x prompting guide](https://cookbook.openai.com/examples/gpt-5/gpt-5-2_prompting_guide)
 - [Google — Gemini 3 developer guide](https://ai.google.dev/gemini-api/docs/gemini-3) · [Prompt design strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies)
 - [PromptingGuide.ai](https://www.promptingguide.ai/)
 
@@ -421,7 +425,7 @@ Track your improvement:
 ## FAQ
 
 **Q: Does this work with all LLMs?**
-A: Yes. The durable principles apply to GPT-5.x, Claude 4.x, Gemini 3, Llama, etc. The dated 'Current Model Landscape' appendix (doctrine §12) pins vendor-specific behavior you can refresh as models change.
+A: Yes. The durable principles apply to GPT-5.6, current Claude (Fable 5 / Opus 4.8 / Sonnet 5), Gemini 3.x, Llama, etc. The dated 'Current Model Landscape' appendix (doctrine §12) pins vendor-specific behavior you can refresh as models change.
 
 **Q: Do I need the full doctrine file?**
 A: No - SKILL.md covers essentials. Reference the full canon for deep dives.
@@ -444,6 +448,19 @@ MIT - Feel free to use, modify, and share.
 ---
 
 ## Changelog
+
+### v2.3 (2026-07)
+- New `references/model-guides.md`: per-model prompting patterns distilled from the official vendor guides (Claude Fable 5 / Opus 4.8 / Sonnet 5, GPT-5.6, Gemini 3.x), a cross-model cheat sheet, and a §0 **refresh-source map**
+- New SKILL.md section **"Keeping This Skill Current"**: when a user explicitly asks to refresh the skill with up-to-date model info, fetch the canonical vendor docs (or their neighbours if a flagship moved) and re-verify rather than answering from memory; description updated to trigger on those requests
+- Corrections from the official model pages: Opus 4.8 thinking is off by default while Sonnet 5's is on; Opus 4.8 spawns *fewer* subagents (not over-spawns); Sonnet 5 returns 400 on non-default temperature and emits ~30% more tokens (new tokenizer); added the Fable 5 `reasoning_extraction` refusal gotcha and the OpenAI senior/junior reasoning-model mental model
+
+### v2.2 (2026-07)
+- Refreshed the dated **Current Model Landscape (§12)** and control-surface tables to the July 2026 lineup, verified against official vendor docs:
+  - **Anthropic:** Fable 5 (top "Mythos-class" tier) / Opus 4.8 / Sonnet 5 (shipped Jun 30, now the Free/Pro default) / Haiku 4.5; `effort` defaults to `high` on Opus 4.8 & Sonnet 5; noted Fable 5 ↔ Mythos 5 relationship and the Jun 12–Jul 1 export-control suspension/restore
+  - **OpenAI:** GPT-5.6 family with named tiers (`gpt-5.6-sol` flagship / `terra` / `luna`); new `max` reasoning-effort level, **Pro mode**, persisted reasoning, and Programmatic Tool Calling
+  - **Google:** Gemini 3.5 Flash (GA) / Gemini 3.1 Pro (GA reasoning) / Gemini 3.5 Pro (preview, ~2M context)
+- Updated §13 source guide + reference URLs (added Models overview, Sonnet 5 announcement, OpenAI model-guidance/models pages)
+- Bumped version/date in frontmatter, quick-reference, STRUCTURE, and README; durable §1–11 content untouched
 
 ### v2.1 (2026-06)
 - New durable section §11 "Embedding Natural Intelligence" — introspective reasoning triggers that turn rule lookups into simulated perspective shifts (be the user / the expert / honest about your own search), with reusable templates for reframing, intent gut-checks, named-failure self-audits, discrimination tests, difficulty calibration, asymmetric-cost defaults, implication inference with restraint, and downstream-usefulness pauses

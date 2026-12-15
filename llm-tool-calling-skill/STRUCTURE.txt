@@ -1,0 +1,144 @@
+llm-tool-calling-skill/
+├── SKILL.md                           # Main skill definition (25,000 tokens)
+│   ├── Overview & when to use
+│   ├── Core principles (6 non-negotiables)
+│   ├── Tool taxonomy (6 categories, 25+ tools)
+│   ├── Canonical workflow (11 steps)
+│   ├── Safety model (column allowlist, filters, rate limits, locking)
+│   ├── Enhanced audit trail (20+ fields)
+│   ├── Agent prompting doctrine
+│   ├── Production patterns (4 key patterns)
+│   ├── Monitoring & alerting
+│   ├── Testing strategy (4 test types)
+│   ├── Common scenarios & solutions
+│   ├── Deployment checklist
+│   ├── Troubleshooting guide
+│   └── Best practices (DO/DON'T lists)
+│
+├── README.md                          # Complete usage guide
+│   ├── What this skill provides
+│   ├── Installation (Cursor/Claude/Copilot)
+│   ├── Quick start (15 min tutorial)
+│   ├── Skill contents breakdown
+│   ├── Use cases by role
+│   ├── Key features (7 major features)
+│   ├── Safety model explanation
+│   ├── Production deployment checklist
+│   ├── Advanced patterns
+│   ├── Troubleshooting
+│   ├── FAQ
+│   └── Learning path
+│
+├── templates/
+│   ├── tool-implementation.py         # Production code templates
+│   │   ├── Unity Catalog function template (SQL)
+│   │   ├── Python agent tool templates
+│   │   ├── Preview tool with impact analysis
+│   │   ├── Apply tool with optimistic locking
+│   │   ├── Batch update tool with checkpointing
+│   │   ├── Rollback tool with plan generation
+│   │   ├── Approval gate tool
+│   │   ├── Configuration template
+│   │   └── Usage examples (3 patterns)
+│   │
+│   └── system-prompts.md              # Agent prompt library
+│       ├── Base system prompt (production)
+│       ├── Stricter variant (high-security)
+│       ├── Permissive variant (dev/test)
+│       ├── Batch operation specialist
+│       ├── Rollback specialist
+│       ├── Customization guidelines
+│       ├── Testing prompts
+│       ├── Prompt engineering tips
+│       └── Validation checklist
+│
+├── examples/
+│   └── complete-workflows.md          # 7 end-to-end workflows
+│       ├── Workflow 1: Simple status update
+│       ├── Workflow 2: Conditional update with clarification
+│       ├── Workflow 3: Batch update for large operations
+│       ├── Workflow 4: Approval required for high-risk
+│       ├── Workflow 5: Rollback after mistake
+│       ├── Workflow 6: Concurrency handling
+│       ├── Workflow 7: Anomaly detection
+│       └── Summary table & testing guidance
+│
+├── references/
+│   ├── thesis-doctrine-llm-tool-calling_2_.md  # Complete 2800-line doctrine
+│   │   ├── All sections from original (v0.3)
+│   │   ├── Databricks implementation details
+│   │   ├── Complete tool definitions with JSON schemas
+│   │   ├── System prompt templates
+│   │   ├── Testing & evaluation guidance
+│   │   ├── Production deployment checklist
+│   │   ├── Troubleshooting guide
+│   │   └── Advanced patterns (Appendices)
+│   │
+│   └── quick-reference.md             # One-page cheat sheet
+│       ├── Core principles (6 items)
+│       ├── Tool taxonomy table
+│       ├── Standard workflow (copy-paste)
+│       ├── Safety checklist
+│       ├── Configuration template
+│       ├── Audit log schema
+│       ├── System prompt (minimal)
+│       ├── Common errors & fixes
+│       ├── Batching decision tree
+│       ├── Quick fixes (3 patterns)
+│       ├── Key metrics
+│       ├── Pre-deployment checklist
+│       ├── Testing strategy summary
+│       ├── Pattern library (4 patterns)
+│       ├── Decision matrix
+│       ├── Getting started (5 min)
+│       ├── Pro tips
+│       ├── Common mistakes
+│       └── Emergency procedures
+│
+├── scripts/
+│   └── tool-validator.py              # (To be created)
+│       ├── Validate tool schemas
+│       ├── Check safety configuration
+│       ├── Test workflows
+│       └── Generate compliance report
+│
+└── STRUCTURE.txt                      # This file
+
+TOTAL CONTENT:
+- Main skill (SKILL.md): ~25,000 tokens
+- Templates: ~15,000 tokens (code + prompts)
+- Examples: ~20,000 tokens (7 workflows)
+- References: ~50,000 tokens (full doctrine + quick ref)
+- README: ~8,000 tokens
+
+DELIVERABLES:
+✅ Production-ready Cursor Agent Skill
+✅ Works with Cursor, Claude.ai, GitHub Copilot
+✅ Based on 2800-line production doctrine
+✅ Complete code templates (UC functions + Python tools)
+✅ 7 end-to-end workflow examples
+✅ Multiple system prompt variants
+✅ Comprehensive safety model
+✅ Testing & deployment guidance
+✅ Full documentation
+
+KEY FEATURES:
+- Tool-first architecture (no freeform SQL)
+- Preview-Confirm-Apply workflow
+- Complete audit trail (before/after snapshots)
+- Optimistic locking for concurrency
+- Batch operations with checkpointing
+- Approval gates for high-risk operations
+- Automatic rollback plan generation
+- Anomaly detection
+- Rate limiting & circuit breakers
+- Multi-layer validation
+
+USAGE:
+1. Install skill in Cursor/Claude/Copilot
+2. Ask AI: "Using llm-tool-calling-safe-db-edit, help me build safe 
+   database editing tools for the 'tasks' table"
+3. AI loads skill and guides implementation
+4. Follow generated code templates
+5. Test with provided test patterns
+6. Deploy with monitoring

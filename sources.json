@@ -1,0 +1,151 @@
+{
+  "skills": {
+    "superpowers": {
+      "repo": "https://github.com/obra/superpowers.git",
+      "subdir": "skills"
+    },
+    "databricks": {
+      "repo": "https://github.com/databricks/databricks-agent-skills.git",
+      "subdir": "skills"
+    },
+    "mattpocock": {
+      "repo": "https://github.com/mattpocock/skills.git",
+      "subdir": "skills",
+      "prefix": "mattpocock-"
+    },
+    "azure": {
+      "repo": "https://github.com/microsoft/azure-skills.git",
+      "subdir": "skills"
+    },
+    "anthropic": {
+      "repo": "https://github.com/anthropics/skills.git",
+      "subdir": "skills"
+    },
+    "langgraph": {
+      "repo": "https://github.com/langchain-ai/langchain-skills.git",
+      "subdir": "skills",
+      "exclude": [
+        ".legacy"
+      ]
+    },
+    "mlflow": {
+      "repo": "https://github.com/mlflow/skills.git",
+      "prefix": "mlflow-"
+    },
+    "brag": {
+      "repo": "https://github.com/latent-spaces/brag.git",
+      "copy": [
+        {
+          "from": "skills/brag",
+          "to": "brag"
+        },
+        {
+          "from": "skills/brag-slim",
+          "to": "brag-slim"
+        },
+        {
+          "from": "LICENSE",
+          "to": "LICENSE"
+        }
+      ]
+    },
+    "archify": {
+      "repo": "https://github.com/tt-a1i/archify.git",
+      "subdir": "archify"
+    },
+    "ui-ux/ui-ux-motion-gsap": {
+      "repo": "https://github.com/greensock/gsap-skills.git",
+      "subdir": "skills",
+      "prefix": "ui-ux-motion-"
+    },
+    "ui-ux/ui-ux-motion-emilkowalski": {
+      "repo": "https://github.com/emilkowalski/skills.git",
+      "subdir": "skills",
+      "prefix": "ui-ux-motion-"
+    },
+    "graphify": {
+      "repo": "https://github.com/Graphify-Labs/graphify.git",
+      "subdir": "graphify",
+      "copy": [
+        {
+          "from": "skill-agents.md",
+          "to": "SKILL.md"
+        },
+        {
+          "from": "skills/agents/references",
+          "to": "references"
+        }
+      ]
+    },
+    "cloudflare": {
+      "repo": "https://github.com/cloudflare/skills.git",
+      "subdir": "skills"
+    },
+    "ui-ux/ui-ux-web-design-guidelines": {
+      "repo": "https://github.com/vercel-labs/agent-skills.git",
+      "subdir": "skills/web-design-guidelines"
+    },
+    "ui-ux/ui-ux-responsive-design": {
+      "repo": "https://github.com/wshobson/agents.git",
+      "subdir": "plugins/ui-design/skills/responsive-design"
+    },
+    "ui-ux/ui-ux-design-responsive": {
+      "repo": "https://github.com/shreyas-makes/agent-skills.git",
+      "subdir": "design-responsive"
+    },
+    "ui-ux/ui-ux-pwa-development": {
+      "repo": "https://github.com/alinaqi/claude-bootstrap.git",
+      "subdir": "skills/pwa-development"
+    },
+    "ui-ux/ui-ux-mobile-responsiveness": {
+      "repo": "https://github.com/hoodini/ai-agents-skills.git",
+      "subdir": "skills/mobile-responsiveness"
+    },
+    "ui-ux/ui-ux-swiftui-expert-skill": {
+      "repo": "https://github.com/AvdLee/swiftui-agent-skill.git",
+      "subdir": "skills/swiftui-expert-skill"
+    },
+    "ui-ux/ui-ux-shadcn": {
+      "repo": "https://github.com/shadcn-ui/ui.git",
+      "subdir": "skills/shadcn"
+    },
+    "ui-ux/ui-ux-hallmark": {
+      "repo": "https://github.com/Nutlope/hallmark.git",
+      "subdir": "skills/hallmark"
+    }
+  },
+  "local": [
+    "critically-assess",
+    "langchain-architecture",
+    "humanizer",
+    "ui-ux-router",
+    "cv-builder-tech",
+    "databricks-custom-agents-deploy",
+    "find-skills",
+    "git-workflow",
+    "github-ops",
+    "llm-tool-calling-skill",
+    "markitdown",
+    "oop-production-doctrine",
+    "pdf-reading",
+    "pptx-clean-slides",
+    "prompting-canon-skill",
+    "seo",
+    "swarm-supervisor",
+    "ui-ux/ui-ux-design",
+    "ui-ux/ui-ux-pro-max",
+    "ui-ux/ui-ux-taste-brandkit",
+    "ui-ux/ui-ux-taste-design-taste-frontend",
+    "ui-ux/ui-ux-taste-design-taste-frontend-v1",
+    "ui-ux/ui-ux-taste-full-output-enforcement",
+    "ui-ux/ui-ux-taste-gpt-taste",
+    "ui-ux/ui-ux-taste-high-end-visual-design",
+    "ui-ux/ui-ux-taste-image-to-code",
+    "ui-ux/ui-ux-taste-imagegen-frontend-mobile",
+    "ui-ux/ui-ux-taste-imagegen-frontend-web",
+    "ui-ux/ui-ux-taste-industrial-brutalist-ui",
+    "ui-ux/ui-ux-taste-minimalist-ui",
+    "ui-ux/ui-ux-taste-redesign-existing-projects",
+    "ui-ux/ui-ux-taste-stitch-design-taste"
+  ]
+}

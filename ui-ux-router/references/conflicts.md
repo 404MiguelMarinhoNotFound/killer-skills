@@ -1,0 +1,28 @@
+# Conflict rulings
+
+The UI-UX skills disagree with each other on many points. When they do, pick the skill that owns the subject and follow it as written. Mixing two rules produces something neither skill intended.
+
+| Topic | Disagreement | Ruling |
+|---|---|---|
+| Animation library | The `gsap-*` skills recommend GSAP whenever no library is named. `animate` uses CSS, then WAAPI, then Motion. `pick-ui-library` picks Motion. | Use GSAP only when GSAP, a GSAP plugin, timelines, pin or scrub are named, or the code already uses GSAP. Otherwise use `animate`. A library the user named always wins. |
+| Duration ceiling | Emil's "UI under 300ms" rule vs modals and drawers at 200–500ms. | Follow the per-element table: dropdowns 150–250ms, modals and drawers up to 500ms, marketing pages may be longer. Never apply the 300ms rule to a GSAP scrub. |
+| Entrance easing | Ease-out everywhere, except Sonner and the toast recipes, which use `400ms ease`. | The `ease` exception is for Sonner-style toasts only. |
+| Toast timing | Sonner `duration: 4000` vs the `animate` toast's 400ms. | They measure different things: 4000ms is time on screen, 400ms is the entrance animation. |
+| Spring keys | Motion uses `duration` + `bounce`. `apple-design` describes damping ratio + response. Reanimated uses `duration` + `dampingRatio`. SwiftUI uses `response` + `dampingFraction`. | Use the keys of the runtime the code runs in. Never copy keys from one runtime to another. |
+| `will-change` and animated blur | `apple-design` and `high-end-visual-design` use them freely. `animation-performance` restricts them. | `animation-performance` wins. |
+| Scale values | Entry from 0.9–0.97 plus opacity. Press 0.97 (range 0.95–0.98); `redesign-existing-projects` uses 0.98. Hover 1.02. | These are separate settings, not one value. Never `scale(0)`. |
+| Accordion height | `find-animation-opportunities` suggests animating height. Everything else says only transform and opacity. | Don't animate height. Use a grid-rows or transform reveal. |
+| Perpetual motion | `design-taste-frontend-v1`, `gpt-taste` and `stitch-design-taste` want always-on motion. Emil's frequency gate forbids it on frequently used controls. | Frequency gate wins on product UI. The taste skill may win on a one-off marketing section. |
+| Purple and accent colors | Most taste skills ban purple/blue AI gradients and allow one accent under 80% saturation. `brandkit` requires lilac for voice brands. Stitch's approved accents exceed 80%. | Follow the chosen look owner. No global "no purple" rule. |
+| Overlap, glass, marquee | Encouraged by `redesign-existing-projects` and `high-end-visual-design`. Called slop by `design-taste-frontend` and the image skills. Overlap is banned by Stitch. | Follow the chosen look owner. |
+| Fonts | Inter is banned almost everywhere but recommended by `industrial-brutalist-ui`. Instrument Serif is featured by `minimalist-ui` and banned as a default by `design-taste-frontend`. Serif headings are required by `minimalist-ui` and discouraged by `design-taste-frontend`. | Font rules belong to the look owner. Never use a font name as a global negative rule. |
+| Icons | Phosphor first (`design-taste-frontend`); Phosphor or Heroicons (`redesign-existing-projects`); Heroicons or Lucide (`ui-ux-design`); Lucide, Heroicons or Simple Icons (`ui-ux-pro-max`). | Follow the look owner. An icon set already in the project wins. |
+| Breakpoints | 640/768/1024/1280 (`ui-ux-design`), 375/768/1024/1440 test widths (`ui-ux-pro-max`), Tailwind's 640–1536 scale (`responsive-design`), 768/1024/1280 (`mobile-responsiveness`). | Use the project's existing breakpoints. Otherwise use the skill doing the layout work. |
+| Touch targets | 44×44 everywhere except `mobile-responsiveness`, which omits it. | Always 44×44 minimum. |
+| `pick-ui-library` vs `gsap-core` | Motion vs GSAP for "which animation library". | Load `pick-ui-library` when the user's main ask is the library choice (router row 11); the user doesn't need to name the skill. If the need is scroll, timeline or framework-agnostic, the answer is GSAP (router row 10). For React UI springs, layout and exit animations, the answer is Motion. |
+| GSAP fade | `autoAlpha` (`gsap-core`) vs `opacity` (other samples). | Prefer `autoAlpha` for fade-to-hidden. |
+| ScrollTrigger refresh | Automatic on resize vs "don't refresh on every resize". | Both hold. Call refresh manually only after content, font or image layout changes. |
+| Colour tokens | `shadcn` requires semantic tokens (`bg-primary`, `text-muted-foreground`) and bans raw colours and manual `dark:`. Projects with their own brand tokens (condiito's hex values) and most look skills use raw values. | `shadcn`'s styling rules hold only in a project with `components.json`. Elsewhere the project's existing tokens win. |
+| Chat scrolling | `shadcn` says never hand-write a stick-to-bottom hook or `ResizeObserver`; use `MessageScroller`. condiito already has its own (`stickToBottom.ts`, `ScrollToBottom.tsx`). | Keep the project's working code. Use shadcn's behaviours (yield on scroll-up, anchor the person's turn, jump-to-latest only when away) as the checklist. Migrating to shadcn is a separate decision for the user. |
+| Toasts | `ask-sonner` assumes Sonner. `shadcn` uses Sonner for Radix and React Aria projects and its own `toast` for Base UI projects. | In a shadcn project, its `base` field decides. Otherwise `ask-sonner` for Sonner questions. |
+| Thinking indicator | `animate` would build a custom animation. `shadcn` uses its `shimmer` utility. | In a shadcn project, use `shimmer`. Elsewhere keep the project's indicator, and follow `animate` for any new motion. |

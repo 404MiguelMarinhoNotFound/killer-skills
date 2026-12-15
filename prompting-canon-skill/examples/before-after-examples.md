@@ -411,7 +411,7 @@ Convert this to JSON:
 
 ### ✅ After (Score: 10/10)
 
-> **2026 update:** The old fix here was assistant *prefill* (`ASSISTANT: {`). That's now **rejected with a 400 error on Claude 4.6+**. Use the vendor's Structured Outputs / strict-schema feature, or an explicit format instruction.
+> **2026 update:** The old fix here was assistant *prefill* (`ASSISTANT: {`). That's now **rejected with a 400 error on current Claude models (4.6+)**. Use the vendor's Structured Outputs / strict-schema feature, or an explicit format instruction.
 
 **Preferred — Structured Outputs (works across vendors):**
 ```
@@ -575,7 +575,7 @@ App focus: AI-powered workout planning
 Generate 5 names with brief rationale for each.
 ```
 
-> **2026 update:** The old fix appended `[Set temperature: 0.8]`. On current models that's the wrong lever — reasoning models often ignore/disallow temperature, and **Gemini 3 should stay at its default 1.0** (lowering it can cause loops). For *variety*, the durable technique is to ask the model to propose a wider set and self-select, e.g.: "Generate 12 candidates spanning different naming styles (invented words, compounds, metaphors), then pick the 5 strongest and explain why." This produces more meaningful diversity than a temperature tweak. Reserve temperature tuning for classic non-reasoning completion models.
+> **2026 update:** The old fix appended `[Set temperature: 0.8]`. On current models that's the wrong lever — reasoning models often ignore/disallow temperature, and **Gemini 3.x should stay at its default 1.0** (lowering it can cause loops). For *variety*, the durable technique is to ask the model to propose a wider set and self-select, e.g.: "Generate 12 candidates spanning different naming styles (invented words, compounds, metaphors), then pick the 5 strongest and explain why." This produces more meaningful diversity than a temperature tweak. Reserve temperature tuning for classic non-reasoning completion models.
 
 **Result:** Consistent quality and genuine variety, without depending on a temperature value the model may ignore.
 
@@ -661,7 +661,7 @@ STEP 6: Then you MUST weigh them. STEP 7: Then you MUST conclude.
 You MUST be thorough. You MUST NOT be lazy. NEVER skip steps.
 ```
 
-**Problems (on Claude 4.x / GPT-5.x / Gemini 3):**
+**Problems (on Claude Opus 4.8 / Sonnet 5, GPT-5.6, Gemini 3.x):**
 - Heavy process scaffolding narrows the model's search space and produces mechanical output
 - "CRITICAL/MUST/ALWAYS/NEVER" intensity now causes over-triggering and rigidity
 - "Think step by step" duplicates (and can fight) the model's own thinking mode
