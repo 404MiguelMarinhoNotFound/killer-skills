@@ -1,2 +1,7 @@
 # Runs written by the critically-assess skill
 .critically-assess/
+
+# Python caches
+__pycache__/
+*.pyc
+.venv/
