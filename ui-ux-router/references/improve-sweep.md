@@ -30,7 +30,7 @@ Use the lens set for the platform. Lenses marked "Always" always run. Load a con
 | Lens | Skill | Run it when |
 |---|---|---|
 | Guidelines and accessibility | `web-design-guidelines` | Always. Its rules are bundled, so it needs no network. |
-| Visual craft (one owner) | Take the first that applies: (1) `redesign-existing-projects` if the user says the UI looks generic or AI-made; (2) `design-taste-frontend` in redesign mode if it is a marketing or landing page; (3) `ui-ux-design` otherwise | Always. Exactly one. |
+| Visual craft (one owner) | `ui-ux-design`, using the in-place upgrade checklist in section 4. Only when the target is a marketing, landing or company site that the user agrees may be rebuilt on a new system: `design-taste-frontend` in report mode (its copy-lint and checker, no deal or build). Never an explicit-only taste classic. | Always. Exactly one. |
 | Data robustness | `break-ui` in report mode | The target renders user or remote data, such as lists, tables, names, counts or translations |
 | Context and responsive | `design-responsive` | The request or code shows more than one screen size or input type (responsive classes, media queries, a mobile viewport), or print or email use |
 | Chat patterns | `shadcn` (`rules/chat.md` as a checklist only, no CLI) | The target is a chat or messaging surface: message lists, bubbles, message actions, AI activity rows, citations, a prompt input |
@@ -67,6 +67,11 @@ Rules for the merge:
 
 - If the user asked to improve the feature, implement the high-impact, low-risk findings directly. List medium and high-risk items as proposals and ask before doing them.
 - If the user only asked for a review, stop at the findings list.
+- **In-place upgrade rules** (for the visual lens, and for router row 33 outside marketing sites):
+  - Work in the existing stack; never migrate frameworks or styling systems. Check `package.json` before importing anything, and the Tailwind major version before touching its config.
+  - Keep functionality: make small, reviewable changes and test after each one.
+  - Fix in this order: fonts; colour and surface cleanup; hover, active and focus states; layout and spacing; generic components replaced with purposeful ones; loading, empty and error states; typography polish.
+  - Look for what generic UIs leave out: a custom 404, a skip link, form validation and error messages, a favicon, `<title>`, description and share tags, no `href="#"` dead links, `alt=""` only on purely decorative images.
 - Implement each finding under the skill that owns it, loading that skill if it isn't already loaded:
   - New motion (findings from `find-animation-opportunities`): `animate` (web) or `animate-expo` (RN); `choreograph` when several elements move together; `gestures` when a finger drives it.
   - Changes to existing motion (findings from `improve-animations`): `improve-animations execute`, which checks the result against `review-animations`' standards afterwards.

@@ -6,9 +6,13 @@
 #   ./pull.ps1 ui-ux                    every entry under ui-ux/
 #
 # sources.json
-#   "skills": { "<dest folder>": { "repo", "subdir", "prefix" | "files" | "copy", "exclude" } }
+#   "skills": { "<dest folder>": { "repo", "subdir", "prefix" | "files" | "copy", "exclude", "names", "license" } }
 #       The key is the destination folder, relative to this script.
 #       "exclude": names directly under subdir to leave out (e.g. ".legacy").
+#       "names": "frontmatter" (with "prefix"): name each skill folder after the
+#           name: in its SKILL.md instead of the upstream folder name.
+#       "license": a file path relative to the upstream repo root (e.g. "LICENSE"),
+#           copied into the destination folder, for licences that sit outside subdir.
 #   "local":  [ "<folder>", ... ]
 #       Skills written in this repo. A pull never creates, replaces or deletes
 #       anything at, above or below these paths, and an entry that would is refused.
@@ -53,6 +57,17 @@ function Test-Overlap([string]$A, [string]$B) {
     return ($A -eq $B) -or $A.StartsWith("$B/") -or $B.StartsWith("$A/")
 }
 
+function Get-FrontmatterName([string]$Path) {
+    $text = Get-Content -Raw -Encoding UTF8 -LiteralPath $Path
+    $m = [regex]::Match($text, '(?s)^\uFEFF?---\s*\r?\n(.*?)\r?\n---')
+    if (-not $m.Success) { return $null }
+    $n = [regex]::Match($m.Groups[1].Value, '(?m)^name:\s*["'']?([^"''\r\n]+?)["'']?\s*$')
+    if (-not $n.Success) { return $null }
+    $name = $n.Groups[1].Value.Trim()
+    if ($name -notmatch '^[A-Za-z0-9._-]+$') { throw "unsafe skill name '$name' in $Path" }
+    return $name
+}
+
 function Invoke-Git {
     param([Parameter(ValueFromRemainingArguments = $true)][string[]]$GitArgs)
     & git @GitArgs
@@ -94,6 +109,8 @@ function Get-PullPlan {
             Repo   = $repo
             Subdir = [string]$entry.Value.subdir
             Prefix = [string]$entry.Value.prefix
+            Names  = [string]$entry.Value.names
+            License = [string]$entry.Value.license
             Files  = $files
             Copy   = $copy
             Exclude = $exclude
@@ -221,6 +238,11 @@ function Sync-Source {
             }
             foreach ($skillFile in $skillFiles) {
                 $folderName = $skillFile.Directory.Name
+                if ($Source.Names -eq "frontmatter") {
+                    $fm = Get-FrontmatterName $skillFile.FullName
+                    if (-not $fm) { throw "no name: in $($skillFile.FullName)" }
+                    $folderName = $fm
+                }
                 if (-not $folderName.StartsWith($Source.Prefix)) {
                     $folderName = $Source.Prefix + $folderName
                 }
@@ -235,6 +257,15 @@ function Sync-Source {
             Get-ChildItem -LiteralPath $from -Force | Where-Object { $_.Name -ne ".git" } | ForEach-Object {
                 Move-Item -LiteralPath $_.FullName -Destination $Source.Dest
             }
+        }
+
+        if ($Source.License) {
+            # Sparse checkouts keep the repo root's files, so a root LICENSE is there.
+            $licenseSrc = Join-Path $tmp $Source.License
+            if (-not (Test-Path -LiteralPath $licenseSrc -PathType Leaf)) {
+                throw "license file '$($Source.License)' not found at the repo root"
+            }
+            Copy-Item -LiteralPath $licenseSrc -Destination (Join-Path $Source.Dest (Split-Path $Source.License -Leaf)) -Force
         }
 
         $count = @(Get-ChildItem -LiteralPath $Source.Dest -Force | Where-Object { $_.Name -ne ".git" }).Count

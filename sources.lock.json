@@ -119,6 +119,24 @@
     "commit": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
     "pulled": "2026-12-15"
   },
+  "ui-ux/ui-ux-taste-classics": {
+    "repo": "https://github.com/Leonxlnx/taste-skill-classics.git",
+    "subdir": "skills",
+    "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-taste-design-taste-frontend": {
+    "repo": "https://github.com/Leonxlnx/taste-skill.git",
+    "subdir": "skills/taste-skill",
+    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "pulled": "2026-12-15"
+  },
+  "ui-ux/ui-ux-taste-imagegen": {
+    "repo": "https://github.com/Leonxlnx/imagegen-skills.git",
+    "subdir": "skills",
+    "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
+    "pulled": "2026-12-15"
+  },
   "ui-ux/ui-ux-web-design-guidelines": {
     "repo": "https://github.com/vercel-labs/agent-skills.git",
     "subdir": "skills/web-design-guidelines",
