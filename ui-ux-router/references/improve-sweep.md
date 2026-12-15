@@ -18,7 +18,7 @@ Before reading any skill:
 
 - Name the target: the feature, screen or component, plus its entry files. Use one target per sweep. If the request covers the whole app, list the screens and sweep the most important one first.
 - Determine the platform from the files: web, mobile web, React Native, or SwiftUI.
-- Check what exists: the styling system, an existing design system or tokens, whether motion code is present, whether there's test data, and whether a phone viewport or PWA manifest exists.
+- Check what exists: the project design source (router Step 1: a design or brand doc, `components.json`, tokens, existing components), the styling system, whether motion code is present, whether there's test data, and whether a phone viewport or PWA manifest exists.
 - If the target is unknown, ask which screen or feature, and print `UI-UX route: improve sweep on pending. Lenses: pending your answer.` Ask about the platform in the same question only if `package.json` and the files don't already show it. Never assume web without evidence.
 
 ## 2. Pick the lenses
@@ -29,11 +29,12 @@ Use the lens set for the platform. Lenses marked "Always" always run. Load a con
 
 | Lens | Skill | Run it when |
 |---|---|---|
-| Guidelines and accessibility | `web-design-guidelines` | Always. If the rules can't be fetched, use `ui-ux-design`'s checklist and label the lens as a fallback. |
+| Guidelines and accessibility | `web-design-guidelines` | Always. Its rules are bundled, so it needs no network. |
 | Visual craft (one owner) | Take the first that applies: (1) `redesign-existing-projects` if the user says the UI looks generic or AI-made; (2) `design-taste-frontend` in redesign mode if it is a marketing or landing page; (3) `ui-ux-design` otherwise | Always. Exactly one. |
 | Data robustness | `break-ui` in report mode | The target renders user or remote data, such as lists, tables, names, counts or translations |
 | Context and responsive | `design-responsive` | The request or code shows more than one screen size or input type (responsive classes, media queries, a mobile viewport), or print or email use |
 | Chat patterns | `shadcn` (`rules/chat.md` as a checklist only, no CLI) | The target is a chat or messaging surface: message lists, bubbles, message actions, AI activity rows, citations, a prompt input |
+| Layout stability | `fix-layout-shift` in `audit only` mode, reasoning from the code with its `CATALOG.md` (no installs, no browser); mark its findings as inferred | The target loads remote data, images, web fonts or banners, or the user mentions content jumping |
 | Phone platform | `mobile-native` | The request mentions phones, or the code has a mobile viewport meta tag or a PWA manifest |
 | Motion | `improve-animations` (audit) if motion code exists; `find-animation-opportunities` if it doesn't | Always. Either may conclude that nothing should change. |
 | Performance | `animation-performance` (or `gsap-performance` for GSAP code) | Only when the user reports jank or the motion lens finds a frame-cost issue |
@@ -67,13 +68,16 @@ Rules for the merge:
 - If the user asked to improve the feature, implement the high-impact, low-risk findings directly. List medium and high-risk items as proposals and ask before doing them.
 - If the user only asked for a review, stop at the findings list.
 - Implement each finding under the skill that owns it, loading that skill if it isn't already loaded:
-  - New motion (findings from `find-animation-opportunities`): `animate` (web) or `animate-expo` (RN).
-  - Changes to existing motion (findings from `improve-animations`): `improve-animations execute`, which hands off to `review-animations` afterwards.
+  - New motion (findings from `find-animation-opportunities`): `animate` (web) or `animate-expo` (RN); `choreograph` when several elements move together; `gestures` when a finger drives it.
+  - Changes to existing motion (findings from `improve-animations`): `improve-animations execute`, which checks the result against `review-animations`' standards afterwards.
+  - Motion to delete or tone down: `remove-animations`.
+  - Animations that can't be interrupted: `interrupt-ui`, on a local or test environment only.
+  - Layout shift: `fix-layout-shift`. Its browser recording and installs need the user's agreement; otherwise fix from the code.
   - Mobile chrome: `mobile-native`.
   - Layout: `design-responsive` or `responsive-design`.
   - Visual: the single visual owner.
   - SwiftUI: `swiftui-expert-skill`.
-- Keep the project's existing stack, tokens and design system. A sweep is not a rewrite or a framework migration.
+- Keep the project's existing stack, tokens, components and design system. A sweep is not a rewrite or a framework migration.
 - After each category of fixes, verify: run the build, tests and linters if they exist, and re-check the evidence for every finding fixed in that category.
 
 ## 5. Report
@@ -83,4 +87,4 @@ Return, in this order:
 1. The route line: `UI-UX route: improve sweep on <target>. Lenses: <run>. Skipped: <lens: reason>.`
 2. What changed, grouped by category, with file references.
 3. Proposals not yet applied (medium or high risk), each with its finding ID.
-4. Anything a lens could not check, such as no network for the guidelines, no device for phone testing, or no `.trace` file.
+4. Anything a lens could not check, such as no device for phone testing, no browser for layout-shift recording, or no `.trace` file.

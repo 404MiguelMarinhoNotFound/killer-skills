@@ -52,6 +52,16 @@ Then run `pwsh ./pull.ps1 <key>` and commit.
 
 UI-UX skills (look, layout, motion, responsive, mobile web, PWA, design systems, brand) live under `ui-ux/`, named `ui-ux-<name>`. `ui-ux-router` is the index that helps an agent pick among them. Every other skill or upstream group sits at the root.
 
+## Keeping the UI-UX router in step
+
+`ui-ux-router` is written by hand, but it describes pulled skills, so a pull can leave it behind (a new skill it doesn't route to, a changed rule it still corrects). `pull.ps1` runs its check at the end and warns when that happens. Run it yourself before committing a router edit:
+
+```
+python ui-ux-router/scripts/check_index.py
+```
+
+It fails when a skill folder has no index entry (or the reverse), an index name differs from the skill's frontmatter name, or a total or family count is wrong. Add `--forbid <word>` (repeatable) to keep a project's name out of the router, which must stay project-agnostic. It can't tell whether a rule a skill changed upstream is still described correctly: after a pull, diff the changed UI-UX skills and re-read their index entries.
+
 ## Consumers
 
 Other repos copy skills from here with their own `pull.ps1` and `sources.json`. condiito, for example, pulls `critically-assess` from this repo's `critically-assess` folder. Moving or renaming a folder here breaks a consumer's entry, so check consumers first.

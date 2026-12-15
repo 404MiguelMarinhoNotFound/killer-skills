@@ -14,7 +14,7 @@ Errors (exit code 1):
   - the totals in SKILL.md and the index, or a family count, are wrong
   - a --forbid word appears in the router (keeps it project-agnostic)
 Warnings (exit code 0):
-  - a skill-like name in backticks in the router that is no skill, folder or alias
+  - a skill-like name in backticks in SKILL.md or improve-sweep.md that is no skill or folder
 """
 
 from __future__ import annotations
@@ -148,8 +148,9 @@ def main() -> int:
                     errors.append(f"forbidden word '{word}' in {path.relative_to(ROUTER)}:{lineno}")
 
     known = {n for n in disk.values() if n} | set(disk) | {n for n, _, _ in entries}
-    for path in [ROUTER / "SKILL.md", INDEX, ROUTER / "references" / "conflicts.md",
-                 ROUTER / "references" / "improve-sweep.md"]:
+    # Only the files that route (SKILL.md, the sweep) are scanned for names: the index
+    # and conflicts are full of CSS and package names in backticks.
+    for path in [ROUTER / "SKILL.md", ROUTER / "references" / "improve-sweep.md"]:
         if not path.exists():
             continue
         for token in sorted(set(re.findall(r"`([a-z0-9]+(?:-[a-z0-9]+)+)`", path.read_text(encoding="utf-8")))):

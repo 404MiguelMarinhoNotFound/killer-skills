@@ -273,6 +273,18 @@ foreach ($k in @($lock.Keys)) {
 }
 Write-Lock $lock
 
+# The UI-UX router is written by hand over pulled skills: say when a pull left it behind.
+$routerCheck = Join-Path $root "ui-ux-router/scripts/check_index.py"
+$python = @("python3", "python") | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
+if ((Test-Path -LiteralPath $routerCheck) -and $python) {
+    Write-Host ""
+    Write-Host "Checking the UI-UX router against the pulled skills..."
+    & $python $routerCheck
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host "WARNING: the UI-UX router is out of step with the skills (see above). Update ui-ux-router before committing."
+    }
+}
+
 if ($failures.Count -gt 0) {
     throw ($failures -join [Environment]::NewLine)
 }
