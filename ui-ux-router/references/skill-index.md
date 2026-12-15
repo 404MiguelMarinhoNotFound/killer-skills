@@ -1,8 +1,8 @@
 # UI-UX Skill Index
 
-There is one entry per skill, 53 in total. Each entry contains:
+There is one entry per skill, 52 in total. Each entry contains:
 
-- **Folder:** the skill's directory inside the `ui-ux/` folder next to the router's folder. Emil skills are in `ui-ux/ui-ux-motion-emilkowalski/<folder>/` and GSAP skills in `ui-ux/ui-ux-motion-gsap/<folder>/`. Every other skill is directly in `ui-ux/<folder>/`. Fallbacks: `~/.cursor/skills/<folder>/`, then `~/.claude/skills/<folder>/`.
+- **Folder:** the skill's directory inside the `ui-ux/` folder next to the router's folder. Some skills sit one level deeper in a family folder: Emil skills in `ui-ux/ui-ux-motion-emilkowalski/<folder>/`, GSAP skills in `ui-ux/ui-ux-motion-gsap/<folder>/`, the taste classics in `ui-ux/ui-ux-taste-classics/<folder>/` and the taste image skills in `ui-ux/ui-ux-taste-imagegen/<folder>/`. Every other skill is directly in `ui-ux/<folder>/`. Fallbacks: `~/.cursor/skills/<folder>/`, then `~/.claude/skills/<folder>/`.
 - **Name:** the frontmatter `name`. Sibling skills refer to each other by this short name.
 - **Invoke:** `auto`, or `explicit` when the skill sets `disable-model-invocation: true`.
 - **Does / Use / Not:** what the skill does, when to route to it, and when not to.
@@ -10,7 +10,7 @@ There is one entry per skill, 53 in total. Each entry contains:
 
 Families:
 1. [Taste looks](#1-taste-looks-pick-exactly-one-look-owner) (8)
-2. [Taste images, brand, spec, in-place redesign](#2-taste-images-brand-spec-in-place-redesign) (6)
+2. [Taste images, brand, spec](#2-taste-images-brand-spec) (5)
 3. [General, design system, audit, responsive, PWA](#3-general-design-system-audit-responsive-pwa) (8)
 4. [Apple native](#4-apple-native) (2)
 5. [Emil Kowalski motion and craft](#5-emil-kowalski-motion-and-craft) (21 listed here. `write-swift` is also in the Emil folder but is listed under Apple native.)
@@ -20,55 +20,56 @@ Families:
 
 ## 1. Taste looks (pick exactly one look owner)
 
-These are competing aesthetic policies, and each bans what another requires. `full-output-enforcement` is the only one that can be stacked on another skill.
+These are competing aesthetic policies, and each bans what another requires. None of them can be stacked on another. All taste skills come from one author (Leonxlnx) in three upstream repos: the rebuilt `design-taste-frontend` (tasteskill 2.5) is directly in `ui-ux/`; the seven classics, which upstream made **explicit-only**, are in `ui-ux/ui-ux-taste-classics/`; the four image skills are in `ui-ux/ui-ux-taste-imagegen/`. `hallmark` (another author) is the eighth look owner here.
 
 ### `design-taste-frontend`
-- **Folder:** `ui-ux-taste-design-taste-frontend` · **Invoke:** auto · **Platform:** web (React/Next, Tailwind v4, `motion/react`)
-- **Does:** The default anti-slop generator for marketing surfaces. It first prints one line, `Reading this as: <page kind> for <audience>, with a <vibe> language, leaning toward <system>.` It then sets the dials `DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY` (baseline 8/6/4) and maps vendor briefs to official design-system packages (Fluent, Material 3, Carbon, Polaris, Atlaskit, Primer, govuk-frontend, uswds, Bootstrap, Radix Themes, shadcn). It has a redesign mode and a strict pre-flight checklist. It bans em dashes in visible copy.
-- **Use:** New landing pages, marketing sites, portfolios, editorial or blog pages, and redesigns of those. An existing page the user calls generic or AI-made goes to `redesign-existing-projects` instead. "Must not look AI-generated" on a new page. Also any UI, including dashboards, where the user names a vendor design system (Fluent, Material, Carbon, Polaris, Atlaskit, Primer, GOV.UK, USWDS), because its design-system map installs the official package.
-- **Not:** Dashboards, data tables, wizards or native apps with no vendor system named (its default look excludes these). Any request that names another look.
-- **Patch:** Its Block Library path `skills/taste-skill/blocks/` does not exist. Build the blocks from the prose. Ignore "remember your previous project", since there is no memory to read.
+- **Folder:** `ui-ux-taste-design-taste-frontend` (tasteskill 2.5, directly in `ui-ux/`) · **Invoke:** auto (its description claims every landing page, company site, redesign and "looks AI-made" request; route it only per rows 33 and 38) · **Platform:** company and marketing websites: static HTML/CSS from its own starter, or inside an existing React, Next.js (static export), Vue, Svelte, Astro or Tailwind project. Needs Node 22+ and Chrome, Edge or Chromium; ffmpeg optional.
+- **Does:** A kit that builds a professional company website (the bar is figma.com and x.ai). It classifies the business (software, gaming, tech, product, service, place), writes all the copy first through a copy layer and linter, plans the page as screens, and *deals* rather than chooses: a palette and font pairing made for the trade, one of eleven tested hero layouts, the nav, footer and button style, and one or two scroll "moments" per page (`start.mjs`, `deal.mjs`, `moments.mjs`). Pages start from its `starter.html` and `system.css`: one section per screen, equal edges, a hover and entrance motion layer, real photographs (bundled Wikimedia Commons sets; more fetched on demand), real brand icons, live product-UI fragments and diagrams; shader effects and scenes only on tech and gaming pages. It then checks the page in headless Chrome at 1440 to 320px (`consistency.mjs`, `check.mjs`, `perf.mjs`, `copy-lint.mjs`) and a finish gate must reach PASS. House rules: no image captions, no tilt or carousels, no violet, no fade-in on scroll, no invented reviews or figures, no house numbers or real phone formats.
+- **Use:** A new company, product, SaaS, shop, cafe, hotel, studio or game website, or a landing page, with no named look (row 38). An existing marketing site that looks generic or AI-made, rebuilt in its own stack (row 33).
+- **Not:** Product screens, dashboards, admin tools, forms-heavy apps or data UI (it builds marketing pages only). A request that names another look. A project whose own design system must be kept: it imposes its own `system.css` tokens, fonts, `:root` block and motion layer, and only `start.mjs brand` takes the client's colours. Vendor design systems (row 35).
+- **Patch:** (1) **Stop hook.** Its frontmatter registers a Claude Code Stop hook that runs `scripts/gate.mjs`: once a build is armed (by `gate.mjs --start`, or silently by `start.mjs deal`, which writes `.taste-skill/build.json`), finishing a turn re-runs the browser checks and can block the finish several times. Tell the user before arming it; to end it run `gate.mjs --done "<what the user said>"`, or delete the project's `.taste-skill/` folder (deleting only `build.json` is not enough); an idle build expires after 24 hours. (2) The hook's fallback paths assume a folder named `design-taste-frontend`; only `$CLAUDE_SKILL_DIR` finds this folder, so if the hook reports "gate.mjs not found", run the gate by hand. (3) It copies about 38 MB of `assets/` into the project (`assets/`, or `public/assets` in a framework) and writes `.taste-skill/`, `shots/` and `share.jpg`: ask first in an existing repository. (4) Network: photographs from Wikimedia Commons and `picsum.photos`, icons from jsDelivr, maps from the Overpass API, and Google Fonts in the page; everything else works offline. (5) Its checks launch headless Chrome without `--no-sandbox`, so they fail when run as root (containers, CI); `effects.mjs` reads `CHROME`, the other scripts `CHROME_PATH`. (6) `consistency.mjs` deletes numbered `NNN-*.jpg` files in its `--out` folder: give it a folder of its own. (7) Its motion layer is mandatory (hero entrance about 1.1s, hover 120–200ms, one or two moments per page); under reduced motion everything rests. (8) Redesigning an existing page is one sentence in its run (step 0), not a procedure: for an in-place upgrade inside a product, use `ui-ux-design` with the in-place rules in `improve-sweep.md` section 4.
+
+### `design-taste-frontend-v2-experimental`
+- **Folder:** `ui-ux-taste-design-taste-frontend-v2-experimental` (in group folder `ui-ux-taste-classics/`) · **Invoke:** **explicit** · **Platform:** web (React/Next, Tailwind v4, `motion/react`)
+- **Does:** The single-file, dial-driven taste skill that was the default before the 2.5 rebuild (the old `design-taste-frontend`, renamed upstream). It first prints one line, `Reading this as: <page kind> for <audience>, with a <vibe> language, leaning toward <system>.` It then sets the dials `DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY` (baseline 8/6/4) and maps vendor briefs to official design-system packages (Fluent, Material 3, Carbon, Polaris, Atlaskit, Primer, govuk-frontend, uswds, Bootstrap, Radix Themes, shadcn; section 2.A and Appendices A-B). It has a redesign protocol (section 11: audit first, preserve IA, modernisation levers in priority order), a mechanical 60-box pre-flight, and bans the em dash outright.
+- **Use:** Only when the user names it ("v2", "the dial-driven taste skill", the folder name) or a project depends on its exact behaviour. Its vendor design-system map (section 2.A and Appendices A-B) is also read, as a lookup table only, by router row 35.
+- **Not:** Any request that doesn't name it: a new landing page goes to the rebuilt `design-taste-frontend` (row 38). Dashboards and data tables with no vendor system named (its section 13 excludes them). Any request that names another look.
+- **Patch:** (0) It is explicit-only, so the router never makes it a look owner unless the user names it. (1) Its Block Library path `skills/taste-skill/blocks/` (section 12.A) does not exist; build blocks from the prose in section 10. (2) Ignore the "different from your previous project" rules (serif and palette rotation, pre-flight lines 950-951): there is no memory to read. (3) Ask before following Appendix A (`npm install`, `npx shadcn@latest init`, `yarn add`), before section 4.8's "you MUST use an image-generation tool" (paid, external) and before pulling logos from `cdn.simpleicons.org`. (4) An icon set, fonts and tokens the project already has win over its Phosphor-first and font rules. (5) Its eyebrow cap, middle-dot ration and no-scroll-cue rules are this skill's look only; don't import them into another look.
 
 ### `design-taste-frontend-v1`
-- **Folder:** `ui-ux-taste-design-taste-frontend-v1` · **Invoke:** auto (backward compatibility only) · **Platform:** web
-- **Does:** The original taste skill: fixed 8/6/4 dials, liquid glass, magnetic buttons, perpetual motion, "Bento 2.0".
-- **Use:** Only when the user asks for "v1" or "the old taste skill", or a project depends on its exact behavior.
+- **Folder:** `ui-ux-taste-design-taste-frontend-v1` (in group folder `ui-ux-taste-classics/`) · **Invoke:** **explicit** · **Platform:** web
+- **Does:** The original taste skill: fixed 8/6/4 dials (`DESIGN_VARIANCE`, `MOTION_INTENSITY`, `VISUAL_DENSITY`), liquid glass, magnetic buttons, perpetual micro-interactions on every card ("Bento 2.0"), and a long "Creative Arsenal" list of effects.
+- **Use:** Only when the user names it ("v1", "the original taste skill") or a project depends on its exact behaviour.
 - **Not:** Any new work.
-- **Patch:** It has no reduced-motion, contrast or focus rules, so add them. Its dial name `LAYOUT_VARIANCE` is a kept bug.
-
-### `full-output-enforcement`
-- **Folder:** `ui-ux-taste-full-output-enforcement` · **Invoke:** auto · **Platform:** any
-- **Does:** Prevents truncated output. It counts the deliverables and writes each one in full. When it nears the token limit it stops at a clean boundary and prints `[PAUSED — X of Y complete. Send "continue" to resume from: next section name]`.
-- **Use:** As a companion when the user says "full file", "no placeholders", "no TODOs", "don't truncate", "write all N", or "continue".
-- **Not:** As the only skill for a visual request. It has no design content.
+- **Patch:** (1) It has no reduced-motion, contrast or focus rules, so add them (it requires infinite loops in every card, section 9.B). (2) It contradicts itself: section 5 says animate only `transform` and `opacity`, yet MOTION 4-7 prescribes `transition: all` (line 90); sections 3 and 7 ban a 3-equal-card row, yet section 9.C builds "Row 1: 3 cols". Name the properties and follow the ban for feature rows. (3) Section 2 tells the agent to print `npm install` for missing packages: ask first. (The old `LAYOUT_VARIANCE` bug is fixed upstream.)
 
 ### `gpt-taste`
-- **Folder:** `ui-ux-taste-gpt-taste` · **Invoke:** auto · **Platform:** web plus GSAP ScrollTrigger
-- **Does:** Award-site landing pages. It writes a mandatory `<design_plan>`, pseudo-randomly picks the hero, font, components and GSAP paradigms, and builds an AIDA structure: wide 2–3 line hero, gapless bento, pinned or scrubbed section, high-contrast close. Static pages and emoji are forbidden.
-- **Use:** The user asks for an Awwwards or award-site *look*: "Awwwards", "award-winning landing page", "AIDA", "gapless bento". A plain request for a ScrollTrigger pin or scrub is a GSAP API task (router row 10) and doesn't add this skill.
-- **Not:** Calm or minimal requests, reduced motion first, dashboards, vendor design systems.
-- **Patch:** Pair with `gsap-scrolltrigger` (and `gsap-react` in React) for correct API calls and cleanup. Add `prefers-reduced-motion` and mobile rules, which it omits. Don't apply its "ban ABOUT US" rule to real information architecture.
+- **Folder:** `ui-ux-taste-gpt-taste` (in group folder `ui-ux-taste-classics/`) · **Invoke:** **explicit** · **Platform:** web plus GSAP ScrollTrigger
+- **Does:** Award-site landing pages. It writes a mandatory `<design_plan>`, pseudo-randomly picks the hero, font, components and GSAP paradigms (simulated "Python" in the plan), and builds an AIDA structure: wide 2-3 line hero, gapless bento, pinned or scrubbed section, high-contrast close. Static pages and emoji are forbidden, but every animation must now collapse to its static end state under `prefers-reduced-motion` (section 5).
+- **Use:** The user names an Awwwards or award-site *look*: "Awwwards", "award-winning landing page", "AIDA", "gapless bento". A plain request for a ScrollTrigger pin or scrub is a GSAP API task (router row 10) and doesn't add this skill.
+- **Not:** Calm or minimal requests, dashboards, vendor design systems.
+- **Patch:** Pair with `gsap-scrolltrigger` (and `gsap-react` in React) for correct API calls and cleanup. It has no mobile rules beyond `md:` spacing and `overflow-x-hidden`: add a single-column collapse, `min-h-[100dvh]` and 44px targets. Don't run Python for the "randomization"; state the picks in the plan. Its image placeholders are `picsum.photos` URLs and its fonts (Satoshi, Cabinet Grotesk) need a loading plan. Don't apply its "ban ABOUT US" rule to real information architecture.
 
 ### `high-end-visual-design`
-- **Folder:** `ui-ux-taste-high-end-visual-design` · **Invoke:** auto · **Platform:** web
-- **Does:** Agency-priced marketing chrome: double-bezel cards, pill button-in-button, a floating glass nav that morphs into a full-screen menu, fade-rise-unblur scroll entries. It silently picks a vibe archetype (ethereal glass, editorial luxury, or soft structuralism).
-- **Use:** The visual chrome of a marketing page: "make it feel expensive", "$150k agency", "Apple / Linear-tier look", "double bezel", "pill nav". Physical gestures, springs and drag on the web go to `apple-design` + `animate` instead.
+- **Folder:** `ui-ux-taste-high-end-visual-design` (in group folder `ui-ux-taste-classics/`) · **Invoke:** **explicit** · **Platform:** web
+- **Does:** Agency-priced marketing chrome: double-bezel cards, pill button-in-button, a floating glass nav that morphs into a full-screen menu, fade-rise-unblur scroll entries. It silently picks a vibe archetype (ethereal glass, editorial luxury, or soft structuralism) and a layout archetype (asymmetrical bento, z-axis cascade, editorial split).
+- **Use:** The user names the look or its parts: "$150k agency", "Apple / Linear-tier look", "double bezel", "pill nav", "ethereal glass". A bare "make it feel expensive" is a vibe, not a name. Physical gestures, springs and drag on the web go to `apple-design` + `animate`.
 - **Not:** Flat or minimal, brutalist, dashboards, preserving existing components.
-- **Patch:** Don't animate `blur` on large in-view elements, because it hurts mobile frame rate. Commercial fonts (Clash Display, PP Editorial New) need a loading plan or a free substitute.
+- **Patch:** (1) Its new frontmatter description ("calm, polished look with soft contrast... spring motion") does not match the body (OLED black, glowing orbs, overlap, heavy blur). Route by the body. (2) It has no reduced-motion rule although section 5.C says "no element appears statically": add one. (3) Section 5.C animates `blur-md` to `blur-0` on entering elements and section 5 prescribes `transition-all`, against its own section 6 (transform and opacity only; no blur on scrolling content). Don't animate blur on large in-view elements and name the properties. (4) Commercial fonts (Clash Display, PP Editorial New) need a loading plan or a free substitute.
 
 ### `minimalist-ui`
-- **Folder:** `ui-ux-taste-minimalist-ui` · **Invoke:** auto · **Platform:** web
-- **Does:** Flat, document-like editorial UI: warm bone canvas, charcoal text, serif headlines, 1px borders, 8–12px radii, washed pastel tags, short fades. No glass, pills or heavy shadows.
-- **Use:** "Minimalist", "editorial", "Notion-like", "warm monochrome", "serif headlines", "flat bento".
+- **Folder:** `ui-ux-taste-minimalist-ui` (in group folder `ui-ux-taste-classics/`) · **Invoke:** **explicit** · **Platform:** web
+- **Does:** Flat, document-like editorial UI: warm bone canvas, charcoal text, serif headlines, 1px borders, 8-12px radii, washed pastel pill tags, short fades. No glass beyond a navbar blur, no pill buttons or cards, no heavy shadows. Scroll-entry and ambient motion are gated behind `prefers-reduced-motion` (mandatory, section 7).
+- **Use:** The user names the look: "minimalist", "editorial", "Notion-like", "warm monochrome", "serif headlines", "flat bento".
 - **Not:** Glass, Awwwards GSAP, brutalist, perpetual motion.
-- **Patch:** Its description says "no gradients", but its body adds subtle radial spots. Keep them barely visible or drop them. Add dark mode and contrast checks if needed.
+- **Patch:** Section 2 bans gradients, but sections 6 and 7 add radial light spots and a drifting gradient blob. Keep them barely visible or drop them. It has no dark mode, contrast or focus rules: add them if needed. It bans Inter, Roboto, Open Sans and Lucide/Heroicons; the project's existing fonts and icons still win.
 
 ### `industrial-brutalist-ui`
-- **Folder:** `ui-ux-taste-industrial-brutalist-ui` · **Invoke:** auto · **Platform:** web
-- **Does:** Swiss print or CRT terminal (pick one mode): huge uppercase grotesk headings with tiny monospace metadata, paper `#F4F4F0` or black `#0A0A0A`, hazard red `#E61919` or terminal green `#4AF626`, square corners, halftone and scanlines.
-- **Use:** "Brutalist", "Swiss poster", "blueprint", "HUD", "CRT", "terminal", "declassified". This includes dashboards when that look is requested.
+- **Folder:** `ui-ux-taste-industrial-brutalist-ui` (in group folder `ui-ux-taste-classics/`) · **Invoke:** **explicit** · **Platform:** web
+- **Does:** Swiss print or CRT terminal (pick one mode): huge uppercase grotesk headings with tiny monospace metadata, paper `#F4F4F0` or black `#0A0A0A`, hazard red `#E61919` as the only accent (terminal green `#4AF626` is optional and for one element only), square corners, halftone and scanlines.
+- **Use:** The user names the look: "brutalist", "Swiss poster", "blueprint", "HUD", "CRT", "terminal", "declassified". This includes dashboards and data-dense screens when that look is requested.
 - **Not:** Soft, friendly, glass, pastel, calm-accessible.
-- **Patch:** It recommends Inter and Roboto (line 28); prefer a grotesk such as Archivo Black or Space Grotesk for headings. It has no accessibility or motion policy, so check contrast of red on paper and add focus states.
+- **Patch:** It recommends Inter and Roboto Flex for headings (line 29); prefer Archivo Black (in its own list) or a grotesk such as Space Grotesk. It has no accessibility policy: check contrast of red on paper and add focus states; keep scanline and noise overlays off text blocks. It forbids gradients (line 51) yet builds scanlines with `repeating-linear-gradient` (line 87): allowed as texture only. It defines no motion, so there is no reduced-motion rule to add.
 
 ### `hallmark`
 - **Folder:** `ui-ux-hallmark` (pulled from [Nutlope/hallmark](https://github.com/Nutlope/hallmark) `skills/hallmark`, MIT) · **Invoke:** auto in its own description, but **treat it as explicit-only here**: load it only when the user names Hallmark or `/hallmark` · **Platform:** web (HTML/CSS, any framework)
@@ -79,48 +80,43 @@ These are competing aesthetic policies, and each bans what another requires. `fu
 
 ---
 
-## 2. Taste images, brand, spec, in-place redesign
+## 2. Taste images, brand, spec
 
-Load only one skill from this group. They never reference each other.
+The four image skills (in `ui-ux/ui-ux-taste-imagegen/`) are auto-invocable and need an image-generation tool. `stitch-design-taste` is a classic and explicit-only.
 
 ### `image-to-code`
-- **Folder:** `ui-ux-taste-image-to-code` · **Invoke:** auto · **Platform:** websites (Codex-oriented)
-- **Does:** Generates its own website section images (one large image per section), analyzes them as a spec, then writes frontend code that matches them.
+- **Folder:** `ui-ux-taste-image-to-code` (in group folder `ui-ux-taste-imagegen/`) · **Invoke:** auto · **Platform:** websites (Codex-oriented)
+- **Does:** Generates its own website section images (one large image per section, fresh standalone regenerations rather than crops), analyzes them as a spec, then writes frontend code that matches them. It has no stack, accessibility or motion rules.
 - **Use:** "Design it as images first, then build it", "art-direct and implement a landing page".
-- **Not:** **Screenshots, Figma frames or mocks supplied by the user**, because it ignores them. Not for existing repos, mobile, or image-only output.
-- **Patch:** If image generation is unavailable, fall back to `design-taste-frontend`.
+- **Not:** **Screenshots, Figma frames or mocks supplied by the user**: the skill has no step for them and insists on generating its own images first. Not for mobile or image-only output.
+- **Patch:** It needs an image-generation tool and only says "when image generation is available"; with none, fall back to `design-taste-frontend` (row 38) and say so. Its Codex clauses allow compact multi-section boards outside Codex: still prefer one large image per section. Add the project's stack, tokens and reduced-motion handling when coding.
 
 ### `imagegen-frontend-web`
-- **Folder:** `ui-ux-taste-imagegen-frontend-web` · **Invoke:** auto · **Platform:** website comps (images only)
+- **Folder:** `ui-ux-taste-imagegen-frontend-web` (in group folder `ui-ux-taste-imagegen/`) · **Invoke:** auto · **Platform:** website comps (images only)
 - **Does:** Produces N horizontal images for N sections, announced as "Section 1 of 8: Hero". Never a tall single image or a collage. Defaults to 6 images for a landing page and 8 for a full site.
 - **Use:** "Landing page comps", "one image per section", "website mockups, no code".
 - **Not:** Code, app screens, brand boards.
+- **Patch:** Its signature-component list offers "Infinite Brand Marquee Strip" (line 224) while section 8 and response step 14 call marquees slop unless requested: don't pick it unasked.
 
 ### `imagegen-frontend-mobile`
-- **Folder:** `ui-ux-taste-imagegen-frontend-mobile` · **Invoke:** auto · **Platform:** mobile app screens (images only)
+- **Folder:** `ui-ux-taste-imagegen-frontend-mobile` (in group folder `ui-ux-taste-imagegen/`) · **Invoke:** auto · **Platform:** mobile app screens (images only)
 - **Does:** Premium app-native screens and multi-screen flows in a consistent phone mockup, with a locked design bible so screens don't drift. It forbids code.
 - **Use:** Onboarding, auth, fintech, health, social and similar screen mockups; app flow concepts; mobile redesigns delivered as images.
 - **Not:** Any code, websites.
 
 ### `brandkit`
-- **Folder:** `ui-ux-taste-brandkit` · **Invoke:** auto · **Platform:** one identity board image
-- **Does:** One brand-kit image (usually a 3×3 grid on charcoal) showing the metaphor, logo, construction, swatches, type and applications.
-- **Use:** "Brand board", "logo system", "identity deck", "brand kit".
+- **Folder:** `ui-ux-taste-brandkit` (in group folder `ui-ux-taste-imagegen/`) · **Invoke:** auto · **Platform:** one identity board image
+- **Does:** One brand-kit image (usually a 3x3 grid on a charcoal canvas) showing the metaphor, logo, construction, swatches, type and applications. A new intake step decides whether to create a new identity or build on supplied brand assets (reusing the supplied logo, colours and type; "refresh" changes only the requested parts). It honors a requested size, ratio or orientation and reports the actual output size.
+- **Use:** "Brand board", "logo system", "identity deck", "brand kit", and "extend or refresh our brand on a board" when a logo or palette is supplied.
 - **Not:** Written brand books, token files, `DESIGN.md`, landing pages.
-
-### `redesign-existing-projects`
-- **Folder:** `ui-ux-taste-redesign-existing-projects` · **Invoke:** auto · **Platform:** web, any CSS stack
-- **Does:** Scans an existing repo, audits it for generic AI patterns (type, color, layout, states, content, clichés, icons, code, forgotten items such as 404 pages, skip links and validation), then fixes them **in the current stack**. It does no rewrites or framework migrations, and applies fixes in a 7-step priority order.
-- **Use:** "Our app looks generic or AI-made, upgrade it", "audit and fix the design without breaking anything".
-- **Not:** Greenfield pages, image output, migrations.
-- **Patch:** Use `alt=""` on images that are truly decorative. Its ban applies only to meaningful images.
+- **Patch:** It names no image tool; if none is available say so instead of describing the board in text. Ignore "boards like the uploaded references" (line 350): no references ship with it.
 
 ### `stitch-design-taste`
-- **Folder:** `ui-ux-taste-stitch-design-taste` · **Invoke:** auto · **Platform:** Google Stitch (outputs markdown)
-- **Does:** Writes a `DESIGN.md` that Stitch uses as the source of truth for its screens. A bundled `DESIGN.md` is the default "Taste Standard".
-- **Use:** "DESIGN.md for Stitch", "a design system Stitch can use".
+- **Folder:** `ui-ux-taste-stitch-design-taste` (in group folder `ui-ux-taste-classics/`) · **Invoke:** **explicit** · **Platform:** Google Stitch (outputs markdown)
+- **Does:** Writes a `DESIGN.md` that Stitch uses as the source of truth for its screens. A bundled `DESIGN.md` ("Design System: Taste Standard", 9 sections) sits next to `SKILL.md` as the worked example; `SKILL.md` itself never points to it.
+- **Use:** The user's ask is "a `DESIGN.md` for Stitch" or "a design system Stitch can use" (the ask is the skill's whole workflow), or they name the skill.
 - **Not:** Code, images, brand boards.
-- **Patch:** Follow the bundled example's 9 sections (including Hero and Responsive), not the 7-section template. Its "saturation under 80%" rule is broken by its own accents, so treat the listed accents as approved. Tint shadows to the background instead of using the example's `rgba(0,0,0,…)`.
+- **Patch:** Read the bundled `DESIGN.md` and follow its 9 sections (including Hero and Responsive), not the 7-section template in `SKILL.md`. Its "saturation under 80%" rule is broken by its own accents (`#10B981`, `#3B82F6`, `#E11D48`, `#F59E0B`), so treat the listed accents as approved. Tint shadows to the background instead of using the example's `rgba(0,0,0,...)`. The example's "Row 1: 3 columns" bento contradicts its ban on 3 equal cards. It prescribes perpetual loops with no reduced-motion note: add one line to the generated Motion section.
 
 ---
 
@@ -137,7 +133,7 @@ Load only one skill from this group. They never reference each other.
 - **Folder:** `ui-ux-pro-max` · **Invoke:** auto (its description now claims "designing, building, or reviewing UI"; route it only per rows 34 and 39) · **Platform:** 22 stacks in `data/stacks/` (web frameworks, React Native, Flutter, SwiftUI, Jetpack Compose, Angular, Laravel, three.js and several desktop toolkits). It detects the stack from the project, or asks, and falls back to `html-tailwind`.
 - **Does:** A local Python search over CSV data, with no network and no pip dependencies: 84 styles, 192 palettes, 74 font pairings, 192 product types, about 100 UX rules, 34 landing patterns, 25 chart types, about 100 icon picks, 16 GSAP motion presets, and stack rules. Domains: `style`, `color`, `chart`, `landing`, `product`, `ux`, `typography`, `icons`, `gsap`, `react`, `web`, `google-fonts`. `--design-system` returns a recommendation; `--variance`, `--motion` and `--density` dials and `--json` shape it. `references/quick-reference.md` and `references/pro-rules.md` hold the checklists (pro-rules is for native and mobile app UI).
 - **Use:** When the deliverable is the recommendation itself: a palette, font pairing, chart choice, landing structure or stack do-and-don't rules for a product type or industry. Also as the required companion to `ui-ux-design` for admin dashboards (router row 39). Building a landing page stays with `design-taste-frontend`.
-- **Not:** Audits (`web-design-guidelines`); named taste looks. Its dial names copy `design-taste-frontend`'s and `--motion` adds GSAP snippets, which is one more reason never to pair it with a taste skill.
+- **Not:** Audits (`web-design-guidelines`); named taste looks. Its dial names copy `design-taste-frontend-v2-experimental`'s and `--motion` adds GSAP snippets, which is one more reason never to pair it with a taste skill.
 - **Patch:** (1) Its documented path `${CLAUDE_PLUGIN_ROOT}/.claude/skills/ui-ux-pro-max/scripts/search.py` doesn't exist in this layout. Run `python <skill-folder>/scripts/search.py` from the skill's real folder. (2) It mentions a README for installing; there is none, and nothing needs installing. (3) `--persist` writes `design-system/<slug>/MASTER.md` (and `pages/`) under the current folder: only run it when the user wants those files, and pass `--output-dir <project root>`. (4) Its own text undercounts two tables by one (98 UX rules, 104 icons); the CSVs are right.
 
 ### `shadcn`
@@ -451,7 +447,7 @@ Route here only when the code already uses GSAP, or the user names GSAP, a GSAP 
 | Need | Best available route |
 |---|---|
 | Building from a screenshot, Figma frame or mock the user supplies | `ui-ux-design`, with the image as the visual reference |
-| Admin dashboards and data tables as a design target | `ui-ux-design` + `ui-ux-pro-max` (both required), or `design-taste-frontend` when a vendor system is named |
+| Admin dashboards and data tables as a design target | `ui-ux-design` + `ui-ux-pro-max` (both required); with a named vendor system, `ui-ux-design` with the vendor's package (row 35) |
 | React Native screen layout or visual design (not motion) | `ui-ux-design` principles + `ui-ux-pro-max` `react-native` stack; `animate-expo` for motion |
 | Vue or Svelte motion without GSAP | `animate` (CSS and WAAPI are framework-agnostic) |
 | SwiftUI shared-element (`matchedGeometryEffect`) | `swiftui-expert-skill` plus Apple's documentation; say the skill doesn't cover it |

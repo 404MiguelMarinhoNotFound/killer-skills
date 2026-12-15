@@ -37,6 +37,8 @@ On Windows, `powershell -File pull.ps1 ...` works too. Afterwards, review `git d
 | `files` | Copy only these files (paths relative to `subdir`). |
 | `copy` | `[{"from", "to"}]` pairs, relative to `subdir`; can rename (e.g. `skill-agents.md` to `SKILL.md`). |
 | `exclude` | Names directly under `subdir` to leave out (e.g. `.legacy`). |
+| `names` | With `prefix`: `"frontmatter"` names each skill folder after the `name:` in its `SKILL.md` instead of the upstream folder name (upstream `soft-skill` becomes `ui-ux-taste-high-end-visual-design`). |
+| `license` | A file at the upstream repo root (usually `LICENSE`) to copy into the destination, when `subdir` leaves it out. |
 
 Then run `pwsh ./pull.ps1 <key>` and commit.
 
@@ -50,7 +52,7 @@ Then run `pwsh ./pull.ps1 <key>` and commit.
 
 ## Layout
 
-UI-UX skills (look, layout, motion, responsive, mobile web, PWA, design systems, brand) live under `ui-ux/`, named `ui-ux-<name>`. `ui-ux-router` is the index that helps an agent pick among them. Every other skill or upstream group sits at the root.
+UI-UX skills (look, layout, motion, responsive, mobile web, PWA, design systems, brand) live under `ui-ux/`, named `ui-ux-<name>`. Skills from one upstream repo with several skills sit in a family folder: `ui-ux-motion-emilkowalski/`, `ui-ux-motion-gsap/`, `ui-ux-taste-classics/` and `ui-ux-taste-imagegen/`. `ui-ux-router` is the index that helps an agent pick among them. Every other skill or upstream group sits at the root.
 
 ## Keeping the UI-UX router in step
 

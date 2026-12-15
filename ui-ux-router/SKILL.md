@@ -9,7 +9,7 @@ description: Use FIRST, before loading any other UI, UX, visual design, styling,
 
 This is the entry point for every UI or UX task. It does not design anything itself. It picks the skill (or the small set of skills) that owns the job, loads it, and hands over the user's request.
 
-There are 53 UI-UX skills in six groups: taste looks; taste images and spec; general and responsive; Apple native; Emil motion; GSAP. Many of them contradict each other. Their descriptions overlap heavily, so choosing by description match alone sends most requests to the wrong place. **Route with this procedure, not by keyword.**
+There are 52 UI-UX skills in six groups: taste looks; taste images and spec; general and responsive; Apple native; Emil motion; GSAP. Many of them contradict each other. Their descriptions overlap heavily, so choosing by description match alone sends most requests to the wrong place. **Route with this procedure, not by keyword.**
 
 The full per-skill index (paths, invocation flags, use and don't-use signals, known defects) is in `references/skill-index.md`. Read the entry for every skill you are about to load.
 
@@ -69,12 +69,12 @@ If the user named a skill, use it. If they named a library, a look or a vendor s
 | 30 | A CSS layout technique: container queries, `clamp()`, `dvh`, grid, breakpoint system | `responsive-design` |
 | 31 | React + Tailwind mobile shell snippets: hamburger, swipe, `useMediaQuery`, safe area | `mobile-responsiveness` |
 | 32 | Review or audit of general UI, UX or accessibility, read-only | `web-design-guidelines` |
-| 33 | An **existing** UI looks generic or AI-made, and the fix is to upgrade it in place. ("Must not look AI-generated" for a *new* marketing page is row 38.) | `redesign-existing-projects` |
+| 33 | An **existing** UI looks generic or AI-made, and the fix is to upgrade it in place. ("Must not look AI-generated" for a *new* marketing page is row 38.) | A marketing, landing or company site that may be rebuilt on a new system: `design-taste-frontend`, in the project's own stack. Anything else (app screens, dashboards, forms, or a site whose design system must stay): `web-design-guidelines` as the read-only audit, then `ui-ux-design` to fix it in place under `improve-sweep.md` section 4. If the user names Hallmark: `hallmark redesign <path>` (row 1). |
 | 34 | The deliverable *is* a palette, font pairing, chart choice, landing structure or design-system recommendation for a product type or industry. (Building the page itself is a later row.) | `ui-ux-pro-max`. If the user also wants the page built, this is a sequential handoff (see Step 3). |
-| 35 | The user names a vendor design system: Fluent, Material, Carbon, Polaris, Atlaskit, Primer, GOV.UK, USWDS. This includes dashboards and data tables. | `design-taste-frontend` (it maps the vendor to the official package). Don't add `ui-ux-pro-max`. |
-| 36 | The user names a look, for any page type | Awwwards plus GSAP: `gpt-taste` + `gsap-scrolltrigger` (+ `gsap-react` on React or Next). Any other look that needs GSAP gets the GSAP API skill as its companion. Agency luxury: `high-end-visual-design`. Editorial flat: `minimalist-ui`. Swiss, brutalist or CRT: `industrial-brutalist-ui`. Old v1: `design-taste-frontend-v1` |
+| 35 | The user names a vendor design system: Fluent, Material, Carbon, Polaris, Atlaskit, Primer, GOV.UK, USWDS. This includes dashboards and data tables. | `ui-ux-design` builds with the vendor's official package. For which package and how to wire it, read `design-taste-frontend-v2-experimental` section 2.A and Appendices A-B as a lookup table only (not as a look owner; its install lines go through the Step 4 gate). Don't add `ui-ux-pro-max`. |
+| 36 | The user names a look, for any page type | Awwwards plus GSAP: `gpt-taste` + `gsap-scrolltrigger` (+ `gsap-react` on React or Next). Any other look that needs GSAP gets the GSAP API skill as its companion. Agency luxury: `high-end-visual-design`. Editorial flat: `minimalist-ui`. Swiss, brutalist or CRT: `industrial-brutalist-ui`. The pre-2.5 dial-driven taste skill: `design-taste-frontend-v2-experimental`. Old v1: `design-taste-frontend-v1`. These are explicit-only: this row fires only when the user's own words name the look or the skill (see Step 4). |
 | 37 | "Design it as images, then build it" for a website | `image-to-code` |
-| 38 | A new landing page, marketing site, portfolio, or a redesign of one, with no named look | `design-taste-frontend` |
+| 38 | A new landing page, company or marketing site, portfolio, or a rebuild of one, with no named look | `design-taste-frontend` (tasteskill 2.5). In an existing project whose design source (Step 1) must be kept, it would replace that system: ask first, or use `ui-ux-design`. Without Node 22+ and Chrome, use `ui-ux-design` and say why. |
 | 39 | An admin dashboard or data-heavy screen with no named look or vendor system | `ui-ux-design` + `ui-ux-pro-max`. The companion is required. |
 | 40 | Chat or messaging UI in a project **without** shadcn/ui (no `components.json`): message rows and bubbles, message actions (copy, read aloud, reactions), thread scrolling and jump-to-latest, typing or thinking indicators, AI activity rows (tools, reasoning, sources, steps), inline citations, prompt input, attachments, system notes | `ui-ux-design` + `shadcn` as the **chat pattern reference** (read `rules/chat.md`; don't run its CLI or apply its styling rules). See the index Patch. |
 | 41 | The project uses shadcn/ui (`components.json` exists), or the task is a shadcn job: add, search or update components, registries, presets, `components.json`, the shadcn MCP server, or turning a `DESIGN.md` into a shadcn theme | `shadcn` |
@@ -84,7 +84,7 @@ If the user named a skill, use it. If they named a library, a look or a vendor s
 
 The total is the primary plus at most two companions. In an improve sweep, the lens list in `improve-sweep.md` defines what to load instead, and this cap does not apply. Only these pairings are allowed:
 
-- **`full-output-enforcement`** on top of any skill, when the user demands complete, untruncated output ("write all N", "full file", "don't truncate"). "No placeholders" counts only when it means "don't truncate the code". Design emptiness stays with the look skill.
+- **Complete-output requests** ("write all N", "full file", "don't truncate") need no companion skill. Tell the chosen skill that every deliverable is written in full: no `// ...`, `// rest of code`, `TODO` or "similar to above" stubs; count the deliverables first and check the count at the end. If the reply nears its length limit, stop at a clean boundary (the end of a file or section) and end with `[PAUSED — X of Y complete. Send "continue" to resume from: <next section>]`; on "continue", resume with no recap. "No placeholders" counts only when it means "don't truncate the code"; design emptiness stays with the look skill.
 - **A look skill plus the API skill.** The taste skill decides the look; `gsap-*` writes the GSAP calls. A taste skill is never a GSAP reference.
 - **`gsap-react` or `gsap-frameworks` plus the GSAP API skill** being used (`gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`).
 - **`ui-ux-design` plus `ui-ux-pro-max`**, with pro-max supplying the palette, fonts and stack rules.
@@ -108,7 +108,7 @@ Required handoffs happen one after the other, not in parallel. The route line na
 
 Never combine:
 
-- Two look owners. The look owners are every `ui-ux-taste-*` skill except `full-output-enforcement`, plus `ui-ux-design` and `hallmark`.
+- Two look owners. The look owners are every taste skill that produces a page or UI (`design-taste-frontend` and the six look classics; not `stitch-design-taste` or the image skills, which write a document or images), plus `ui-ux-design` and `hallmark`.
 - `ui-ux-pro-max` with a taste skill.
 - `imagegen-frontend-web` with `image-to-code`.
 - `animation-performance` with `gsap-performance` on the same code.
@@ -118,15 +118,16 @@ Never combine:
 
 ### Step 4. Check the gates
 
-- **Explicit-only skills.** `pick-ui-library`, `prototype`, `learn-taste`, `review-animations` and `ask-emil` set `disable-model-invocation`. Load one only if the user names it, or if the user's main ask *is* that workflow (rows 11–14). `ask-emil` is a second router for the Emil skills only: load it only when the user names it, and route with this file otherwise. A passing mention of "toasts", "prototype" or "review" doesn't count. `hallmark` is also treated as explicit-only: its own description claims every new page, but here a new landing page goes to `design-taste-frontend` (row 38) unless the user names Hallmark (row 1).
+- **Explicit-only skills.** `pick-ui-library`, `prototype`, `learn-taste`, `review-animations` and `ask-emil` set `disable-model-invocation`. Load one only if the user names it, or if the user's main ask *is* that workflow (rows 11–14). `ask-emil` is a second router for the Emil skills only: load it only when the user names it, and route with this file otherwise. The seven taste classics (`design-taste-frontend-v1`, `design-taste-frontend-v2-experimental`, `gpt-taste`, `high-end-visual-design`, `minimalist-ui`, `industrial-brutalist-ui`, `stitch-design-taste`) are explicit-only too: load one only when the user's own words name it or its look (row 36), or when their main ask is its one workflow (a Stitch `DESIGN.md`, row 7). A vibe adjective ("clean", "premium", "expensive", "calm", "modern") is not a named look: it goes to row 38 or 42. An improve sweep never loads a classic. A passing mention of "toasts", "prototype" or "review" doesn't count. `hallmark` is also treated as explicit-only: its own description claims every new page, but here a new landing page goes to `design-taste-frontend` (row 38) unless the user names Hallmark (row 1).
 - **Screenshots.** A screenshot, Figma frame or mock that the user supplies never goes to `image-to-code`, because that skill ignores supplied images and generates its own. Use `ui-ux-design` with the image as the reference.
 - **Platform words.** `mobile-native` is web on phones, not native. `apple-design` is web only. `write-swift` is not a UI skill. `animate-expo` is React Native, not web.
 - **GSAP is not the default.** The `gsap-*` descriptions claim every animation request. Use GSAP only per row 10. Otherwise use Emil `animate`.
 - **Skills that change things outside the code you were asked to edit.** Ask the user before any of these, and say what will happen:
-  - installing packages or browsers (`fix-layout-shift` installs Playwright and ffmpeg and launches Chrome; `shadcn`'s CLI `init`, `add` and `apply`; `hallmark`'s install scripts);
+  - installing packages or browsers (`fix-layout-shift` installs Playwright and ffmpeg and launches Chrome; `shadcn`'s CLI `init`, `add` and `apply`; `hallmark`'s install scripts; the `npm install` lines in the taste classics);
+  - arming a hook that can block finishing (`design-taste-frontend` registers a Stop hook that re-runs its browser checks once a build is armed; see its index Patch for how to end it);
   - driving a browser against the app (`fix-layout-shift`, `interrupt-ui`): only on a local or test environment with demo data, never production;
   - calling a paid or external API (`hallmark`'s image steps need `TOGETHER_API_KEY`);
-  - writing files outside the task (`ui-ux-pro-max --persist`, `hallmark`'s `.hallmark/`, `fix-layout-shift`'s harness and recordings);
+  - writing files outside the task (`ui-ux-pro-max --persist`, `hallmark`'s `.hallmark/`, `fix-layout-shift`'s harness and recordings, `design-taste-frontend`'s 38 MB `assets/` copy and `.taste-skill/` folder);
   - changing the project's instruction or design files (`learn-taste` proposes rules for `DESIGN.md`, `CLAUDE.md` or `AGENTS.md`): it must propose and wait, and the user approves each rule and its location.
   Each of these skills has a read-only or reasoning-only mode; use it when the user hasn't agreed.
 - **Ask at most one question**, and only when the platform or deliverable is unknown *and* the answer changes the route. Otherwise pick the default route and state your assumption.
@@ -151,13 +152,14 @@ Then hand off:
 
 | Mistake | Correct route |
 |---|---|
-| Routing on the folder (`ui-ux-motion-*` must be motion) | `write-swift` is Swift, `break-ui` is data, `full-output-enforcement` is output length. Use the index. |
+| Routing on the folder (`ui-ux-motion-*` must be motion) | `write-swift` is Swift, `break-ui` is data, `stitch-design-taste` writes a Stitch `DESIGN.md`. Use the index. |
 | Loading two taste skills "to combine the best of both" | They contradict each other. One look owner. |
 | Supplied screenshot sent to `image-to-code` | `ui-ux-design`, with the image as reference |
 | "Animate this" sent to `gsap-core` because its description matches | `animate`, unless GSAP is named or the code already uses it |
 | RN or SwiftUI sent to `mobile-native` or `apple-design` | `animate-expo` / `swiftui-expert-skill` |
 | SwiftUI view work sent to `write-swift` | `swiftui-expert-skill` (add `write-swift` only for concurrency) |
-| Admin dashboard sent to `design-taste-frontend` with no vendor system named | Its default look excludes dashboards. Use `ui-ux-design` + `ui-ux-pro-max` (row 39). If a vendor system is named, use `design-taste-frontend` (row 35). |
+| Admin dashboard or app screen sent to `design-taste-frontend` | It builds marketing websites only. Use `ui-ux-design` + `ui-ux-pro-max` (row 39), or row 35 when a vendor system is named. |
+| "Make it look premium" sent to `high-end-visual-design` (or "clean" to `minimalist-ui`) | The classics are explicit-only. A vibe word is not a named look: row 38 for a new marketing site, row 42 otherwise. |
 | Auto-loading `review-animations` because a diff contains CSS | It is explicit-only. |
 | Refusing `pick-ui-library` or `prototype` when the user's whole request *is* "which library?" or "give me variants to flip through" | That counts as explicit. Load it (rows 11–12). |
 | Treating "read around the UI skills and improve X" or "make the UI better" as one `ui-ux-design` task | Run the improve sweep (row 2). Several lenses, one merged findings list, fixes made under the skill that owns each one. |
