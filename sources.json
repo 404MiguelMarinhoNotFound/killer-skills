@@ -112,6 +112,25 @@
     "ui-ux/ui-ux-hallmark": {
       "repo": "https://github.com/Nutlope/hallmark.git",
       "subdir": "skills/hallmark"
+    },
+    "ui-ux/ui-ux-taste-design-taste-frontend": {
+      "repo": "https://github.com/Leonxlnx/taste-skill.git",
+      "subdir": "skills/taste-skill",
+      "license": "LICENSE"
+    },
+    "ui-ux/ui-ux-taste-classics": {
+      "repo": "https://github.com/Leonxlnx/taste-skill-classics.git",
+      "subdir": "skills",
+      "prefix": "ui-ux-taste-",
+      "names": "frontmatter",
+      "license": "LICENSE"
+    },
+    "ui-ux/ui-ux-taste-imagegen": {
+      "repo": "https://github.com/Leonxlnx/imagegen-skills.git",
+      "subdir": "skills",
+      "prefix": "ui-ux-taste-",
+      "names": "frontmatter",
+      "license": "LICENSE"
     }
   },
   "local": [
@@ -133,19 +152,6 @@
     "seo",
     "swarm-supervisor",
     "ui-ux/ui-ux-design",
-    "ui-ux/ui-ux-pro-max",
-    "ui-ux/ui-ux-taste-brandkit",
-    "ui-ux/ui-ux-taste-design-taste-frontend",
-    "ui-ux/ui-ux-taste-design-taste-frontend-v1",
-    "ui-ux/ui-ux-taste-full-output-enforcement",
-    "ui-ux/ui-ux-taste-gpt-taste",
-    "ui-ux/ui-ux-taste-high-end-visual-design",
-    "ui-ux/ui-ux-taste-image-to-code",
-    "ui-ux/ui-ux-taste-imagegen-frontend-mobile",
-    "ui-ux/ui-ux-taste-imagegen-frontend-web",
-    "ui-ux/ui-ux-taste-industrial-brutalist-ui",
-    "ui-ux/ui-ux-taste-minimalist-ui",
-    "ui-ux/ui-ux-taste-redesign-existing-projects",
-    "ui-ux/ui-ux-taste-stitch-design-taste"
+    "ui-ux/ui-ux-pro-max"
   ]
 }
