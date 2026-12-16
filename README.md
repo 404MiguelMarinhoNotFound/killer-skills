@@ -2,8 +2,6 @@
 
 One place for all my agent skills. Each skill is a folder with a `SKILL.md` that Claude Code, Codex and other agents can load. Most are pulled from their upstream repos by `pull.ps1`, so they stay current. The rest are written here.
 
-> **Keep this repo private.** `humanizer/references/` holds purchased, copyrighted books and articles. Never make the repo public or copy that folder anywhere public.
-
 ## What's inside
 
 About 260 skills, in three groups.
