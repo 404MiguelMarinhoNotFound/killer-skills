@@ -226,4 +226,360 @@ function Remove-SkillLink {
     else { [IO.File]::Delete($Path) }
 }
 
-Export-ModuleMember -Function Get-RepoSkills, Test-RepoSkills, Resolve-Targets, Get-DefaultHome, Get-SkillLinkTarget, New-SkillLink, Remove-SkillLink
+# ---------------------------------------------------------------- record
+
+function Read-InstallRecord {
+    [CmdletBinding()]
+    param([Parameter(Mandatory = $true)][string]$TargetPath)
+    $file = Join-Path $TargetPath $script:RecordFile
+    $result = [pscustomobject]@{ Ok = $true; Exists = $false; Repo = $null; Skills = @{}; Warning = $null }
+    if (-not (Test-Path -LiteralPath $file -PathType Leaf)) { return $result }
+    $result.Exists = $true
+    try {
+        $data = Get-Content -Raw -Encoding UTF8 -LiteralPath $file | ConvertFrom-Json -ErrorAction Stop
+        if ($null -eq $data -or $null -eq $data.PSObject.Properties['skills']) { throw 'no skills' }
+        $result.Repo = [string](Get-JsonProperty $data 'repo')
+        foreach ($p in @($data.skills.PSObject.Properties)) {
+            $result.Skills[$p.Name] = @{
+                mode   = [string](Get-JsonProperty $p.Value 'mode')
+                source = [string](Get-JsonProperty $p.Value 'source')
+                hash   = Get-JsonProperty $p.Value 'hash'
+            }
+        }
+    }
+    catch {
+        $result.Ok = $false
+        $result.Skills = @{}
+        $result.Warning = "record unreadable: $file ($($_.Exception.Message))"
+    }
+    return $result
+}
+
+function Write-InstallRecord {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][string]$TargetPath,
+        [Parameter(Mandatory = $true)][string]$Repo,
+        [Parameter(Mandatory = $true)][hashtable]$Skills
+    )
+    $sorted = [ordered]@{}
+    foreach ($k in ($Skills.Keys | Sort-Object)) {
+        $v = $Skills[$k]
+        $sorted[$k] = [ordered]@{ mode = $v.mode; source = $v.source; hash = $v.hash }
+    }
+    $doc = [ordered]@{ version = 1; repo = $Repo; skills = $sorted }
+    $json = ($doc | ConvertTo-Json -Depth 6) -replace "`r`n", "`n"
+    [IO.File]::WriteAllText((Join-Path $TargetPath $script:RecordFile), $json + "`n", $script:Utf8NoBom)
+}
+
+function Get-SkillHash {
+    [CmdletBinding()]
+    param([Parameter(Mandatory = $true)][string]$Path)
+    $base = [IO.Path]::GetFullPath($Path).TrimEnd('\', '/')
+    $files = @(Get-ChildItem -LiteralPath $base -Recurse -File -Force | Where-Object { $_.Name -ne $script:MarkerFile })
+    $rels = @($files | ForEach-Object { $_.FullName.Substring($base.Length).TrimStart('\', '/') -replace '\\', '/' })
+    [Array]::Sort($rels, [StringComparer]::Ordinal)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        foreach ($rel in $rels) {
+            $name = [Text.Encoding]::UTF8.GetBytes($rel)
+            $null = $sha.TransformBlock($name, 0, $name.Length, $null, 0)
+            $zero = [byte[]]@(0)
+            $null = $sha.TransformBlock($zero, 0, 1, $null, 0)
+            $bytes = [IO.File]::ReadAllBytes((Join-Path $base $rel))
+            $null = $sha.TransformBlock($bytes, 0, $bytes.Length, $null, 0)
+        }
+        $null = $sha.TransformFinalBlock([byte[]]@(), 0, 0)
+        return (($sha.Hash | ForEach-Object { $_.ToString('x2') }) -join '')
+    }
+    finally { $sha.Dispose() }
+}
+
+# ---------------------------------------------------------------- sync
+
+function Test-PathUnder([string]$Path, [string]$Root) {
+    if (-not $Path -or -not $Root) { return $false }
+    $p = [IO.Path]::GetFullPath($Path).TrimEnd('\', '/')
+    $r = [IO.Path]::GetFullPath($Root).TrimEnd('\', '/')
+    $cmp = [StringComparison]::Ordinal
+    if (Test-IsWindows) { $cmp = [StringComparison]::OrdinalIgnoreCase }
+    return ($p.Equals($r, $cmp) -or $p.StartsWith($r + [IO.Path]::DirectorySeparatorChar, $cmp) -or $p.StartsWith($r + '/', $cmp))
+}
+
+function Test-PathTaken([string]$Path) {
+    return ((Test-Path -LiteralPath $Path) -or $null -ne (Get-LinkItem $Path))
+}
+
+function New-Action([string]$Kind, [string]$Name, $Target, [string]$Path, [string]$Source, [string]$Reason) {
+    return [pscustomobject]@{ Kind = $Kind; Name = $Name; Target = $Target.Name; Path = $Path; Source = $Source; Reason = $Reason }
+}
+
+# What we own in a target: what the record lists, plus anything we can recognize
+# (a link into the repo, or a folder carrying our marker), so a lost or broken
+# record never orphans an install.
+function Get-OwnedSkills($Target, [string]$RepoRoot, $Record) {
+    $owned = @{}
+    foreach ($k in $Record.Skills.Keys) { $owned[$k] = $Record.Skills[$k] }
+    if (-not (Test-Path -LiteralPath $Target.Path -PathType Container)) { return $owned }
+    foreach ($item in @(Get-ChildItem -LiteralPath $Target.Path -Force -ErrorAction SilentlyContinue)) {
+        if ($item.Name.StartsWith('.')) { continue }
+        if ($owned.ContainsKey($item.Name)) { continue }
+        $lt = Get-SkillLinkTarget -Path $item.FullName
+        if ($lt) {
+            if ((Test-PathUnder $lt $RepoRoot) -or (Test-PathUnder $lt $Record.Repo)) {
+                $owned[$item.Name] = @{ mode = 'link'; source = $lt; hash = $null }
+            }
+            continue
+        }
+        $marker = Join-Path $item.FullName $script:MarkerFile
+        if ($item.PSIsContainer -and (Test-Path -LiteralPath $marker -PathType Leaf)) {
+            $rel = ([IO.File]::ReadAllText($marker)).Trim()
+            $owned[$item.Name] = @{ mode = 'copy'; source = (Join-Path $RepoRoot $rel); hash = $null }
+        }
+    }
+    return $owned
+}
+
+function Get-SyncPlan {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)]$Target,
+        [AllowEmptyCollection()][object[]]$Skills = @(),
+        [Parameter(Mandatory = $true)][string]$RepoRoot,
+        [switch]$Adopt,
+        [switch]$Uninstall
+    )
+    $RepoRoot = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\', '/')
+    $record = Read-InstallRecord -TargetPath $Target.Path
+    $plan = @()
+    if (-not $record.Ok) { $plan += New-Action 'note' '' $Target '' '' $record.Warning }
+
+    $desired = @{}
+    if (-not $Uninstall) {
+        foreach ($s in $Skills) {
+            if (@($Target.Skip) -contains $s.Name) { continue }
+            $desired[$s.Name] = $s
+        }
+    }
+    $owned = Get-OwnedSkills $Target $RepoRoot $record
+
+    $names = @(@($desired.Keys) + @($owned.Keys) | Sort-Object -Unique)
+    foreach ($name in $names) {
+        $path = Join-Path $Target.Path $name
+        $want = $desired.ContainsKey($name)
+        $have = $owned.ContainsKey($name)
+        $taken = Test-PathTaken $path
+        $source = $null
+        if ($want) { $source = $desired[$name].Path }
+
+        if ($want -and -not $have) {
+            if (-not $taken) { $plan += New-Action 'add' $name $Target $path $source '' }
+            elseif ($Adopt) { $plan += New-Action 'adopt' $name $Target $path $source 'existing folder backed up' }
+            else { $plan += New-Action 'conflict' $name $Target $path $source 'exists, not installed by killer-skills' }
+            continue
+        }
+
+        $rec = $owned[$name]
+        $linkTarget = $null
+        if ($taken) { $linkTarget = Get-SkillLinkTarget -Path $path }
+        $isLink = [bool]$linkTarget -or ($taken -and $null -ne (Get-LinkItem $path) -and ((Get-LinkItem $path).Attributes -band [IO.FileAttributes]::ReparsePoint))
+        $editedCopy = $false
+        if ($taken -and -not $isLink -and $rec.mode -eq 'copy') {
+            $installedHash = Get-SkillHash -Path $path
+            $editedCopy = (-not $rec.hash) -or ($installedHash -ne $rec.hash)
+            if ($editedCopy -and $want -and -not $rec.hash -and $installedHash -eq (Get-SkillHash -Path $source)) { $editedCopy = $false }
+        }
+
+        if (-not $want) {
+            if ($editedCopy) { $plan += New-Action 'backup-remove' $name $Target $path $null 'edited by hand' }
+            else { $plan += New-Action 'remove' $name $Target $path $null '' }
+            continue
+        }
+
+        # owned and desired
+        if (-not $taken) { $plan += New-Action 'add' $name $Target $path $source 'missing'; continue }
+        if ($rec.mode -ne $Target.Mode) {
+            if ($editedCopy) { $plan += New-Action 'backup-remove' $name $Target $path $null 'edited by hand' }
+            else { $plan += New-Action 'remove' $name $Target $path $null "mode changed to $($Target.Mode)" }
+            $plan += New-Action 'add' $name $Target $path $source "mode changed to $($Target.Mode)"
+            continue
+        }
+        if ($Target.Mode -eq 'link') {
+            if (-not $isLink) {
+                $plan += New-Action 'conflict' $name $Target $path $source 'exists, not installed by killer-skills'
+            }
+            elseif ($linkTarget -and (Test-PathUnder $linkTarget $source) -and (Test-PathUnder $source $linkTarget)) {
+                $plan += New-Action 'keep' $name $Target $path $source ''
+            }
+            else { $plan += New-Action 'relink' $name $Target $path $source '' }
+            continue
+        }
+        # copy mode
+        if ($editedCopy) {
+            $plan += New-Action 'backup-remove' $name $Target $path $null 'edited by hand'
+            $plan += New-Action 'add' $name $Target $path $source 'edited by hand'
+        }
+        elseif ($rec.hash -ne (Get-SkillHash -Path $source)) { $plan += New-Action 'update' $name $Target $path $source '' }
+        else { $plan += New-Action 'keep' $name $Target $path $source '' }
+    }
+    return $plan
+}
+
+function Install-OneSkill($Target, [string]$Path, [string]$Source, [string]$RepoRoot, [hashtable]$Skills, [string]$Name) {
+    if ($Target.Mode -eq 'link') {
+        New-SkillLink -Path $Path -Target $Source
+        $Skills[$Name] = @{ mode = 'link'; source = $Source; hash = $null }
+    }
+    else {
+        Copy-Item -LiteralPath $Source -Destination $Path -Recurse -Force
+        $rel = $Source.Substring($RepoRoot.Length).TrimStart('\', '/') -replace '\\', '/'
+        [IO.File]::WriteAllText((Join-Path $Path $script:MarkerFile), $rel + "`n", $script:Utf8NoBom)
+        $Skills[$Name] = @{ mode = 'copy'; source = $Source; hash = (Get-SkillHash -Path $Source) }
+    }
+}
+
+function Remove-OwnedEntry([string]$Path) {
+    if ($null -ne (Get-SkillLinkTarget -Path $Path)) { Remove-SkillLink -Path $Path; return }
+    $item = Get-LinkItem $Path
+    if ($null -eq $item) { return }
+    if ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "refusing to delete an unrecognized link: $Path" }
+    Remove-Item -LiteralPath $Path -Recurse -Force
+}
+
+function Move-ToBackup([string]$Path, [string]$BackupRoot, [string]$Name) {
+    if ($null -ne (Get-SkillLinkTarget -Path $Path)) { Remove-SkillLink -Path $Path; return $false }
+    if (-not (Test-Path -LiteralPath $BackupRoot)) { New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null }
+    Move-Item -LiteralPath $Path -Destination (Join-Path $BackupRoot $Name)
+    return $true
+}
+
+function Invoke-SyncPlan {
+    [CmdletBinding()]
+    param(
+        [AllowEmptyCollection()][object[]]$Plan = @(),
+        [Parameter(Mandatory = $true)]$Target,
+        [Parameter(Mandatory = $true)][string]$RepoRoot,
+        [switch]$WhatIf
+    )
+    $RepoRoot = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\', '/')
+    $counts = [pscustomobject]@{ Added = 0; Updated = 0; Removed = 0; Conflicts = 0; BackedUp = 0 }
+    $order = @('backup-remove', 'remove', 'relink', 'update', 'adopt', 'add')
+    foreach ($a in $Plan) {
+        switch ($a.Kind) {
+            'add' { $counts.Added++ }
+            'adopt' { $counts.Added++; $counts.BackedUp++ }
+            'update' { $counts.Updated++ }
+            'relink' { $counts.Updated++ }
+            'remove' { $counts.Removed++ }
+            'backup-remove' { $counts.Removed++; $counts.BackedUp++ }
+            'conflict' { $counts.Conflicts++ }
+        }
+    }
+    if ($WhatIf) { return $counts }
+
+    $todo = @($Plan | Where-Object { $order -contains $_.Kind })
+    if ($todo.Count -eq 0 -and (Read-InstallRecord -TargetPath $Target.Path).Exists) { return $counts }
+    if (-not (Test-Path -LiteralPath $Target.Path)) { New-Item -ItemType Directory -Path $Target.Path -Force | Out-Null }
+
+    $record = Read-InstallRecord -TargetPath $Target.Path
+    $skills = @{}
+    foreach ($k in $record.Skills.Keys) { $skills[$k] = $record.Skills[$k] }
+    # Entries we recognized without a record get recorded as we go.
+    foreach ($a in $Plan) {
+        if (@('keep') -contains $a.Kind -and -not $skills.ContainsKey($a.Name)) {
+            $hash = $null
+            if ($Target.Mode -eq 'copy') { $hash = Get-SkillHash -Path $a.Source }
+            $skills[$a.Name] = @{ mode = $Target.Mode; source = $a.Source; hash = $hash }
+        }
+    }
+    $backupRoot = Join-Path (Join-Path (Split-Path $Target.Path -Parent) '.killer-skills-backup') (Get-Date -Format 'yyyyMMdd-HHmmss')
+
+    foreach ($kind in $order) {
+        foreach ($a in @($Plan | Where-Object { $_.Kind -eq $kind })) {
+            switch ($kind) {
+                'backup-remove' {
+                    Move-ToBackup $a.Path $backupRoot $a.Name | Out-Null
+                    $skills.Remove($a.Name)
+                }
+                'remove' {
+                    Remove-OwnedEntry $a.Path
+                    $skills.Remove($a.Name)
+                }
+                'relink' {
+                    Remove-SkillLink -Path $a.Path
+                    Install-OneSkill $Target $a.Path $a.Source $RepoRoot $skills $a.Name
+                }
+                'update' {
+                    Remove-OwnedEntry $a.Path
+                    Install-OneSkill $Target $a.Path $a.Source $RepoRoot $skills $a.Name
+                }
+                'adopt' {
+                    Move-ToBackup $a.Path $backupRoot $a.Name | Out-Null
+                    Install-OneSkill $Target $a.Path $a.Source $RepoRoot $skills $a.Name
+                }
+                'add' {
+                    Install-OneSkill $Target $a.Path $a.Source $RepoRoot $skills $a.Name
+                }
+            }
+            Write-InstallRecord -TargetPath $Target.Path -Repo $RepoRoot -Skills $skills
+        }
+    }
+    Write-InstallRecord -TargetPath $Target.Path -Repo $RepoRoot -Skills $skills
+    return $counts
+}
+
+# ---------------------------------------------------------------- warnings
+
+function Find-MissingSiblings {
+    [CmdletBinding()]
+    param(
+        [AllowEmptyCollection()][object[]]$Skills = @(),
+        [AllowEmptyCollection()][object[]]$AllSkills = @(),
+        [Parameter(Mandatory = $true)]$Target
+    )
+    $installed = @{}
+    foreach ($s in $Skills) { if (@($Target.Skip) -notcontains $s.Name) { $installed[$s.Name] = $true } }
+    $known = @{}
+    foreach ($s in $AllSkills) { $known[$s.Name] = $true }
+    $out = @()
+    foreach ($s in $Skills) {
+        if (-not $installed.ContainsKey($s.Name)) { continue }
+        $seen = @{}
+        foreach ($f in @(Get-ChildItem -LiteralPath $s.Path -Recurse -File -Filter '*.md' -ErrorAction SilentlyContinue)) {
+            $text = [IO.File]::ReadAllText($f.FullName)
+            foreach ($m in [regex]::Matches($text, '(?<![\w.])\.\./(?:\.\./)?([a-z0-9]+(?:-[a-z0-9]+)*)/')) {
+                $n = $m.Groups[1].Value
+                if ($n -eq $s.Name -or $seen.ContainsKey($n)) { continue }
+                $seen[$n] = $true
+                if ($known.ContainsKey($n) -and -not $installed.ContainsKey($n)) {
+                    $out += "$($Target.Name): $($s.Name) references '$n', which is not installed there"
+                }
+            }
+        }
+    }
+    return $out
+}
+
+function Find-PluginOverlap {
+    [CmdletBinding()]
+    param(
+        [AllowEmptyCollection()][object[]]$Skills = @(),
+        [string]$PluginsDir
+    )
+    if (-not $PluginsDir) { $PluginsDir = Join-Path (Get-DefaultHome) '.claude/plugins' }
+    if (-not (Test-Path -LiteralPath $PluginsDir -PathType Container)) { return @() }
+    $pluginNames = @{}
+    foreach ($f in @(Get-ChildItem -LiteralPath $PluginsDir -Recurse -File -Filter 'SKILL.md' -ErrorAction SilentlyContinue)) {
+        $n = (Get-SkillFrontmatter -Path $f.FullName).Name
+        if ($n) { $pluginNames[$n] = $true }
+    }
+    $out = @()
+    foreach ($s in $Skills) {
+        $up = $s.UpstreamName
+        if ($up -and $pluginNames.ContainsKey($up)) { $out += "$($s.Name) (plugin skill '$up')" }
+        elseif ($pluginNames.ContainsKey($s.Name)) { $out += "$($s.Name) (plugin skill '$($s.Name)')" }
+    }
+    return $out
+}
+
+Export-ModuleMember -Function Get-RepoSkills, Test-RepoSkills, Resolve-Targets, Get-DefaultHome, Get-SkillLinkTarget, New-SkillLink, Remove-SkillLink, Read-InstallRecord, Write-InstallRecord, Get-SkillHash, Get-SyncPlan, Invoke-SyncPlan, Find-MissingSiblings, Find-PluginOverlap
