@@ -78,6 +78,7 @@ Describe 'pull.ps1 labels' {
         $text | Should -Match '(?m)^  ks-upstream-name: retro$'
         $text | Should -Match ("(?m)^  ks-commit: $commit$")
         $text | Should -Match '(?m)^  ks-via: killer-skills$'
+        $text | Should -Match ('(?m)^  ks-source: "?' + [regex]::Escape($url) + '#skills"?$')
     }
 
     It 'records names in the lock' {

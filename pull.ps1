@@ -221,14 +221,14 @@ function Set-EntryNames {
 
     $map = @{}
     foreach ($item in $plan) { $map[$item.Upstream] = $item.Final }
-    $source = $Source.Repo
-    if ($Source.Subdir) { $source = "$source#$($Source.Subdir)" }
+    $provenance = $Source.Repo
+    if ($Source.Subdir) { $provenance = "$provenance#$($Source.Subdir)" }
     foreach ($item in $plan) {
         Set-SkillName -Path (Join-Path $item.Folder "SKILL.md") -Name $item.Final
     }
     Update-SiblingReferences -Root $dest -Map $map | Out-Null
     foreach ($item in $plan) {
-        Set-SkillProvenance -Path (Join-Path $item.Folder "SKILL.md") -Source $source -UpstreamName $item.Upstream -Commit $Commit
+        Set-SkillProvenance -Path (Join-Path $item.Folder "SKILL.md") -Source $provenance -UpstreamName $item.Upstream -Commit $Commit
     }
 
     $names = [ordered]@{}
