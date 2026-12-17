@@ -104,23 +104,29 @@ Duplicate install names stop the whole install (the flat namespace would be ambi
 
 ### 4. Agents are data: `targets.json`
 
+Copilot in VS Code reads `~/.agents/skills` (you checked this on your machine), so it's covered by the Codex folder and has no target of its own. Two targets:
+
 ```json
 {
   "targets": {
-    "claude":  { "path": "~/.claude/skills",  "mode": "link", "enabled": true },
-    "codex":   { "path": "~/.agents/skills",  "mode": "link", "enabled": true },
-    "copilot": { "path": "~/.copilot/skills", "mode": "link", "enabled": false,
-                 "note": "Copilot also reads ~/.claude/skills and ~/.agents/skills; enabling this would show each skill again" }
+    "claude": { "path": "~/.claude/skills", "mode": "link",
+                "detect": [ {"dir": "~/.claude"}, {"command": "claude"} ] },
+    "agents": { "path": "~/.agents/skills", "mode": "link",
+                "detect": [ {"dir": "~/.codex"}, {"command": "codex"},
+                            {"glob": "~/.vscode/extensions/github.copilot-chat-*"},
+                            {"glob": "~/.vscode-insiders/extensions/github.copilot-chat-*"} ],
+                "note": "read by Codex and VS Code Copilot" }
   },
   "skip": { "claude": [] }
 }
 ```
 
+**Auto-detection.** Each target is `auto` by default: it's used if any of its `detect` signs is true. There are three kinds of sign: a folder exists, a command is on PATH, or a file pattern matches. A git-ignored `targets.local.json` can force a target `on` or `off` on one machine, and `-Target <name>` runs one target regardless of detection. If a target that was installed before is no longer detected, nothing is deleted: the run reports what's left there and how to remove it (`-Uninstall -Target <name>`). Adding an agent later is one entry in this file.
+
 - `~` expands to the user's home on every OS. A path may also be given per OS (`"path": {"windows": …, "default": …}`).
 - `mode` is `link` (default) or `copy`, per target, so an agent that doesn't follow links falls back to copying.
 - `skip` lists skill names to leave out per target, for example skills that a plugin already provides there.
 - The check also warns, per target, when an installed skill references (by relative path) a sibling that is skipped or missing in that target, including `../../x/` references from inside `references/`.
-- **Avoiding duplicates:** Copilot appears to read `~/.claude/skills` and `~/.agents/skills` too, so by default we install into those two and *not* into `~/.copilot/skills`. Claude Code needs every skill in `~/.claude/skills`, and Codex needs every skill in `~/.agents/skills`. So if Copilot doesn't merge same-named skills it will list each one twice, and no setting here avoids that without taking skills away from Claude Code or Codex. It's checked on the real machine, then accepted and reported (my call).
 
 ### 5. Reconcile, per target
 
@@ -183,7 +189,7 @@ The checker runs over the real repo in CI.
 - Everything goes global; no subset.
 - Approach B: keep the repo grouped, and install with a script.
 - Agent-agnostic, through a data file.
-- Targets now: VS Code Copilot, Claude Code, Codex.
+- Targets now: Claude Code (`~/.claude/skills`), and Codex + VS Code Copilot (both read `~/.agents/skills`).
 - Sync must handle removals precisely and never touch foreign skills.
 - Naming: `<recognizable source label>-<skill>` for pulled skills, a bare name for your own (section 1).
 
@@ -192,15 +198,14 @@ The checker runs over the real repo in CI.
 - The per-source labels in the naming table, including the one-off ones, and the shared `taste` label.
 - Bare-name rewriting is limited to exact matches of a sibling's upstream name in backticks or after `/`. Prose mentions without backticks are left alone.
 - Skills that a plugin also provides: the `skip` list starts empty, and `-WhatIf` prints a note for any installed plugin whose skill names match ours (Claude Code plugins under `~/.claude/plugins`), so you can decide.
-- If Copilot shows skills twice (from `~/.claude/skills` and `~/.agents/skills`), that's accepted for now and reported to you. Every option for removing it costs Claude Code or Codex skills.
 - Link mode by default (instant updates); copy mode is available per target.
-- Install into `~/.claude/skills` + `~/.agents/skills` only. `~/.copilot/skills` is off by default to avoid duplicates in Copilot.
+- Auto-detection signs per target, as listed in section 4. A target that's no longer detected is reported, never cleaned up automatically.
 - PowerShell for the installer, matching `pull.ps1`.
 - Windows is the primary OS to test (assumed from `pull.ps1`). macOS/Linux are supported through symlinks.
 
 ## Left to the builder
 
-- Verify on the real machine, with a throwaway probe skill: which folders Copilot reads, and whether it shows duplicates; whether Codex discovers linked skills (otherwise set `codex` to `copy`); whether Claude Code follows junctions.
+- Verify on the real machine, with a throwaway probe skill: whether Codex and Copilot discover linked skills in `~/.agents/skills` (otherwise set that target to `copy`), and whether Claude Code follows junctions.
 - The exact format of the record file, and the hashing method for copies.
 - Wording of the output.
 - The README section on installing, which replaces the current "By hand" bullet.
