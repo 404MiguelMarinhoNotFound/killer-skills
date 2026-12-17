@@ -184,4 +184,46 @@ function Resolve-Targets {
     return $result
 }
 
-Export-ModuleMember -Function Get-RepoSkills, Test-RepoSkills, Resolve-Targets, Get-DefaultHome
+# ---------------------------------------------------------------- links
+
+function Get-LinkItem([string]$Path) {
+    return Get-Item -LiteralPath $Path -Force -ErrorAction SilentlyContinue
+}
+
+function Get-SkillLinkTarget {
+    [CmdletBinding()]
+    param([Parameter(Mandatory = $true)][string]$Path)
+    $item = Get-LinkItem $Path
+    if ($null -eq $item) { return $null }
+    if (-not ($item.Attributes -band [IO.FileAttributes]::ReparsePoint)) { return $null }
+    $linkType = $null
+    if ($item.PSObject.Properties['LinkType']) { $linkType = $item.LinkType }
+    if (@('Junction', 'SymbolicLink') -notcontains $linkType) { return $null }
+    $target = @($item.Target)[0]
+    if (-not $target) { return $null }
+    if (-not [IO.Path]::IsPathRooted($target)) { $target = Join-Path (Split-Path $item.FullName -Parent) $target }
+    return [IO.Path]::GetFullPath($target).TrimEnd('\', '/')
+}
+
+function New-SkillLink {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][string]$Path,
+        [Parameter(Mandatory = $true)][string]$Target
+    )
+    if ((Test-Path -LiteralPath $Path) -or $null -ne (Get-LinkItem $Path)) { throw "already exists: $Path" }
+    $type = 'SymbolicLink'
+    if (Test-IsWindows) { $type = 'Junction' }
+    New-Item -ItemType $type -Path $Path -Target $Target -Force:$false | Out-Null
+}
+
+function Remove-SkillLink {
+    [CmdletBinding()]
+    param([Parameter(Mandatory = $true)][string]$Path)
+    if ($null -eq (Get-SkillLinkTarget -Path $Path)) { throw "not a link: $Path" }
+    # Remove the link entry only. A recursive delete could follow it into the repo.
+    if (Test-IsWindows) { [IO.Directory]::Delete($Path, $false) }
+    else { [IO.File]::Delete($Path) }
+}
+
+Export-ModuleMember -Function Get-RepoSkills, Test-RepoSkills, Resolve-Targets, Get-DefaultHome, Get-SkillLinkTarget, New-SkillLink, Remove-SkillLink

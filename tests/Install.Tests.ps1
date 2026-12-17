@@ -167,3 +167,63 @@ Describe 'Targets' {
         $a.Path | Should -Be ([IO.Path]::GetFullPath((Join-Path $home_ 'x/skills')))
     }
 }
+
+Describe 'Links' {
+    BeforeEach {
+        $script:repo = New-TestRoot 'repo dir'
+        $script:agent = New-TestRoot 'agent dir'
+        New-Skill $repo 's'
+    }
+
+    It 'creates a link that resolves to the source' {
+        New-SkillLink -Path (Join-Path $agent 's') -Target (Join-Path $repo 's')
+        Get-Content -Raw (Join-Path $agent 's/SKILL.md') | Should -Match 'Body of s'
+        Get-SkillLinkTarget -Path (Join-Path $agent 's') | Should -Be (Join-Path $repo 's')
+    }
+
+    It 'refuses to create a link over an existing path' {
+        New-Item -ItemType Directory -Path (Join-Path $agent 's') | Out-Null
+        { New-SkillLink -Path (Join-Path $agent 's') -Target (Join-Path $repo 's') } | Should -Throw
+    }
+
+    It 'removes the link and keeps the source' {
+        $link = Join-Path $agent 's'
+        New-SkillLink -Path $link -Target (Join-Path $repo 's')
+        Remove-SkillLink -Path $link
+        Test-Path -LiteralPath $link | Should -BeFalse
+        Test-Path -LiteralPath (Join-Path $repo 's/SKILL.md') | Should -BeTrue
+    }
+
+    It 'refuses to remove a real folder' {
+        $real = Join-Path $agent 'real'
+        New-Skill $agent 'real'
+        { Remove-SkillLink -Path $real } | Should -Throw "not a link: $real"
+        Test-Path -LiteralPath (Join-Path $real 'SKILL.md') | Should -BeTrue
+    }
+
+    It 'returns null for a real folder, a file and a missing path' {
+        New-Skill $agent 'real'
+        New-TestFile (Join-Path $agent 'file') 'x'
+        Get-SkillLinkTarget -Path (Join-Path $agent 'real') | Should -BeNullOrEmpty
+        Get-SkillLinkTarget -Path (Join-Path $agent 'file') | Should -BeNullOrEmpty
+        Get-SkillLinkTarget -Path (Join-Path $agent 'missing') | Should -BeNullOrEmpty
+    }
+
+    It 'handles a dangling link' {
+        $link = Join-Path $agent 's'
+        New-SkillLink -Path $link -Target (Join-Path $repo 's')
+        Remove-Item -LiteralPath (Join-Path $repo 's') -Recurse -Force
+        Get-SkillLinkTarget -Path $link | Should -Be (Join-Path $repo 's')
+        Remove-SkillLink -Path $link
+        @(Get-ChildItem -LiteralPath $agent -Force).Count | Should -Be 0
+    }
+
+    It 'resolves a relative sibling path through links' {
+        New-Skill $repo 'fam/a'
+        New-Skill $repo 'fam/b'
+        New-TestFile (Join-Path $repo 'fam/b/x.md') 'sibling file'
+        New-SkillLink -Path (Join-Path $agent 'a') -Target (Join-Path $repo 'fam/a')
+        New-SkillLink -Path (Join-Path $agent 'b') -Target (Join-Path $repo 'fam/b')
+        Get-Content -Raw (Join-Path (Join-Path $agent 'a') '../b/x.md') | Should -Be 'sibling file'
+    }
+}
