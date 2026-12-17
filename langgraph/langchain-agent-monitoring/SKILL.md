@@ -1,6 +1,11 @@
 ---
 name: langchain-agent-monitoring
 description: Use when monitoring an agent or LLM application in production, including choosing quality signals, scoring live runs or threads with online evaluators in LangSmith, and turning the resulting feedback into alerts, review queues, or failure analysis. Covers LLM judges, code evaluators, decision models, and targeted judge chains.
+metadata:
+  ks-source: https://github.com/langchain-ai/langchain-skills.git#skills
+  ks-upstream-name: langchain-agent-monitoring
+  ks-commit: 104ef73e27066c3eaaa1a8f5bc5fe44aed4c9aca
+  ks-via: killer-skills
 ---
 
 # Monitor agents in production

@@ -1,6 +1,11 @@
 ---
-name: domain-modeling
+name: mattpocock-domain-modeling
 description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+metadata:
+  ks-source: https://github.com/mattpocock/skills.git#skills
+  ks-upstream-name: domain-modeling
+  ks-commit: 61703f8f71d668e40369940cc95e0d758d02e67b
+  ks-via: killer-skills
 ---
 
 # Domain Modeling

@@ -1,6 +1,11 @@
 ---
 name: using-superpowers
 description: Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
+metadata:
+  ks-source: https://github.com/obra/superpowers.git#skills
+  ks-upstream-name: using-superpowers
+  ks-commit: 522986dabe61efd8bee711a6ffe30df679cf6195
+  ks-via: killer-skills
 ---
 
 <SUBAGENT-STOP>

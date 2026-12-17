@@ -3,6 +3,10 @@ name: databricks-genie-migrate
 description: "Run code conversions through Genie Migrate APIs, manage migration projects and files, retrieve results, and reconvert using selected user-provided conversion skills. Use for SQL migration, bulk file conversion, operation tracking, and user feedback through conversion skills. For classic-compute to serverless job migration, use databricks-serverless-migration-api."
 compatibility: "Requires a Genie Migrate-enabled Databricks workspace and an authenticated Databricks CLI. Python 3 is needed only for the optional batch planner."
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-genie-migrate
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.1.14"
   cli_command_groups: "genie-migrate"
 parent: databricks-core

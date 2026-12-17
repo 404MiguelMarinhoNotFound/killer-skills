@@ -3,7 +3,11 @@ name: databricks-metric-views
 description: "Unity Catalog metric views: define, create, query, and manage governed business metrics in YAML. Use when building standardized KPIs, revenue metrics, order analytics, or any reusable business metrics that need consistent definitions across teams and tools."
 compatibility: Requires databricks CLI (>= v1.0.0)
 metadata:
-  version: "0.1.1"
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-metric-views
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
+  version: "0.1.2"
 parent: databricks-core
 ---
 

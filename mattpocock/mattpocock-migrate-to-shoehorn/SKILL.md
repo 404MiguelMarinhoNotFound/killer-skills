@@ -1,6 +1,11 @@
 ---
-name: migrate-to-shoehorn
+name: mattpocock-migrate-to-shoehorn
 description: Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.
+metadata:
+  ks-source: https://github.com/mattpocock/skills.git#skills
+  ks-upstream-name: migrate-to-shoehorn
+  ks-commit: 61703f8f71d668e40369940cc95e0d758d02e67b
+  ks-via: killer-skills
 ---
 
 # Migrate to Shoehorn

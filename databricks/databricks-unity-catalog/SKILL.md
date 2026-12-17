@@ -3,6 +3,10 @@ name: databricks-unity-catalog
 description: "Unity Catalog governance, access control, and observability. Use to grant or revoke access (GRANT/REVOKE), reason about the privilege model and ownership, set up row-level security and column masks, create external locations and storage credentials, define catalogs/schemas/tables/volumes, answer \"who can read this table\", query system tables (audit, lineage, billing), work with volume files in /Volumes/, and set up connection passwords (secret scopes, Azure Key Vault, AWS Secrets Manager)."
 compatibility: Requires databricks CLI (>= v1.0.0)
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-unity-catalog
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.4.2"
   cli_command_groups: "catalogs, schemas, tables, volumes, grants, fs, external-locations, storage-credentials, system-schemas, external-lineage, connections"
 parent: databricks-core

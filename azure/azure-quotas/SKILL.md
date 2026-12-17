@@ -3,6 +3,10 @@ name: azure-quotas
 description: "Check/manage Azure quotas and usage across providers. For deployment planning, capacity validation, region selection. WHEN: \"check quotas\", \"service limits\", \"current usage\", \"request quota increase\", \"quota exceeded\", \"validate capacity\", \"regional availability\", \"provisioning limits\", \"vCPU limit\", \"how many vCPUs available in my subscription\"."
 license: MIT
 metadata:
+  ks-source: https://github.com/microsoft/azure-skills.git#skills
+  ks-upstream-name: azure-quotas
+  ks-commit: a3d98746a04f9da6fcf1ec436f007876f6751bbe
+  ks-via: killer-skills
   author: Microsoft
   version: "1.2.2"
 ---

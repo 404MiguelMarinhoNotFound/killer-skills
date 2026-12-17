@@ -4,7 +4,7 @@ For direct **standalone Azure AI Content Safety** REST/SDK calls
 (`POST {endpoint}/contentsafety/text:analyze`, `image:analyze`,
 `text:shieldPrompt`, `text/blocklists`, API `2024-09-01`). Route Azure API
 Management `llm-content-safety` policies to `azure-aigateway`, and Microsoft
-Foundry model/agent Guardrails to `microsoft-foundry`.
+Foundry model/agent Guardrails to `azure-microsoft-foundry`.
 
 > ⚠️ **Warning:** Public preview Analyze Multimodal, Custom categories (rapid),
 > Groundedness detection, Embedded SDK and Connected/Disconnected Content Safety

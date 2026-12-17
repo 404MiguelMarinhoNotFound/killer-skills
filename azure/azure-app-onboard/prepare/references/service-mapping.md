@@ -77,7 +77,7 @@ Check before mapping — delegate to specialized skill if matched:
 | Signal | Delegate To |
 |--------|-------------|
 | Copilot SDK, `@github/copilot-sdk` | `azure-hosted-copilot-sdk` |
-| Foundry agent, AI agent deployment | `microsoft-foundry` |
+| Foundry agent, AI agent deployment | `azure-microsoft-foundry` |
 
 > ⛔ **Non-Azure cloud SDK deps** (AWS/GCP/Firebase) are handled by prereq — the pipeline does NOT reach prepare with cloud SDK findings present. If you see cloud SDK findings here, prereq failed to stop — HALT and do NOT continue architecture planning.
 

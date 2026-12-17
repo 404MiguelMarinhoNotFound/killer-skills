@@ -1,6 +1,11 @@
 ---
 name: mlflow-trace-instrumentation
 description: Add or repair MLflow tracing in Python or TypeScript applications, including tracing required for evaluation. Covers framework autologging, custom spans, backend setup, and persisted trace verification.
+metadata:
+  ks-source: https://github.com/mlflow/skills.git
+  ks-upstream-name: mlflow-trace-instrumentation
+  ks-commit: 6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20
+  ks-via: killer-skills
 ---
 
 # Instrument MLflow tracing

@@ -4,6 +4,10 @@ description: "Assess and upgrade Azure workloads between plans, tiers, or SKUs, 
 license: MIT
 compatibility: python3.10+
 metadata:
+  ks-source: https://github.com/microsoft/azure-skills.git#skills
+  ks-upstream-name: azure-upgrade
+  ks-commit: a3d98746a04f9da6fcf1ec436f007876f6751bbe
+  ks-via: killer-skills
   author: Microsoft
   version: "1.2.3"
 ---

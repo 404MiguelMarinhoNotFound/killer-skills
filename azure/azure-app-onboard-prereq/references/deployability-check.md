@@ -38,7 +38,7 @@ Check if the repo's stack requires a specialized deployment skill. If a match is
 | Dependency / Pattern | `routeToSkill` | `routeReason` |
 |---------------------|----------------|---------------|
 | `@github/copilot-sdk`, `github-copilot-sdk`, `GitHub.CopilotSdk` | `azure-hosted-copilot-sdk` | `copilot-sdk-detected` |
-| `azure_ai_projects`, `azure-ai-agents`, `foundry-agents` | `microsoft-foundry` | `foundry-agents-detected` |
+| `azure_ai_projects`, `azure-ai-agents`, `foundry-agents` | `azure-microsoft-foundry` | `foundry-agents-detected` |
 
 ## f1Viable Aggregation
 

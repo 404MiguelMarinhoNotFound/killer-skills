@@ -5,3 +5,9 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Pester -CI output
+testResults.xml
+
+# Per-machine install targets
+targets.local.json

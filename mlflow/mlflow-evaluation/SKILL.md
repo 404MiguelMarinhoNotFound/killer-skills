@@ -1,6 +1,11 @@
 ---
 name: mlflow-evaluation
 description: Design MLflow scorers and run GenAI evaluation on an agent, dataset, precomputed outputs, or traces. Use for quality criteria, judges, MemAlign, datasets, evaluation runs, and results analysis.
+metadata:
+  ks-source: https://github.com/mlflow/skills.git
+  ks-upstream-name: mlflow-evaluation
+  ks-commit: 6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20
+  ks-via: killer-skills
 ---
 
 # Agent evaluation

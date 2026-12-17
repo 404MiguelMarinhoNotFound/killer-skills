@@ -5,6 +5,11 @@ description: >
   MLflow backend, then hand off to the other MLflow skills. Triggers on a SageMaker MLflow
   ARN (arn:aws:sagemaker:...:mlflow-app/... or arn:aws:sagemaker:...:mlflow-tracking-server/...)
   or "SageMaker Managed MLflow".
+metadata:
+  ks-source: https://github.com/mlflow/skills.git
+  ks-upstream-name: mlflow-sagemaker
+  ks-commit: 6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20
+  ks-via: killer-skills
 ---
 
 # Connect to SageMaker MLflow

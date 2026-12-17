@@ -1,6 +1,11 @@
 ---
 name: diagnosing-superpowers
 description: Use when a superpowers session went wrong and your human partner wants to know why — repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, "it took too long", "why is it so expensive", "what is it doing" — or wants to build a bug report for the superpowers maintainers, for the current session or a past one identified by id or path, on any harness.
+metadata:
+  ks-source: https://github.com/obra/superpowers.git#skills
+  ks-upstream-name: diagnosing-superpowers
+  ks-commit: 522986dabe61efd8bee711a6ffe30df679cf6195
+  ks-via: killer-skills
 ---
 
 # Diagnosing Superpowers

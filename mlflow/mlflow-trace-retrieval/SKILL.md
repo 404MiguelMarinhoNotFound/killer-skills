@@ -1,6 +1,11 @@
 ---
 name: mlflow-trace-retrieval
 description: Retrieve MLflow traces by ID or search by run, session, user, status, time, tags, feedback, or span fields. Use for trace lookup and filtering; retrieval alone does not require diagnosis.
+metadata:
+  ks-source: https://github.com/mlflow/skills.git
+  ks-upstream-name: mlflow-trace-retrieval
+  ks-commit: 6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20
+  ks-via: killer-skills
 ---
 
 # Retrieve MLflow traces

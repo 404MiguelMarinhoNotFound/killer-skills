@@ -1,5 +1,5 @@
 ---
-name: clean-slides
+name: pptx-clean-slides
 description: >
   Generate consulting-style PowerPoint slides from YAML, inspect/edit existing decks, and render
   slides to PNG for visual verification. Use this skill whenever the user wants to create, modify,

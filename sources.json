@@ -2,38 +2,46 @@
   "skills": {
     "superpowers": {
       "repo": "https://github.com/obra/superpowers.git",
-      "subdir": "skills"
+      "subdir": "skills",
+      "label": "superpowers"
     },
     "databricks": {
       "repo": "https://github.com/databricks/databricks-agent-skills.git",
-      "subdir": "skills"
+      "subdir": "skills",
+      "label": "databricks"
     },
     "mattpocock": {
       "repo": "https://github.com/mattpocock/skills.git",
       "subdir": "skills",
-      "prefix": "mattpocock-"
+      "label": "mattpocock",
+      "flatten": true
     },
     "azure": {
       "repo": "https://github.com/microsoft/azure-skills.git",
-      "subdir": "skills"
+      "subdir": "skills",
+      "label": "azure"
     },
     "anthropic": {
       "repo": "https://github.com/anthropics/skills.git",
-      "subdir": "skills"
+      "subdir": "skills",
+      "label": "anthropic"
     },
     "langgraph": {
       "repo": "https://github.com/langchain-ai/langchain-skills.git",
       "subdir": "skills",
+      "label": "langchain",
       "exclude": [
         ".legacy"
       ]
     },
     "mlflow": {
       "repo": "https://github.com/mlflow/skills.git",
-      "prefix": "mlflow-"
+      "label": "mlflow",
+      "flatten": true
     },
     "brag": {
       "repo": "https://github.com/latent-spaces/brag.git",
+      "label": "brag",
       "copy": [
         {
           "from": "skills/brag",
@@ -51,21 +59,25 @@
     },
     "archify": {
       "repo": "https://github.com/tt-a1i/archify.git",
-      "subdir": "archify"
+      "subdir": "archify",
+      "label": "archify"
     },
     "ui-ux/ui-ux-motion-gsap": {
       "repo": "https://github.com/greensock/gsap-skills.git",
       "subdir": "skills",
-      "prefix": "ui-ux-motion-"
+      "label": "gsap",
+      "flatten": true
     },
     "ui-ux/ui-ux-motion-emilkowalski": {
       "repo": "https://github.com/emilkowalski/skills.git",
       "subdir": "skills",
-      "prefix": "ui-ux-motion-"
+      "label": "emil",
+      "flatten": true
     },
     "graphify": {
       "repo": "https://github.com/Graphify-Labs/graphify.git",
       "subdir": "graphify",
+      "label": "graphify",
       "copy": [
         {
           "from": "skill-agents.md",
@@ -79,56 +91,68 @@
     },
     "cloudflare": {
       "repo": "https://github.com/cloudflare/skills.git",
-      "subdir": "skills"
+      "subdir": "skills",
+      "label": "cloudflare"
     },
-    "ui-ux/ui-ux-web-design-guidelines": {
+    "ui-ux/vercel-web-design-guidelines": {
       "repo": "https://github.com/vercel-labs/agent-skills.git",
-      "subdir": "skills/web-design-guidelines"
+      "subdir": "skills/web-design-guidelines",
+      "label": "vercel"
     },
-    "ui-ux/ui-ux-responsive-design": {
+    "ui-ux/wshobson-responsive-design": {
       "repo": "https://github.com/wshobson/agents.git",
-      "subdir": "plugins/ui-design/skills/responsive-design"
+      "subdir": "plugins/ui-design/skills/responsive-design",
+      "label": "wshobson"
     },
-    "ui-ux/ui-ux-design-responsive": {
+    "ui-ux/shreyas-design-responsive": {
       "repo": "https://github.com/shreyas-makes/agent-skills.git",
-      "subdir": "design-responsive"
+      "subdir": "design-responsive",
+      "label": "shreyas"
     },
-    "ui-ux/ui-ux-pwa-development": {
+    "ui-ux/claude-bootstrap-pwa-development": {
       "repo": "https://github.com/alinaqi/claude-bootstrap.git",
-      "subdir": "skills/pwa-development"
+      "subdir": "skills/pwa-development",
+      "label": "claude-bootstrap"
     },
-    "ui-ux/ui-ux-mobile-responsiveness": {
+    "ui-ux/hoodini-mobile-responsiveness": {
       "repo": "https://github.com/hoodini/ai-agents-skills.git",
-      "subdir": "skills/mobile-responsiveness"
+      "subdir": "skills/mobile-responsiveness",
+      "label": "hoodini"
     },
-    "ui-ux/ui-ux-swiftui-expert-skill": {
+    "ui-ux/swiftui-expert-skill": {
       "repo": "https://github.com/AvdLee/swiftui-agent-skill.git",
-      "subdir": "skills/swiftui-expert-skill"
+      "subdir": "skills/swiftui-expert-skill",
+      "label": "swiftui"
     },
-    "ui-ux/ui-ux-shadcn": {
+    "ui-ux/shadcn": {
       "repo": "https://github.com/shadcn-ui/ui.git",
-      "subdir": "skills/shadcn"
+      "subdir": "skills/shadcn",
+      "label": "shadcn"
     },
-    "ui-ux/ui-ux-hallmark": {
+    "ui-ux/hallmark": {
       "repo": "https://github.com/Nutlope/hallmark.git",
-      "subdir": "skills/hallmark"
+      "subdir": "skills/hallmark",
+      "label": "hallmark"
     },
-    "ui-ux/ui-ux-taste-design-taste-frontend": {
+    "ui-ux/design-taste-frontend": {
       "repo": "https://github.com/Leonxlnx/taste-skill.git",
       "subdir": "skills/taste-skill",
+      "label": "taste",
       "license": "LICENSE"
     },
     "ui-ux/ui-ux-taste-classics": {
       "repo": "https://github.com/Leonxlnx/taste-skill-classics.git",
       "subdir": "skills",
-      "prefix": "ui-ux-taste-",
+      "label": "taste",
+      "flatten": true,
       "names": "frontmatter",
       "license": "LICENSE"
     },
     "ui-ux/ui-ux-taste-imagegen": {
       "repo": "https://github.com/Leonxlnx/imagegen-skills.git",
       "subdir": "skills",
-      "prefix": "ui-ux-taste-",
+      "label": "taste",
+      "flatten": true,
       "names": "frontmatter",
       "license": "LICENSE"
     }

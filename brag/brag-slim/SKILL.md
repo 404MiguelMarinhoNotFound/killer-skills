@@ -1,6 +1,11 @@
 ---
 name: brag-slim
-description: Turn a project directory or a website URL into a short, shareable launch video with music, motion, and share copy. One file, no bundled assets — built entirely by the model with the tools already on the machine. Use when someone says "/brag-slim", "let's /brag about this", "brag about a website", "make a launch video", or wants to show off what they built. If the /brag skill is also installed, let /brag handle those phrases; it hands off here on Opus 5.5, Sonnet 5.5 and Fable 5.2.
+description: Turn a project directory or a website URL into a short, shareable launch video with music, motion, and share copy. One file, no bundled assets — built entirely by the model with the tools already on the machine. Use when someone says "/brag-slim", "let's /brag about this", "brag about a website", "make a launch video", or wants to show off what they built. If the /brag skill is also installed, let /brag handle those phrases; it hands off here on GPT‑6.3 Astra, Opus 5.5, Sonnet 5.5 and Fable 5.2.
+metadata:
+  ks-source: https://github.com/latent-spaces/brag.git
+  ks-upstream-name: brag-slim
+  ks-commit: 9768adf0ed262f6459ef9e824b56534385733a5f
+  ks-via: killer-skills
 ---
 
 # /brag-slim

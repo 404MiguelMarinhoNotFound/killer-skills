@@ -1,5 +1,5 @@
 ---
-name: databricks-agents-deploy
+name: databricks-custom-agents-deploy
 description: Deploy, debug, and troubleshoot Databricks AI agents using agents.deploy(), Mosaic AI Agent Framework, MLflow Model Serving, and RAG pipelines. Use when deploying agents to Databricks, hitting deployment failures, debugging serving endpoint errors, investigating timeouts, fixing dependency or authentication issues, or improving RAG quality on Databricks. Covers the full deploy lifecycle: log → register → deploy → monitor.
 ---
 

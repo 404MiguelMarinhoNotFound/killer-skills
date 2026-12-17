@@ -2,7 +2,7 @@
 
 For `401`/`403`, `PermissionDenied` or "works with a key, not with Entra ID" on
 Document Intelligence (DI) or Content Understanding (CU) calls, Studio pages or
-the Foundry portal CU page. Generic Foundry roles and agents: `microsoft-foundry`;
+the Foundry portal CU page. Generic Foundry roles and agents: `azure-microsoft-foundry`;
 keyless code: [auth best practices](../auth-best-practices.md).
 
 ## Rules that explain most failures

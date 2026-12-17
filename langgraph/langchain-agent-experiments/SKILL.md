@@ -1,6 +1,11 @@
 ---
 name: langchain-agent-experiments
 description: Use when testing an agent or LLM application offline in LangSmith before it ships, including building and maintaining evaluation datasets, writing the target function and evaluators, aligning LLM judges with human labels, running and comparing experiments, and diagnosing why an experiment scored badly.
+metadata:
+  ks-source: https://github.com/langchain-ai/langchain-skills.git#skills
+  ks-upstream-name: langchain-agent-experiments
+  ks-commit: 104ef73e27066c3eaaa1a8f5bc5fe44aed4c9aca
+  ks-via: killer-skills
 ---
 
 # Test agents with LangSmith experiments

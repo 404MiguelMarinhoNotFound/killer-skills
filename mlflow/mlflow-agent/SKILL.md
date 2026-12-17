@@ -7,6 +7,11 @@ description: >
   Triggers on: "use mlflow", "help with mlflow", "mlflow agent", "add mlflow to my project",
   "trace my agent", "evaluate my agent", or any MLflow task without a specific skill in mind.
 disable-model-invocation: true
+metadata:
+  ks-source: https://github.com/mlflow/skills.git
+  ks-upstream-name: mlflow-agent
+  ks-commit: 6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20
+  ks-via: killer-skills
 ---
 
 # MLflow Agent

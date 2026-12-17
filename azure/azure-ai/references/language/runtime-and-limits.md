@@ -4,7 +4,7 @@ For synchronous `POST {endpoint}/language/:analyze-text` calls (sentiment,
 key phrases, NER, PII, entity linking, language detection) that return `400`,
 `413`, `410`, or a `200` where some documents have no result. CLU, custom
 question answering and LUIS: [CLU, CQA and LUIS migration](clu-cqa-and-luis-migration.md).
-Prompting a language model deployment: `microsoft-foundry`.
+Prompting a language model deployment: `azure-microsoft-foundry`.
 
 ## Workflow
 

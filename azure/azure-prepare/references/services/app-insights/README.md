@@ -10,7 +10,7 @@ Azure Application Insights for telemetry, monitoring, and APM.
 
 ## Implementation
 
-> **→ Invoke the `appinsights-instrumentation` skill**
+> **→ Invoke the `azure-appinsights-instrumentation` skill**
 >
 > This skill has detailed guides for:
 > - Auto-instrumentation (ASP.NET Core on App Service)

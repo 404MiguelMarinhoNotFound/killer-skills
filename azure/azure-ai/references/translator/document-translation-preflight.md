@@ -2,7 +2,7 @@
 
 For Azure AI Translator Document Translation (async batch and sync single-file),
 glossary validation and Blob storage authorization. Do not use for Microsoft
-Foundry project connections (`microsoft-foundry`).
+Foundry project connections (`azure-microsoft-foundry`).
 
 ## Workflow
 

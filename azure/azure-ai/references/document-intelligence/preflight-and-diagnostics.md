@@ -3,7 +3,7 @@
 For Azure AI Document Intelligence (`v4.0`, API `2024-11-30` GA) local input/label
 preflight, v3-to-v4 migration errors, source Blob access and async
 `Operation-Location` polling. Do not use for Microsoft Foundry agent creation,
-model deployments or Foundry IQ knowledge bases (`microsoft-foundry` / `foundry-iq`).
+model deployments or Foundry IQ knowledge bases (`azure-microsoft-foundry` / `foundry-iq`).
 
 ## Workflow
 

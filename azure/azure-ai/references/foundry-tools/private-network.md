@@ -3,7 +3,7 @@
 For `403` network denials, timeouts, public DNS answers despite a private
 endpoint, Studio pages that load but cannot call the resource, and
 service-to-storage fetch failures. Building the network belongs to
-`microsoft-foundry`.
+`azure-microsoft-foundry`.
 
 ## First decide the direction
 
