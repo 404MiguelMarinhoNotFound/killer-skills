@@ -1,7 +1,7 @@
 # Installing killer-skills into agent skills folders
 
 Date: 2026-12-17
-Status: design, awaiting approval
+Status: design, awaiting approval (naming decided)
 
 ## Intent
 
@@ -51,18 +51,43 @@ Agents in scope now: **VS Code (GitHub Copilot)**, **Claude Code** (CLI and its 
 
 ## Design
 
-### 1. Names are made correct in the repo, at pull time
+### 1. Naming: the source you know it by, then the skill (decided)
 
-So that the installer never has to rename anything, every skill's folder name must be globally unique and equal to its `name:`.
+When you type `/`, the name should say where a skill comes from, using the name you'd recognize (`superpowers`, not the GitHub owner `obra`). Every skill's folder name equals its `name:` and is unique across the repo, so the installer never renames anything.
 
-- `pull.ps1` gains a normalization step for entries that use `prefix`. After moving the folders it:
-  1. sets `name:` in each `SKILL.md` to the final folder name;
-  2. rewrites references to siblings *within that entry*, using only that entry's own rename map (upstream name → final folder): relative paths (`../retro/` becomes `../mattpocock-retro/`), slash invocations (`/grill-me`) and backticked bare names. This fixes the references that are broken today.
-  - Order (builder's call, recorded): work out the final folder first (the upstream folder, or `name:` with `names: "frontmatter"`, then add the prefix unless it's already there), then set `name:` to it. Every pull starts from a fresh upstream copy, so the prefix is never added twice.
-- Entries without `prefix` keep the upstream names, which already match.
-- The 4 local skills with mismatches get `name:` edited to equal their folder. Folders don't move, so condiito is unaffected.
-- **Open, see the question below:** `ui-ux-router` names skills by their *upstream* names (`gsap-core`, `animate`) in `references/skill-index.md`, and `check_index.py` fails when those differ from `name:`. It locates skills by the *prefixed* folder (`~/.claude/skills/<folder>/` fallback). Whichever naming policy is chosen, the router gets a one-time hand update, which the checker enforces.
-- If the policy flips to "folder = upstream name" instead, the one existing name collision (`prototype`: mattpocock and Emil) must be resolved.
+**Rule**
+1. Each upstream source gets a short `label` in `sources.json`: its project name (`superpowers`, `gsap`, `shadcn`), or the person when there's no project name (`mattpocock`, `emil`). This replaces today's `prefix` field (`mattpocock-` becomes `"label": "mattpocock"`, and the `ui-ux-motion-` / `ui-ux-taste-` prefixes go).
+2. A pulled skill is named `<label>-<upstream name>`, where the upstream name is the `name:` in its `SKILL.md` (falling back to its folder).
+3. **No repeats:** if the label is already a hyphen-separated word of the upstream name, the name is kept as it is (`databricks-jobs`, `gsap-core`, `discover-azure-skills`, `using-superpowers`, `gpt-taste`).
+4. Skills written here (`local`) get no label: a bare name means it's yours. The 4 with `name:` ≠ folder get `name:` set to the folder name (folders don't move, so condiito is unaffected).
+5. The full provenance goes into metadata, not the name (step 4 below).
+
+| Source | Label | Example |
+|---|---|---|
+| obra/superpowers | `superpowers` | `brainstorming` becomes `superpowers-brainstorming` |
+| anthropics/skills | `anthropic` | `docx` becomes `anthropic-docx` |
+| mattpocock/skills | `mattpocock` | `tdd` becomes `mattpocock-tdd` |
+| emilkowalski/skills | `emil` | `animate` becomes `emil-animate` |
+| greensock/gsap-skills | `gsap` | `gsap-core` (no repeat) |
+| cloudflare/skills | `cloudflare` | `cf-cli` becomes `cloudflare-cf-cli` |
+| databricks/databricks-agent-skills | `databricks` | `databricks-jobs` (no repeat) |
+| microsoft/azure-skills | `azure` | `azure-compute` (no repeat) |
+| langchain-ai/langchain-skills | `langchain` | `langchain-build-agent` (no repeat) |
+| mlflow/skills | `mlflow` | as today |
+| Leonxlnx/taste-skill, taste-skill-classics, imagegen-skills | `taste` (one family) | `minimalist-ui` becomes `taste-minimalist-ui` |
+| one-off sources | project or author, e.g. `vercel`, `claude-bootstrap`, `wshobson`, `shreyas`, `hoodini`, `swiftui`, `shadcn`, `hallmark`, `brag`, `archify`, `graphify` | `web-design-guidelines` becomes `vercel-web-design-guidelines` |
+
+The existing `prototype` clash resolves itself (`mattpocock-prototype`, `emil-prototype`). The longest resulting name must stay at or under 64 characters, which the check enforces.
+
+**How `pull.ps1` applies it.** After it lays out an entry's folders (the existing logic, with `names: "frontmatter"` still deciding the upstream name), for each top-most skill folder it:
+1. works out the final name with the rule above, and renames the folder;
+2. sets `name:` in `SKILL.md` to that name;
+3. rewrites references to siblings *within that entry*, using only that entry's own rename map (upstream name → final name), in its `.md` files: relative paths (`../retro/`, `../../requesting-code-review/`), slash invocations (`/grill-me`) and backticked bare names that exactly match a sibling's upstream name;
+4. writes provenance into the frontmatter `metadata` map (allowed by the Agent Skills spec): `source` (repo URL and subdir), `upstream-name`, `commit`, and `via: killer-skills`. Because installs link to the repo, every agent folder carries it. `install.ps1 -List` prints it as a table: name, source, commit, and the targets it's installed in.
+
+Every pull starts from a fresh upstream copy, so labels are never added twice. Repo layout is unchanged: families keep their folders (`superpowers/`, `ui-ux/ui-ux-motion-emilkowalski/`…), and only the skill folders inside get the new names.
+
+**ui-ux-router:** this needs a one-time update to the new names, both in `references/skill-index.md` (name and folder columns) and in the text of `SKILL.md`. `check_index.py` already fails when the index disagrees with `name:` or folders, so it enforces the update.
 
 ### 2. What counts as a skill
 
@@ -95,7 +120,7 @@ Duplicate install names stop the whole install (the flat namespace would be ambi
 - `mode` is `link` (default) or `copy`, per target, so an agent that doesn't follow links falls back to copying.
 - `skip` lists skill names to leave out per target, for example skills that a plugin already provides there.
 - The check also warns, per target, when an installed skill references (by relative path) a sibling that is skipped or missing in that target, including `../../x/` references from inside `references/`.
-- **Avoiding duplicates:** Copilot appears to read `~/.claude/skills` and `~/.agents/skills` too, so by default we install into those two and *not* into `~/.copilot/skills`. Whether Copilot then shows a skill twice (once from each folder) is checked on the real machine. If it does, the fix is a `skip` or `enabled` change in this file.
+- **Avoiding duplicates:** Copilot appears to read `~/.claude/skills` and `~/.agents/skills` too, so by default we install into those two and *not* into `~/.copilot/skills`. Claude Code needs every skill in `~/.claude/skills`, and Codex needs every skill in `~/.agents/skills`. So if Copilot doesn't merge same-named skills it will list each one twice, and no setting here avoids that without taking skills away from Claude Code or Codex. It's checked on the real machine, then accepted and reported (my call).
 
 ### 5. Reconcile, per target
 
@@ -127,6 +152,7 @@ pwsh ./install.ps1 -Target codex   # one target
 pwsh ./install.ps1 -Adopt          # take over same-named folders (after backing them up)
 pwsh ./install.ps1 -Uninstall      # remove everything we own from every target, leave the rest
 pwsh ./install.ps1 -Check          # validation only (CI)
+pwsh ./install.ps1 -List           # every skill: name, source, commit, targets installed in
 pwsh ./install.ps1 -InstallHook    # add git post-merge / post-checkout hooks that run the sync
 ```
 
@@ -159,10 +185,14 @@ The checker runs over the real repo in CI.
 - Agent-agnostic, through a data file.
 - Targets now: VS Code Copilot, Claude Code, Codex.
 - Sync must handle removals precisely and never touch foreign skills.
+- Naming: `<recognizable source label>-<skill>` for pulled skills, a bare name for your own (section 1).
 
 ## My calls (correct any)
 
-- Names are fixed in the repo at pull time (rewrite `name:` and sibling references), and prefixes are kept. The alternative, dropping prefixes, would bring back generic names like `tdd`, `pr` and `animate`, which are likely to collide, and would force a rewrite of `ui-ux-router`.
+- The per-source labels in the naming table, including the one-off ones, and the shared `taste` label.
+- Bare-name rewriting is limited to exact matches of a sibling's upstream name in backticks or after `/`. Prose mentions without backticks are left alone.
+- Skills that a plugin also provides: the `skip` list starts empty, and `-WhatIf` prints a note for any installed plugin whose skill names match ours (Claude Code plugins under `~/.claude/plugins`), so you can decide.
+- If Copilot shows skills twice (from `~/.claude/skills` and `~/.agents/skills`), that's accepted for now and reported to you. Every option for removing it costs Claude Code or Codex skills.
 - Link mode by default (instant updates); copy mode is available per target.
 - Install into `~/.claude/skills` + `~/.agents/skills` only. `~/.copilot/skills` is off by default to avoid duplicates in Copilot.
 - PowerShell for the installer, matching `pull.ps1`.
