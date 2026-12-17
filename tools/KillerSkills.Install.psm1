@@ -75,4 +75,113 @@ function Test-RepoSkills {
     return [pscustomobject]@{ Fatal = $fatal; Skipped = $skipped; Valid = $valid }
 }
 
-Export-ModuleMember -Function Get-RepoSkills, Test-RepoSkills
+# ---------------------------------------------------------------- targets
+
+function Get-DefaultHome {
+    return [Environment]::GetFolderPath('UserProfile')
+}
+
+function Expand-HomePath([string]$Path, [string]$HomeDir) {
+    $p = $Path
+    if ($p -eq '~') { $p = $HomeDir }
+    elseif ($p.StartsWith('~/') -or $p.StartsWith('~\')) { $p = Join-Path $HomeDir $p.Substring(2) }
+    return [IO.Path]::GetFullPath($p)
+}
+
+function Get-JsonProperty($Object, [string]$Name) {
+    if ($null -eq $Object) { return $null }
+    $prop = $Object.PSObject.Properties[$Name]
+    if ($null -eq $prop) { return $null }
+    return $prop.Value
+}
+
+function Test-DetectSign($Sign, [string]$HomeDir) {
+    $dir = Get-JsonProperty $Sign 'dir'
+    if ($dir) {
+        if (Test-Path -LiteralPath (Expand-HomePath $dir $HomeDir) -PathType Container) { return "dir $dir" }
+        return $null
+    }
+    $cmd = Get-JsonProperty $Sign 'command'
+    if ($cmd) {
+        if (Get-Command $cmd -CommandType Application -ErrorAction SilentlyContinue) { return "command $cmd" }
+        return $null
+    }
+    $glob = Get-JsonProperty $Sign 'glob'
+    if ($glob) {
+        $full = Expand-HomePath $glob $HomeDir
+        $parent = Split-Path $full -Parent
+        $leaf = Split-Path $full -Leaf
+        if ((Test-Path -LiteralPath $parent -PathType Container) -and
+            @(Get-ChildItem -LiteralPath $parent -Filter $leaf -Force -ErrorAction SilentlyContinue).Count -gt 0) {
+            return "glob $glob"
+        }
+        return $null
+    }
+    return $null
+}
+
+function Resolve-Targets {
+    [CmdletBinding()]
+    param(
+        [Parameter(Mandatory = $true)][string]$ConfigPath,
+        [string]$LocalPath,
+        [string]$HomeDir,
+        [string]$Only
+    )
+    if (-not $HomeDir) { $HomeDir = Get-DefaultHome }
+    $config = Get-Content -Raw -Encoding UTF8 -LiteralPath $ConfigPath | ConvertFrom-Json
+    $local = $null
+    if ($LocalPath -and (Test-Path -LiteralPath $LocalPath -PathType Leaf)) {
+        $local = Get-Content -Raw -Encoding UTF8 -LiteralPath $LocalPath | ConvertFrom-Json
+    }
+
+    $names = @($config.targets.PSObject.Properties | ForEach-Object { $_.Name })
+    if ($Only -and ($names -notcontains $Only)) {
+        throw "unknown target '$Only'. Known: $($names -join ', ')"
+    }
+
+    $result = @()
+    foreach ($name in $names) {
+        $base = $config.targets.$name
+        $over = Get-JsonProperty (Get-JsonProperty $local 'targets') $name
+
+        $path = Get-JsonProperty $base 'path'
+        $mode = Get-JsonProperty $base 'mode'
+        $state = Get-JsonProperty $base 'state'
+        if (Get-JsonProperty $over 'path') { $path = Get-JsonProperty $over 'path' }
+        if (Get-JsonProperty $over 'mode') { $mode = Get-JsonProperty $over 'mode' }
+        if (Get-JsonProperty $over 'state') { $state = Get-JsonProperty $over 'state' }
+        if (-not $mode) { $mode = 'link' }
+        if (-not $state) { $state = 'auto' }
+        if (@('link', 'copy') -notcontains $mode) { throw "target '$name': mode must be link or copy, not '$mode'" }
+        if (@('auto', 'on', 'off') -notcontains $state) { throw "target '$name': state must be auto, on or off, not '$state'" }
+
+        $detectedBy = $null
+        foreach ($sign in @(Get-JsonProperty $base 'detect')) {
+            if ($null -eq $sign) { continue }
+            $hit = Test-DetectSign $sign $HomeDir
+            if ($hit) { $detectedBy = $hit; break }
+        }
+
+        $skip = @()
+        $skip += @(Get-JsonProperty (Get-JsonProperty $config 'skip') $name | Where-Object { $_ })
+        $skip += @(Get-JsonProperty (Get-JsonProperty $local 'skip') $name | Where-Object { $_ })
+
+        $active = ($state -eq 'on') -or ($state -eq 'auto' -and [bool]$detectedBy)
+        if ($Only) { $active = ($name -eq $Only) }
+
+        $result += [pscustomobject]@{
+            Name       = $name
+            Path       = Expand-HomePath $path $HomeDir
+            Mode       = $mode
+            State      = $state
+            Detected   = [bool]$detectedBy
+            DetectedBy = $detectedBy
+            Active     = $active
+            Skip       = $skip
+        }
+    }
+    return $result
+}
+
+Export-ModuleMember -Function Get-RepoSkills, Test-RepoSkills, Resolve-Targets, Get-DefaultHome

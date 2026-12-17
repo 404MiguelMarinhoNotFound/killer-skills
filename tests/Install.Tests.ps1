@@ -82,3 +82,88 @@ Describe 'Discovery' {
         ((Test-RepoSkills -Skills (Get-RepoSkills -Root $root)).Skipped | Where-Object Name -eq $long).Problems | Should -Contain 'name longer than 64'
     }
 }
+
+Describe 'Targets' {
+    BeforeEach {
+        $script:home_ = New-TestRoot 'home dir'
+        $script:config = Join-Path $PSScriptRoot '../targets.json'
+        $script:local = Join-Path (New-TestRoot 'cfg') 'targets.local.json'
+        # Commands named claude/codex must not leak in from the machine running the tests.
+        $script:savedPath = $env:PATH
+        $env:PATH = ''
+    }
+    AfterEach { $env:PATH = $script:savedPath }
+
+    It 'activates nothing when nothing is detected' {
+        $t = Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_
+        $t.Name | Should -Be @('claude', 'agents')
+        @($t | Where-Object Active).Count | Should -Be 0
+    }
+
+    It 'detects a folder sign' {
+        New-Item -ItemType Directory -Path (Join-Path $home_ '.claude') | Out-Null
+        $c = Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ | Where-Object Name -eq 'claude'
+        $c.Active | Should -BeTrue
+        $c.DetectedBy | Should -Be 'dir ~/.claude'
+    }
+
+    It 'detects a glob sign' {
+        New-Item -ItemType Directory -Path (Join-Path $home_ '.vscode/extensions/github.copilot-chat-0.30.0') -Force | Out-Null
+        $a = Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ | Where-Object Name -eq 'agents'
+        $a.Active | Should -BeTrue
+        $a.DetectedBy | Should -Be 'glob ~/.vscode/extensions/github.copilot-chat-*'
+    }
+
+    It 'detects a command sign' {
+        $bin = New-TestRoot 'bin dir'
+        $exe = Join-Path $bin 'codex'
+        New-TestFile $exe "#!/bin/sh`n"
+        if (-not (Test-Path variable:IsWindows) -or -not $IsWindows) { & /bin/chmod +x $exe }
+        else { Rename-Item $exe 'codex.cmd' }
+        $env:PATH = $bin
+        $a = Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ | Where-Object Name -eq 'agents'
+        $a.Active | Should -BeTrue
+        $a.DetectedBy | Should -Be 'command codex'
+    }
+
+    It 'lets a local off win over detection' {
+        New-Item -ItemType Directory -Path (Join-Path $home_ '.claude') | Out-Null
+        New-TestFile $local '{"targets":{"claude":{"state":"off"}}}'
+        (Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ | Where-Object Name -eq 'claude').Active | Should -BeFalse
+    }
+
+    It 'lets a local on win without detection' {
+        New-TestFile $local '{"targets":{"agents":{"state":"on"}}}'
+        (Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ | Where-Object Name -eq 'agents').Active | Should -BeTrue
+    }
+
+    It 'activates only the -Only target' {
+        New-Item -ItemType Directory -Path (Join-Path $home_ '.claude') | Out-Null
+        $t = Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ -Only 'agents'
+        @($t | Where-Object Active).Name | Should -Be @('agents')
+    }
+
+    It 'throws for an unknown -Only' {
+        { Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ -Only 'nope' } | Should -Throw "unknown target 'nope'. Known: claude, agents"
+    }
+
+    It 'merges skip lists' {
+        $cfg2 = Join-Path (New-TestRoot 'cfg2') 'targets.json'
+        New-TestFile $cfg2 '{"targets":{"claude":{"path":"~/.claude/skills","detect":[]}},"skip":{"claude":["a"]}}'
+        New-TestFile $local '{"skip":{"claude":["b"]}}'
+        (Resolve-Targets -ConfigPath $cfg2 -LocalPath $local -HomeDir $home_).Skip | Should -Be @('a', 'b')
+    }
+
+    It 'expands ~ into a home with a space and defaults mode to link' {
+        $c = Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ | Where-Object Name -eq 'claude'
+        $c.Path | Should -Be ([IO.Path]::GetFullPath((Join-Path $home_ '.claude/skills')))
+        $c.Mode | Should -Be 'link'
+    }
+
+    It 'lets a local file change path and mode' {
+        New-TestFile $local '{"targets":{"agents":{"mode":"copy","path":"~/x/skills"}}}'
+        $a = Resolve-Targets -ConfigPath $config -LocalPath $local -HomeDir $home_ | Where-Object Name -eq 'agents'
+        $a.Mode | Should -Be 'copy'
+        $a.Path | Should -Be ([IO.Path]::GetFullPath((Join-Path $home_ 'x/skills')))
+    }
+}

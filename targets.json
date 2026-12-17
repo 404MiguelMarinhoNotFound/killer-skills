@@ -1,0 +1,22 @@
+{
+  "targets": {
+    "claude": {
+      "path": "~/.claude/skills",
+      "mode": "link",
+      "detect": [ { "dir": "~/.claude" }, { "command": "claude" } ]
+    },
+    "agents": {
+      "path": "~/.agents/skills",
+      "mode": "link",
+      "detect": [
+        { "dir": "~/.codex" },
+        { "command": "codex" },
+        { "glob": "~/.vscode/extensions/github.copilot-chat-*" },
+        { "glob": "~/.vscode-insiders/extensions/github.copilot-chat-*" }
+      ],
+      "note": "read by Codex and VS Code Copilot"
+    }
+  },
+  "skip": { "claude": [], "agents": [] },
+  "checkIgnore": [ "anthropic-claude-api" ]
+}
