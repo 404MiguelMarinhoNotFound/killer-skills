@@ -45,7 +45,7 @@ function Get-TopSkillFolders {
     )
     $rootFull = [IO.Path]::GetFullPath($Root).TrimEnd([IO.Path]::DirectorySeparatorChar, [IO.Path]::AltDirectorySeparatorChar)
     if ($IncludeRoot -and (Test-Path -LiteralPath (Join-Path $rootFull 'SKILL.md') -PathType Leaf)) {
-        return , @($rootFull)
+        return $rootFull
     }
     $found = New-Object System.Collections.Generic.List[string]
     $stack = New-Object System.Collections.Generic.Stack[string]
@@ -66,7 +66,7 @@ function Get-TopSkillFolders {
     }
     $arr = $found.ToArray()
     [Array]::Sort($arr, [StringComparer]::Ordinal)
-    return , $arr
+    return $arr
 }
 
 function Get-SkillFrontmatter {
