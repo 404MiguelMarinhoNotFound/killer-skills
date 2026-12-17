@@ -399,6 +399,70 @@ Describe 'Sync' {
         Get-Content -Raw (Join-Path $tdir 'x-a/SKILL.md') | Should -Match 'Body of x-a'
     }
 
+    It 'never deletes a real folder that replaced one of our links (uninstall)' {
+        Invoke-Sync $target $repo | Out-Null
+        Remove-SkillLink -Path (Join-Path $tdir 'x-a')
+        New-Skill $tdir 'x-a' -Description 'my own now'
+        $r = Invoke-Sync $target $repo -Uninstall
+        ($r.Plan | Where-Object Name -eq 'x-a').Kind | Should -Be 'forget'
+        Get-Content -Raw (Join-Path $tdir 'x-a/SKILL.md') | Should -Match 'my own now'
+        (Get-Content -Raw (Join-Path $tdir '.killer-skills.json') | ConvertFrom-Json).skills.PSObject.Properties.Name | Should -Not -Contain 'x-a'
+    }
+
+    It 'never deletes a real folder that replaced one of our links (skill removed upstream)' {
+        Invoke-Sync $target $repo | Out-Null
+        Remove-SkillLink -Path (Join-Path $tdir 'x-a')
+        New-Skill $tdir 'x-a' -Description 'my own now'
+        Remove-Item -LiteralPath (Join-Path $repo 'fam/x-a') -Recurse -Force
+        Invoke-Sync $target $repo | Out-Null
+        Get-Content -Raw (Join-Path $tdir 'x-a/SKILL.md') | Should -Match 'my own now'
+    }
+
+    It 'never deletes a real folder that replaced one of our links (mode change)' {
+        Invoke-Sync $target $repo | Out-Null
+        Remove-SkillLink -Path (Join-Path $tdir 'x-a')
+        New-Skill $tdir 'x-a' -Description 'my own now'
+        Invoke-Sync (New-Target $tdir 'copy') $repo | Out-Null
+        Get-Content -Raw (Join-Path $tdir 'x-a/SKILL.md') | Should -Match 'my own now'
+    }
+
+    It 'never deletes a folder without our marker that a copy record names' {
+        $t = New-Target $tdir 'copy'
+        Invoke-Sync $t $repo | Out-Null
+        Remove-Item -LiteralPath (Join-Path $tdir 'x-a') -Recurse -Force
+        New-Skill $tdir 'x-a' -Description 'my own now'
+        Invoke-Sync $t $repo -Uninstall | Out-Null
+        Get-Content -Raw (Join-Path $tdir 'x-a/SKILL.md') | Should -Match 'my own now'
+    }
+
+    It 'treats a record whose names escape the target as unreadable' {
+        $parent = Split-Path $tdir -Parent
+        New-Skill $parent 'precious'
+        $json = @{ version = 1; repo = $repo; skills = @{ '../precious' = @{ mode = 'copy'; source = 'x'; hash = $null } } } | ConvertTo-Json -Depth 4
+        [IO.File]::WriteAllText((Join-Path $tdir '.killer-skills.json'), $json)
+        (Read-InstallRecord -TargetPath $tdir).Ok | Should -BeFalse
+        Invoke-Sync $target $repo -Uninstall | Out-Null
+        Test-Path -LiteralPath (Join-Path $parent 'precious/SKILL.md') | Should -BeTrue
+    }
+
+    It 'treats a record whose repo is a filesystem root as unreadable' {
+        $json = @{ version = 1; repo = [IO.Path]::GetPathRoot($tdir); skills = @{} } | ConvertTo-Json
+        [IO.File]::WriteAllText((Join-Path $tdir '.killer-skills.json'), $json)
+        (Read-InstallRecord -TargetPath $tdir).Ok | Should -BeFalse
+    }
+
+    It 'backs up a foreign link with -Adopt instead of dropping it' {
+        $elsewhere = New-TestRoot 'elsewhere'
+        New-Skill $elsewhere 'theirs'
+        New-SkillLink -Path (Join-Path $tdir 'x-a') -Target (Join-Path $elsewhere 'theirs')
+        Invoke-Sync $target $repo -Adopt | Out-Null
+        $backups = @(Get-ChildItem -LiteralPath (Join-Path (Split-Path $tdir -Parent) '.killer-skills-backup') -Recurse -Force | Where-Object Name -eq 'x-a')
+        $backups.Count | Should -Be 1
+        Get-SkillLinkTarget -Path $backups[0].FullName | Should -Be (Join-Path $elsewhere 'theirs')
+        Test-Path -LiteralPath (Join-Path $elsewhere 'theirs/SKILL.md') | Should -BeTrue
+        Get-SkillLinkTarget -Path (Join-Path $tdir 'x-a') | Should -Be (Join-Path $repo 'fam/x-a')
+    }
+
     It 'warns about references to siblings not installed in a target' {
         New-TestFile (Join-Path $repo 'fam/x-a/ref.md') 'see ../x-b/x.md and ../../y-c/z.md'
         $t = New-Target $tdir 'link' @('x-b')

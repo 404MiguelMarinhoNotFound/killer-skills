@@ -143,6 +143,15 @@ Describe 'install.ps1' {
         @(Get-ChildItem (Join-Path $homeDir '.claude/skills') -Directory -Force).Name | Should -Be @('mine')
     }
 
+    It 'survives git errors when native errors are terminating (as on Windows PowerShell 5.1)' {
+        Remove-Item -LiteralPath (Join-Path $repo '.git') -Recurse -Force
+        New-Item -ItemType Directory -Path (Join-Path $homeDir '.claude') | Out-Null
+        $cmd = "`$PSNativeCommandUseErrorActionPreference = `$true; & '$Install' -HomeDir '$homeDir' -RepoRoot '$repo'; exit `$LASTEXITCODE"
+        $out = & pwsh -NoProfile -Command $cmd 2>&1
+        $LASTEXITCODE | Should -Be 0 -Because ($out -join "`n")
+        Test-Path (Join-Path $homeDir '.claude/skills/x-a') | Should -BeTrue
+    }
+
     It 'exits 1 on duplicate names' {
         New-Skill $repo 'other/y-c'
         $r = Invoke-Install @()

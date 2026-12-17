@@ -25,7 +25,10 @@ param(
 function Invoke-KillerSkillsBootstrap {
     param([string]$Repo, [string]$Dir, [bool]$Hook, [bool]$NoHook, [bool]$WhatIf, [string]$HomeDir)
 
-    $ErrorActionPreference = 'Stop'
+    # Every git result is checked through $LASTEXITCODE below. 'Continue' keeps git's
+    # stderr from becoming a fatal error on Windows PowerShell 5.1.
+    $ErrorActionPreference = 'Continue'
+    $PSNativeCommandUseErrorActionPreference = $false
     if (-not $HomeDir) { $HomeDir = [Environment]::GetFolderPath('UserProfile') }
     if (-not $Dir) { $Dir = Join-Path $HomeDir '.killer-skills' }
     $Dir = [IO.Path]::GetFullPath($Dir)

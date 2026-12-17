@@ -239,7 +239,13 @@ function Read-InstallRecord {
         $data = Get-Content -Raw -Encoding UTF8 -LiteralPath $file | ConvertFrom-Json -ErrorAction Stop
         if ($null -eq $data -or $null -eq $data.PSObject.Properties['skills']) { throw 'no skills' }
         $result.Repo = [string](Get-JsonProperty $data 'repo')
+        $repoFull = $null
+        if ($result.Repo -and [IO.Path]::IsPathRooted($result.Repo)) { $repoFull = [IO.Path]::GetFullPath($result.Repo).TrimEnd('\', '/') }
+        if (-not $repoFull -or $repoFull -eq ([IO.Path]::GetPathRoot($repoFull)).TrimEnd('\', '/')) {
+            throw "repo '$($result.Repo)' is not a usable folder"
+        }
         foreach ($p in @($data.skills.PSObject.Properties)) {
+            if ($p.Name -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*$') { throw "invalid skill name '$($p.Name)'" }
             $result.Skills[$p.Name] = @{
                 mode   = [string](Get-JsonProperty $p.Value 'mode')
                 source = [string](Get-JsonProperty $p.Value 'source')
@@ -340,6 +346,18 @@ function Get-OwnedSkills($Target, [string]$RepoRoot, $Record) {
     return $owned
 }
 
+# Is the entry on disk still what we installed? A record alone is not proof: the
+# user may have replaced our link or copy with their own folder.
+function Test-IsOurs([string]$Path, $Rec, [string]$RepoRoot, $Record) {
+    if ($Rec.mode -eq 'link') {
+        $lt = Get-SkillLinkTarget -Path $Path
+        if (-not $lt) { return $false }
+        return ((Test-PathUnder $lt $RepoRoot) -or (Test-PathUnder $lt $Record.Repo) -or ($Rec.source -and (Test-PathUnder $lt $Rec.source)))
+    }
+    if ($null -ne (Get-SkillLinkTarget -Path $Path)) { return $false }
+    return ((Test-Path -LiteralPath $Path -PathType Container) -and (Test-Path -LiteralPath (Join-Path $Path $script:MarkerFile) -PathType Leaf))
+}
+
 function Get-SyncPlan {
     [CmdletBinding()]
     param(
@@ -380,6 +398,14 @@ function Get-SyncPlan {
         }
 
         $rec = $owned[$name]
+        if ($taken -and -not (Test-IsOurs $path $rec $RepoRoot $record)) {
+            $plan += New-Action 'forget' $name $Target $path $null 'replaced by something else; left in place and no longer tracked'
+            if ($want) {
+                if ($Adopt) { $plan += New-Action 'adopt' $name $Target $path $source 'existing folder backed up' }
+                else { $plan += New-Action 'conflict' $name $Target $path $source 'exists, not installed by killer-skills' }
+            }
+            continue
+        }
         $linkTarget = $null
         if ($taken) { $linkTarget = Get-SkillLinkTarget -Path $path }
         $isLink = [bool]$linkTarget -or ($taken -and $null -ne (Get-LinkItem $path) -and ((Get-LinkItem $path).Attributes -band [IO.FileAttributes]::ReparsePoint))
@@ -446,8 +472,11 @@ function Remove-OwnedEntry([string]$Path) {
     Remove-Item -LiteralPath $Path -Recurse -Force
 }
 
-function Move-ToBackup([string]$Path, [string]$BackupRoot, [string]$Name) {
-    if ($null -ne (Get-SkillLinkTarget -Path $Path)) { Remove-SkillLink -Path $Path; return $false }
+function Move-ToBackup([string]$Path, [string]$BackupRoot, [string]$Name, [string]$RepoRoot) {
+    # Our own link has nothing to back up. Anything else (a folder, a file, someone
+    # else's link) is moved as it is: moving a link moves the link, not its target.
+    $lt = Get-SkillLinkTarget -Path $Path
+    if ($lt -and (Test-PathUnder $lt $RepoRoot)) { Remove-SkillLink -Path $Path; return $false }
     if (-not (Test-Path -LiteralPath $BackupRoot)) { New-Item -ItemType Directory -Path $BackupRoot -Force | Out-Null }
     Move-Item -LiteralPath $Path -Destination (Join-Path $BackupRoot $Name)
     return $true
@@ -463,7 +492,7 @@ function Invoke-SyncPlan {
     )
     $RepoRoot = [IO.Path]::GetFullPath($RepoRoot).TrimEnd('\', '/')
     $counts = [pscustomobject]@{ Added = 0; Updated = 0; Removed = 0; Conflicts = 0; BackedUp = 0 }
-    $order = @('backup-remove', 'remove', 'relink', 'update', 'adopt', 'add')
+    $order = @('forget', 'backup-remove', 'remove', 'relink', 'update', 'adopt', 'add')
     foreach ($a in $Plan) {
         switch ($a.Kind) {
             'add' { $counts.Added++ }
@@ -497,8 +526,11 @@ function Invoke-SyncPlan {
     foreach ($kind in $order) {
         foreach ($a in @($Plan | Where-Object { $_.Kind -eq $kind })) {
             switch ($kind) {
+                'forget' {
+                    $skills.Remove($a.Name)
+                }
                 'backup-remove' {
-                    Move-ToBackup $a.Path $backupRoot $a.Name | Out-Null
+                    Move-ToBackup $a.Path $backupRoot $a.Name $RepoRoot | Out-Null
                     $skills.Remove($a.Name)
                 }
                 'remove' {
@@ -514,7 +546,7 @@ function Invoke-SyncPlan {
                     Install-OneSkill $Target $a.Path $a.Source $RepoRoot $skills $a.Name
                 }
                 'adopt' {
-                    Move-ToBackup $a.Path $backupRoot $a.Name | Out-Null
+                    Move-ToBackup $a.Path $backupRoot $a.Name $RepoRoot | Out-Null
                     Install-OneSkill $Target $a.Path $a.Source $RepoRoot $skills $a.Name
                 }
                 'add' {

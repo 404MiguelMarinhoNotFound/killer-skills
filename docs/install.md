@@ -165,6 +165,7 @@ The git hook always exits 0, so a sync problem never blocks a `git pull`.
 | Symptom | Cause | Fix |
 |---|---|---|
 | `! <name>: exists, not installed by killer-skills` | A folder with that name was already in the agent folder. | Keep yours, or run `install.ps1 -Adopt` to back it up and use ours. |
+| `? <name>: replaced by something else; left in place and no longer tracked` | You replaced one of our installed skills with your own folder or link. | Nothing: yours is kept. To use ours again, move yours away, or run `install.ps1 -Adopt`. |
 | `<target> not detected, skipped` for an agent you use | Its detection sign isn't found. | Add `{"targets": {"<target>": {"state": "on"}}}` to `targets.local.json`, then run `install.ps1`. |
 | Skills don't show up in Codex or Copilot | The agent doesn't follow links. | Set `"mode": "copy"` for `agents` in `targets.local.json`, then run `install.ps1`. |
 | A `git pull` didn't add or remove skills | The hook isn't installed, or the checked-out branch isn't `main`. | Run `install.ps1 -InstallHook`, or run `install.ps1` once by hand. |

@@ -46,6 +46,10 @@ function Say([string]$Text) {
 
 function Get-GitValue([string[]]$GitArgs) {
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { return $null }
+    # git writes to stderr when it has no answer (not a repo, no origin/HEAD). On Windows
+    # PowerShell 5.1 that stderr becomes an error record, which 'Stop' would make fatal.
+    $ErrorActionPreference = 'Continue'
+    $PSNativeCommandUseErrorActionPreference = $false
     $out = & git -C $RepoRoot @GitArgs 2>$null
     if ($LASTEXITCODE -ne 0 -or -not $out) { return $null }
     return ([string]@($out)[0]).Trim()
@@ -186,6 +190,7 @@ try {
                 'update' { Say "  ~ $($a.Name)" }
                 'relink' { Say "  ~ $($a.Name) (relinked)" }
                 'conflict' { Say "  ! $($a.Name): $($a.Reason)" }
+                'forget' { Say "  ? $($a.Name): $($a.Reason)" }
                 'note' { Say "  note: $($a.Reason)" }
             }
         }

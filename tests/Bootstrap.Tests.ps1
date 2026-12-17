@@ -81,6 +81,14 @@ Describe 'bootstrap.ps1' {
         $r.Out | Should -Match 'exists and is not a clone of'
     }
 
+    It 'gives the friendly message for a folder with no origin when native errors are terminating' {
+        New-Item -ItemType Directory -Path $dir -Force | Out-Null
+        Invoke-TestGit $dir @('init', '-q') | Out-Null
+        $cmd = "`$PSNativeCommandUseErrorActionPreference = `$true; & '$Bootstrap' -Repo '$url' -HomeDir '$homeDir' -NoHook"
+        $out = (& pwsh -NoProfile -Command $cmd 2>&1) -join "`n"
+        $out | Should -Match 'exists and is not a clone of'
+    }
+
     It 'never prompts when not interactive and prints the hook hint' {
         $out = '' | & pwsh -NoProfile -File $Bootstrap -Repo $url -HomeDir $homeDir 2>&1
         $LASTEXITCODE | Should -Be 0
