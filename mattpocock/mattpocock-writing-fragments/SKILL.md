@@ -1,7 +1,12 @@
 ---
-name: writing-fragments
+name: mattpocock-writing-fragments
 description: "Writing, explore: mine raw fragments, no structure yet."
 disable-model-invocation: true
+metadata:
+  ks-source: https://github.com/mattpocock/skills.git#skills
+  ks-upstream-name: writing-fragments
+  ks-commit: 61703f8f71d668e40369940cc95e0d758d02e67b
+  ks-via: killer-skills
 ---
 
 <what-to-do>

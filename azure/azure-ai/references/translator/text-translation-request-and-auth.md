@@ -3,7 +3,7 @@
 For Translator **text** translation (`api-version=3.0` or `2026-06-06`) calls
 that fail with `401`, `403`, `400`, `404`, `415` or `408`. Document Translation and glossaries:
 [Document Translation preflight](document-translation-preflight.md). Translation
-by prompting a chat model deployment: `microsoft-foundry`.
+by prompting a chat model deployment: `azure-microsoft-foundry`.
 
 ## Workflow
 

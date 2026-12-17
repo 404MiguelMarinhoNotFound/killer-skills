@@ -1,7 +1,12 @@
 ---
-name: to-questionnaire
+name: mattpocock-to-questionnaire
 description: Turn a decision you can't fully answer into a questionnaire for someone else to fill in.
 disable-model-invocation: true
+metadata:
+  ks-source: https://github.com/mattpocock/skills.git#skills
+  ks-upstream-name: to-questionnaire
+  ks-commit: 61703f8f71d668e40369940cc95e0d758d02e67b
+  ks-via: killer-skills
 ---
 
 Turn something the user can't answer alone into a **questionnaire**: a Markdown document they hand to one person to fill in async, or fill out together over a meeting. The recipient holds knowledge the user lacks; the questionnaire pulls it out of them.

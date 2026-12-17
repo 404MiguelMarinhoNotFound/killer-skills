@@ -3,6 +3,10 @@ name: databricks-serverless
 description: "Serverless compute for Databricks jobs, Lakeflow pipelines and Declarative Automation Bundles (DABs), with STANDARD or PERFORMANCE_OPTIMIZED and classic only where serverless cannot run the workload. Use when creating, deploying, scheduling or editing a job or pipeline, or deciding its compute. Invoke BEFORE writing a job spec. For migrating existing classic workloads, use databricks-serverless-migration."
 compatibility: Requires databricks CLI (>= v0.292.0)
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-serverless
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.3.2"
 parent: databricks-core
 ---

@@ -1,6 +1,11 @@
 ---
 name: cloudflare-one-migrations
 description: Assess and plan migrations from existing VPN, SWG, or SASE platforms to Cloudflare One, including policy mapping, parity gaps, and rollout.
+metadata:
+  ks-source: https://github.com/cloudflare/skills.git#skills
+  ks-upstream-name: cloudflare-one-migrations
+  ks-commit: 7d75cd65aafa46b251bbf1eb1ec935a6fd924660
+  ks-via: killer-skills
 ---
 
 # Cloudflare One Migrations

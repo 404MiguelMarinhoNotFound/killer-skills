@@ -3,144 +3,428 @@
     "repo": "https://github.com/anthropics/skills.git",
     "subdir": "skills",
     "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "academy-guide": "anthropic-academy-guide",
+      "algorithmic-art": "anthropic-algorithmic-art",
+      "brand-guidelines": "anthropic-brand-guidelines",
+      "canvas-design": "anthropic-canvas-design",
+      "claude-api": "anthropic-claude-api",
+      "discernment-nudge": "anthropic-discernment-nudge",
+      "doc-coauthoring": "anthropic-doc-coauthoring",
+      "docx": "anthropic-docx",
+      "frontend-design": "anthropic-frontend-design",
+      "internal-comms": "anthropic-internal-comms",
+      "mcp-builder": "anthropic-mcp-builder",
+      "pdf": "anthropic-pdf",
+      "pptx": "anthropic-pptx",
+      "skill-creator": "anthropic-skill-creator",
+      "slack-gif-creator": "anthropic-slack-gif-creator",
+      "theme-factory": "anthropic-theme-factory",
+      "web-artifacts-builder": "anthropic-web-artifacts-builder",
+      "webapp-testing": "anthropic-webapp-testing",
+      "xlsx": "anthropic-xlsx"
+    }
   },
   "archify": {
     "repo": "https://github.com/tt-a1i/archify.git",
     "subdir": "archify",
-    "commit": "3383334ae2d443457af080e4f611e94c26cf12a6",
-    "pulled": "2026-12-15"
+    "commit": "694919b8b402137380e97b4f65f0f9ae244cf622",
+    "pulled": "2026-12-17",
+    "names": {
+      "archify": "archify"
+    }
   },
   "azure": {
     "repo": "https://github.com/microsoft/azure-skills.git",
     "subdir": "skills",
-    "commit": "6ba8673946c3571c5b0dcf51fe0422cc26d2ada6",
-    "pulled": "2026-12-15"
+    "commit": "a3d98746a04f9da6fcf1ec436f007876f6751bbe",
+    "pulled": "2026-12-17",
+    "names": {
+      "airunway-aks-setup": "azure-airunway-aks-setup",
+      "appinsights-instrumentation": "azure-appinsights-instrumentation",
+      "azure-ai": "azure-ai",
+      "azure-aigateway": "azure-aigateway",
+      "azure-app-onboard": "azure-app-onboard",
+      "azure-app-onboard-prereq": "azure-app-onboard-prereq",
+      "azure-appservice-deploy": "azure-appservice-deploy",
+      "azure-cloud-migrate": "azure-cloud-migrate",
+      "azure-compliance": "azure-compliance",
+      "azure-compute": "azure-compute",
+      "azure-deploy": "azure-deploy",
+      "azure-diagnostics": "azure-diagnostics",
+      "azure-enterprise-infra-planner": "azure-enterprise-infra-planner",
+      "azure-kubernetes": "azure-kubernetes",
+      "azure-kusto": "azure-kusto",
+      "azure-messaging": "azure-messaging",
+      "azure-prepare": "azure-prepare",
+      "azure-quotas": "azure-quotas",
+      "azure-reliability": "azure-reliability",
+      "azure-resource-lookup": "azure-resource-lookup",
+      "azure-resource-visualizer": "azure-resource-visualizer",
+      "azure-storage": "azure-storage",
+      "azure-upgrade": "azure-upgrade",
+      "azure-validate": "azure-validate",
+      "discover-azure-skills": "discover-azure-skills",
+      "entra-agent-id": "azure-entra-agent-id",
+      "entra-app-registration": "azure-entra-app-registration",
+      "microsoft-foundry": "azure-microsoft-foundry"
+    }
   },
   "brag": {
     "repo": "https://github.com/latent-spaces/brag.git",
     "subdir": "",
-    "commit": "06379432a9243c951dfcc051153be18d2d261044",
-    "pulled": "2026-12-15"
+    "commit": "9768adf0ed262f6459ef9e824b56534385733a5f",
+    "pulled": "2026-12-17",
+    "names": {
+      "brag": "brag",
+      "brag-slim": "brag-slim"
+    }
   },
   "cloudflare": {
     "repo": "https://github.com/cloudflare/skills.git",
     "subdir": "skills",
-    "commit": "8ebf273daf72906e3f9b2cef5ec3c3e3e3fe7d96",
-    "pulled": "2026-12-15"
+    "commit": "7d75cd65aafa46b251bbf1eb1ec935a6fd924660",
+    "pulled": "2026-12-17",
+    "names": {
+      "agents-sdk": "cloudflare-agents-sdk",
+      "artifacts": "cloudflare-artifacts",
+      "basin": "cloudflare-basin",
+      "cf-cli": "cloudflare-cf-cli",
+      "cloudflare": "cloudflare",
+      "cloudflare-app-bootstrap": "cloudflare-app-bootstrap",
+      "cloudflare-email-service": "cloudflare-email-service",
+      "cloudflare-one": "cloudflare-one",
+      "cloudflare-one-migrations": "cloudflare-one-migrations",
+      "durable-objects": "cloudflare-durable-objects",
+      "flagship": "cloudflare-flagship",
+      "frameworks-on-cloudflare": "frameworks-on-cloudflare",
+      "gateway-workers": "cloudflare-gateway-workers",
+      "k2": "cloudflare-k2",
+      "nextjs-on-cloudflare": "nextjs-on-cloudflare",
+      "programmable-flow-protection": "cloudflare-programmable-flow-protection",
+      "sandbox-migrate-to-next": "cloudflare-sandbox-migrate-to-next",
+      "sandbox-next": "cloudflare-sandbox-next",
+      "sandbox-stable": "cloudflare-sandbox-stable",
+      "turnstile-spin": "cloudflare-turnstile-spin",
+      "web-perf": "cloudflare-web-perf",
+      "workers-best-practices": "cloudflare-workers-best-practices",
+      "workers-development": "cloudflare-workers-development",
+      "workers-profiling": "cloudflare-workers-profiling",
+      "wrangler": "cloudflare-wrangler"
+    }
   },
   "databricks": {
     "repo": "https://github.com/databricks/databricks-agent-skills.git",
     "subdir": "skills",
-    "commit": "598036518125ba1472f375ec439fc526e61f8a68",
-    "pulled": "2026-12-15"
+    "commit": "a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af",
+    "pulled": "2026-12-17",
+    "names": {
+      "databricks-ai-functions": "databricks-ai-functions",
+      "databricks-ai-runtime": "databricks-ai-runtime",
+      "databricks-aibi-dashboards": "databricks-aibi-dashboards",
+      "databricks-app-design": "databricks-app-design",
+      "databricks-apps": "databricks-apps",
+      "databricks-apps-python": "databricks-apps-python",
+      "databricks-core": "databricks-core",
+      "databricks-dabs": "databricks-dabs",
+      "databricks-data-discovery": "databricks-data-discovery",
+      "databricks-dbsql": "databricks-dbsql",
+      "databricks-docs": "databricks-docs",
+      "databricks-execution-compute": "databricks-execution-compute",
+      "databricks-genie-agents": "databricks-genie-agents",
+      "databricks-genie-agents-geospatial": "databricks-genie-agents-geospatial",
+      "databricks-genie-migrate": "databricks-genie-migrate",
+      "databricks-iceberg": "databricks-iceberg",
+      "databricks-jobs": "databricks-jobs",
+      "databricks-lakebase": "databricks-lakebase",
+      "databricks-lakeflow-connect": "databricks-lakeflow-connect",
+      "databricks-lakeflow-connect-saas": "databricks-lakeflow-connect-saas",
+      "databricks-metric-views": "databricks-metric-views",
+      "databricks-ml-training": "databricks-ml-training",
+      "databricks-mlflow-evaluation": "databricks-mlflow-evaluation",
+      "databricks-mlflow-tracing": "databricks-mlflow-tracing",
+      "databricks-model-serving": "databricks-model-serving",
+      "databricks-pipelines": "databricks-pipelines",
+      "databricks-python-sdk": "databricks-python-sdk",
+      "databricks-sandbox": "databricks-sandbox",
+      "databricks-serverless": "databricks-serverless",
+      "databricks-serverless-migration": "databricks-serverless-migration",
+      "databricks-serverless-migration-api": "databricks-serverless-migration-api",
+      "databricks-setup-local": "databricks-setup-local",
+      "databricks-spark-structured-streaming": "databricks-spark-structured-streaming",
+      "databricks-synthetic-data-gen": "databricks-synthetic-data-gen",
+      "databricks-unity-catalog": "databricks-unity-catalog",
+      "databricks-unity-gateway": "databricks-unity-gateway",
+      "databricks-unstructured-pdf-generation": "databricks-unstructured-pdf-generation",
+      "databricks-vector-search": "databricks-vector-search",
+      "databricks-zerobus-ingest": "databricks-zerobus-ingest"
+    }
   },
   "graphify": {
     "repo": "https://github.com/Graphify-Labs/graphify.git",
     "subdir": "graphify",
-    "commit": "27692ddcecec0e183315329e8f418a7c1ff62244",
-    "pulled": "2026-12-15"
+    "commit": "08d047a1e1e3f6fb7369e866bc8e335aeb48feb3",
+    "pulled": "2026-12-17",
+    "names": {
+      "graphify": "graphify"
+    }
   },
   "langgraph": {
     "repo": "https://github.com/langchain-ai/langchain-skills.git",
     "subdir": "skills",
-    "commit": "f445b94388cb9211aa7269ad6fa6a1ab9b4ece2d",
-    "pulled": "2026-12-15"
+    "commit": "104ef73e27066c3eaaa1a8f5bc5fe44aed4c9aca",
+    "pulled": "2026-12-17",
+    "names": {
+      "langchain-agent-experiments": "langchain-agent-experiments",
+      "langchain-agent-monitoring": "langchain-agent-monitoring",
+      "langchain-agent-tracing": "langchain-agent-tracing",
+      "langchain-build-agent": "langchain-build-agent",
+      "langchain-eval-engineering": "langchain-eval-engineering",
+      "langchain-managed-deep-agents": "langchain-managed-deep-agents"
+    }
   },
   "mattpocock": {
     "repo": "https://github.com/mattpocock/skills.git",
     "subdir": "skills",
-    "commit": "4cf254eb8ad1036500595515332f8b3030c25cce",
-    "pulled": "2026-12-15"
+    "commit": "61703f8f71d668e40369940cc95e0d758d02e67b",
+    "pulled": "2026-12-17",
+    "names": {
+      "ask-matt": "mattpocock-ask-matt",
+      "claude-handoff": "mattpocock-claude-handoff",
+      "code-review": "mattpocock-code-review",
+      "codebase-design": "mattpocock-codebase-design",
+      "diagnosing-bugs": "mattpocock-diagnosing-bugs",
+      "domain-modeling": "mattpocock-domain-modeling",
+      "ea": "mattpocock-ea",
+      "git-guardrails-claude-code": "mattpocock-git-guardrails-claude-code",
+      "grill-me": "mattpocock-grill-me",
+      "grill-with-docs": "mattpocock-grill-with-docs",
+      "grilling": "mattpocock-grilling",
+      "handoff": "mattpocock-handoff",
+      "implement": "mattpocock-implement",
+      "implement-spec": "mattpocock-implement-spec",
+      "improve-codebase-architecture": "mattpocock-improve-codebase-architecture",
+      "loop-me": "mattpocock-loop-me",
+      "migrate-to-shoehorn": "mattpocock-migrate-to-shoehorn",
+      "perfect-docs": "mattpocock-perfect-docs",
+      "pr": "mattpocock-pr",
+      "prototype": "mattpocock-prototype",
+      "research": "mattpocock-research",
+      "retro": "mattpocock-retro",
+      "scaffold-exercises": "mattpocock-scaffold-exercises",
+      "setup-matt-pocock-skills": "mattpocock-setup-matt-pocock-skills",
+      "setup-ts-deep-modules": "mattpocock-setup-ts-deep-modules",
+      "software-factory": "mattpocock-software-factory",
+      "tdd": "mattpocock-tdd",
+      "teach": "mattpocock-teach",
+      "to-questionnaire": "mattpocock-to-questionnaire",
+      "to-spec": "mattpocock-to-spec",
+      "to-tickets": "mattpocock-to-tickets",
+      "triage": "mattpocock-triage",
+      "wait-what": "mattpocock-wait-what",
+      "wayfinder": "mattpocock-wayfinder",
+      "wizard": "mattpocock-wizard",
+      "writing-beats": "mattpocock-writing-beats",
+      "writing-for-agents": "mattpocock-writing-for-agents",
+      "writing-fragments": "mattpocock-writing-fragments",
+      "writing-shape": "mattpocock-writing-shape"
+    }
   },
   "mlflow": {
     "repo": "https://github.com/mlflow/skills.git",
     "subdir": "",
     "commit": "6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "mlflow-agent": "mlflow-agent",
+      "mlflow-agent-improvement": "mlflow-agent-improvement",
+      "mlflow-docs": "mlflow-docs",
+      "mlflow-evaluation": "mlflow-evaluation",
+      "mlflow-onboarding": "mlflow-onboarding",
+      "mlflow-sagemaker": "mlflow-sagemaker",
+      "mlflow-trace-analysis": "mlflow-trace-analysis",
+      "mlflow-trace-instrumentation": "mlflow-trace-instrumentation",
+      "mlflow-trace-metrics": "mlflow-trace-metrics",
+      "mlflow-trace-retrieval": "mlflow-trace-retrieval"
+    }
   },
   "superpowers": {
     "repo": "https://github.com/obra/superpowers.git",
     "subdir": "skills",
     "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "brainstorming": "superpowers-brainstorming",
+      "diagnosing-superpowers": "diagnosing-superpowers",
+      "dispatching-parallel-agents": "superpowers-dispatching-parallel-agents",
+      "executing-plans": "superpowers-executing-plans",
+      "finishing-a-development-branch": "superpowers-finishing-a-development-branch",
+      "receiving-code-review": "superpowers-receiving-code-review",
+      "requesting-code-review": "superpowers-requesting-code-review",
+      "subagent-driven-development": "superpowers-subagent-driven-development",
+      "systematic-debugging": "superpowers-systematic-debugging",
+      "test-driven-development": "superpowers-test-driven-development",
+      "using-git-worktrees": "superpowers-using-git-worktrees",
+      "using-superpowers": "using-superpowers",
+      "verification-before-completion": "superpowers-verification-before-completion",
+      "writing-plans": "superpowers-writing-plans",
+      "writing-skills": "superpowers-writing-skills"
+    }
   },
-  "ui-ux/ui-ux-design-responsive": {
-    "repo": "https://github.com/shreyas-makes/agent-skills.git",
-    "subdir": "design-responsive",
-    "commit": "3864a12cc72e5b74d77ab898a2102bad9a433ac1",
-    "pulled": "2026-12-15"
+  "ui-ux/claude-bootstrap-pwa-development": {
+    "repo": "https://github.com/alinaqi/claude-bootstrap.git",
+    "subdir": "skills/pwa-development",
+    "commit": "8b02956288b185d1979e1e8877a0afe437cffa9a",
+    "pulled": "2026-12-17",
+    "names": {
+      "pwa-development": "claude-bootstrap-pwa-development"
+    }
   },
-  "ui-ux/ui-ux-hallmark": {
+  "ui-ux/design-taste-frontend": {
+    "repo": "https://github.com/Leonxlnx/taste-skill.git",
+    "subdir": "skills/taste-skill",
+    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
+    "pulled": "2026-12-17",
+    "names": {
+      "design-taste-frontend": "design-taste-frontend"
+    }
+  },
+  "ui-ux/hallmark": {
     "repo": "https://github.com/Nutlope/hallmark.git",
     "subdir": "skills/hallmark",
     "commit": "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "hallmark": "hallmark"
+    }
   },
-  "ui-ux/ui-ux-mobile-responsiveness": {
+  "ui-ux/hoodini-mobile-responsiveness": {
     "repo": "https://github.com/hoodini/ai-agents-skills.git",
     "subdir": "skills/mobile-responsiveness",
     "commit": "533b2fe8ab4b5b29d118d50c9fc78c13c48e4e7b",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "mobile-responsiveness": "hoodini-mobile-responsiveness"
+    }
+  },
+  "ui-ux/shadcn": {
+    "repo": "https://github.com/shadcn-ui/ui.git",
+    "subdir": "skills/shadcn",
+    "commit": "a934a52d241f9c6648a153680ea52bd13eb924a1",
+    "pulled": "2026-12-17",
+    "names": {
+      "shadcn": "shadcn"
+    }
+  },
+  "ui-ux/shreyas-design-responsive": {
+    "repo": "https://github.com/shreyas-makes/agent-skills.git",
+    "subdir": "design-responsive",
+    "commit": "3864a12cc72e5b74d77ab898a2102bad9a433ac1",
+    "pulled": "2026-12-17",
+    "names": {
+      "design-responsive": "shreyas-design-responsive"
+    }
+  },
+  "ui-ux/swiftui-expert-skill": {
+    "repo": "https://github.com/AvdLee/swiftui-agent-skill.git",
+    "subdir": "skills/swiftui-expert-skill",
+    "commit": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
+    "pulled": "2026-12-17",
+    "names": {
+      "swiftui-expert-skill": "swiftui-expert-skill"
+    }
   },
   "ui-ux/ui-ux-motion-emilkowalski": {
     "repo": "https://github.com/emilkowalski/skills.git",
     "subdir": "skills",
-    "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-    "pulled": "2026-12-15"
+    "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
+    "pulled": "2026-12-17",
+    "names": {
+      "animate": "emil-animate",
+      "animate-expo": "emil-animate-expo",
+      "animation-performance": "emil-animation-performance",
+      "animation-vocabulary": "emil-animation-vocabulary",
+      "apple-design": "emil-apple-design",
+      "ask-emil": "ask-emil",
+      "ask-sonner": "emil-ask-sonner",
+      "break-ui": "emil-break-ui",
+      "choreograph": "emil-choreograph",
+      "emil-design-eng": "emil-design-eng",
+      "find-animation-opportunities": "emil-find-animation-opportunities",
+      "fix-layout-shift": "emil-fix-layout-shift",
+      "gestures": "emil-gestures",
+      "improve-animations": "emil-improve-animations",
+      "interrupt-ui": "emil-interrupt-ui",
+      "learn-taste": "emil-learn-taste",
+      "mobile-native": "emil-mobile-native",
+      "pick-ui-library": "emil-pick-ui-library",
+      "prototype": "emil-prototype",
+      "remove-animations": "emil-remove-animations",
+      "review-animations": "emil-review-animations",
+      "ui-research": "emil-ui-research",
+      "write-swift": "emil-write-swift"
+    }
   },
   "ui-ux/ui-ux-motion-gsap": {
     "repo": "https://github.com/greensock/gsap-skills.git",
     "subdir": "skills",
     "commit": "aed9cfd3277740755f6bfc1155c7aa645403b760",
-    "pulled": "2026-12-15"
-  },
-  "ui-ux/ui-ux-pwa-development": {
-    "repo": "https://github.com/alinaqi/claude-bootstrap.git",
-    "subdir": "skills/pwa-development",
-    "commit": "8b02956288b185d1979e1e8877a0afe437cffa9a",
-    "pulled": "2026-12-15"
-  },
-  "ui-ux/ui-ux-responsive-design": {
-    "repo": "https://github.com/wshobson/agents.git",
-    "subdir": "plugins/ui-design/skills/responsive-design",
-    "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
-    "pulled": "2026-12-15"
-  },
-  "ui-ux/ui-ux-shadcn": {
-    "repo": "https://github.com/shadcn-ui/ui.git",
-    "subdir": "skills/shadcn",
-    "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
-    "pulled": "2026-12-15"
-  },
-  "ui-ux/ui-ux-swiftui-expert-skill": {
-    "repo": "https://github.com/AvdLee/swiftui-agent-skill.git",
-    "subdir": "skills/swiftui-expert-skill",
-    "commit": "5d05fea14f6a570b347ff20326a874ed8e4e5c0b",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "gsap-core": "gsap-core",
+      "gsap-frameworks": "gsap-frameworks",
+      "gsap-performance": "gsap-performance",
+      "gsap-plugins": "gsap-plugins",
+      "gsap-react": "gsap-react",
+      "gsap-scrolltrigger": "gsap-scrolltrigger",
+      "gsap-timeline": "gsap-timeline",
+      "gsap-utils": "gsap-utils"
+    }
   },
   "ui-ux/ui-ux-taste-classics": {
     "repo": "https://github.com/Leonxlnx/taste-skill-classics.git",
     "subdir": "skills",
     "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
-    "pulled": "2026-12-15"
-  },
-  "ui-ux/ui-ux-taste-design-taste-frontend": {
-    "repo": "https://github.com/Leonxlnx/taste-skill.git",
-    "subdir": "skills/taste-skill",
-    "commit": "952435f63acece7d2fcb4b4d3c1786c1c43603e0",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "design-taste-frontend-v1": "design-taste-frontend-v1",
+      "design-taste-frontend-v2-experimental": "design-taste-frontend-v2-experimental",
+      "gpt-taste": "gpt-taste",
+      "high-end-visual-design": "taste-high-end-visual-design",
+      "industrial-brutalist-ui": "taste-industrial-brutalist-ui",
+      "minimalist-ui": "taste-minimalist-ui",
+      "stitch-design-taste": "stitch-design-taste"
+    }
   },
   "ui-ux/ui-ux-taste-imagegen": {
     "repo": "https://github.com/Leonxlnx/imagegen-skills.git",
     "subdir": "skills",
     "commit": "beb16b0d0f4dae9a6f5cb04ea41e97b93a54ab8e",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "brandkit": "taste-brandkit",
+      "image-to-code": "taste-image-to-code",
+      "imagegen-frontend-mobile": "taste-imagegen-frontend-mobile",
+      "imagegen-frontend-web": "taste-imagegen-frontend-web"
+    }
   },
-  "ui-ux/ui-ux-web-design-guidelines": {
+  "ui-ux/vercel-web-design-guidelines": {
     "repo": "https://github.com/vercel-labs/agent-skills.git",
     "subdir": "skills/web-design-guidelines",
     "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
-    "pulled": "2026-12-15"
+    "pulled": "2026-12-17",
+    "names": {
+      "web-design-guidelines": "vercel-web-design-guidelines"
+    }
+  },
+  "ui-ux/wshobson-responsive-design": {
+    "repo": "https://github.com/wshobson/agents.git",
+    "subdir": "plugins/ui-design/skills/responsive-design",
+    "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
+    "pulled": "2026-12-17",
+    "names": {
+      "responsive-design": "wshobson-responsive-design"
+    }
   }
 }

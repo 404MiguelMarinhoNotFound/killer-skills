@@ -3,6 +3,10 @@ name: azure-resource-lookup
 description: "List, find, and show Azure resources across subscriptions or resource groups. Handles prompts like \"list the websites in my subscription\", \"list my web apps\", \"show my app services\", \"list virtual machines\", \"list my VMs\", \"show storage accounts\", \"find container apps\", and \"what resources do I have\". USE FOR: list websites, list web apps, list app services, show websites in subscription, resource inventory, find resources by tag, tag analysis, orphaned resource discovery (not for cost analysis), unattached disks, count resources by type, cross-subscription lookup, and Azure Resource Graph queries. DO NOT USE FOR: deploying/changing resources (use azure-deploy), cost optimization (use cost-optimization from the optional azure-cost plugin), or non-Azure clouds."
 license: MIT
 metadata:
+  ks-source: https://github.com/microsoft/azure-skills.git#skills
+  ks-upstream-name: azure-resource-lookup
+  ks-commit: a3d98746a04f9da6fcf1ec436f007876f6751bbe
+  ks-via: killer-skills
   author: Microsoft
   version: "1.2.3"
 ---

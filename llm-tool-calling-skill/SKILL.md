@@ -1,5 +1,5 @@
 ---
-name: llm-tool-calling-safe-db-edit
+name: llm-tool-calling-skill
 description: Implement safe, auditable LLM tool-calling for database table editing on Databricks. Use when building AI agents that need to read/modify database tables, implementing tool-based database operations, ensuring safe LLM-driven data mutations, working with Databricks Agent Framework for database operations, or when you need preview-confirm-apply workflows for data changes.
 license: Apache-2.0
 metadata:

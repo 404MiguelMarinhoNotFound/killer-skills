@@ -3,6 +3,10 @@ name: databricks-serverless-migration-api
 description: "Migrate Databricks jobs to serverless through the Compute Migrations API and CLI, then track, review, and approve each migration. Use for automated job migrations managed by this service, scripts that start and track migrations, requests to inspect, revise, approve, or cancel migrations, and finding migration backups. For direct code or notebook edits and compatibility analysis, use databricks-serverless-migration."
 compatibility: Requires databricks CLI (>= v1.24.0) with the compute-migrations command group
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-serverless-migration-api
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.1.0"
   cli_command_groups: "compute-migrations"
 parent: databricks-core

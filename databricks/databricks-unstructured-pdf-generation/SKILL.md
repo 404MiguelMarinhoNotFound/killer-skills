@@ -3,6 +3,10 @@ name: databricks-unstructured-pdf-generation
 description: "Build RAG / unstructured-document evaluation datasets and demo documents (e.g. for a Genie Agent with an attached volume) on Databricks: generate synthetic PDFs locally, upload to Unity Catalog volumes, and pair each document with test questions for retrieval evaluation."
 compatibility: Requires databricks CLI (>= v1.0.0)
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-unstructured-pdf-generation
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.1.0"
 parent: databricks-core
 ---

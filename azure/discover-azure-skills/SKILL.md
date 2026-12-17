@@ -3,6 +3,10 @@ name: discover-azure-skills
 description: "Searches the Azure skills catalog and recommends installable agent skills by matching an Azure task to skill metadata and plugin installation guidance. WHEN: before starting any task that involves an Azure or Microsoft-cloud service, product, or data source, when no currently loaded skill or tool already covers it."
 license: MIT
 metadata:
+  ks-source: https://github.com/microsoft/azure-skills.git#skills
+  ks-upstream-name: discover-azure-skills
+  ks-commit: a3d98746a04f9da6fcf1ec436f007876f6751bbe
+  ks-via: killer-skills
   author: Microsoft
   version: "1.0.2"
 ---

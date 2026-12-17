@@ -1,5 +1,5 @@
 ---
-name: prompting-canon
+name: prompting-canon-skill
 description: Apply current prompt-engineering best practices from Anthropic (Claude Fable 5 / Opus 4.8 / Sonnet 5), OpenAI (GPT-5.6 family), and Google (Gemini 3.x). Use when crafting or improving prompts, debugging poor AI output, choosing reasoning/verbosity settings, designing agentic or tool-using workflows, or reviewing prompts before deployment. Also use when a prompt must handle ambiguous, metaphorical, or under-specified input and you need the model to reason like a domain expert — embedding "natural intelligence" via introspective triggers, self-audits, perspective shifts, and intent gut-checks rather than mechanical rule-following. Additionally, use this skill whenever someone asks to update or refresh it with up-to-date or latest model information — it carries a canonical vendor-documentation source map and refresh procedure (see "Keeping This Skill Current" and references/model-guides.md §0) so the model landscape is re-verified from official docs rather than memory.
 license: MIT
 metadata:

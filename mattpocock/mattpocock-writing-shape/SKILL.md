@@ -1,7 +1,12 @@
 ---
-name: writing-shape
+name: mattpocock-writing-shape
 description: "Writing, exploit: shape raw material into an article, paragraph by paragraph."
 disable-model-invocation: true
+metadata:
+  ks-source: https://github.com/mattpocock/skills.git#skills
+  ks-upstream-name: writing-shape
+  ks-commit: 61703f8f71d668e40369940cc95e0d758d02e67b
+  ks-via: killer-skills
 ---
 
 <what-to-do>

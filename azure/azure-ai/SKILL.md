@@ -3,6 +3,10 @@ name: azure-ai
 description: "Build and troubleshoot Azure AI Search, Speech, Document Intelligence, Content Understanding, Translator, Language, Vision, Face, Content Safety, and OpenAI apps. WHEN: vector/hybrid/semantic search, indexer, Speech SDK logs, session/result ID, transcription, TTS, OCR, CU/DI 401/RBAC, translation, glossary, CLU, LUIS, Image Analysis, API retirement."
 license: MIT
 metadata:
+  ks-source: https://github.com/microsoft/azure-skills.git#skills
+  ks-upstream-name: azure-ai
+  ks-commit: a3d98746a04f9da6fcf1ec436f007876f6751bbe
+  ks-via: killer-skills
   author: Microsoft
   version: "1.2.7"
 ---
@@ -13,7 +17,7 @@ metadata:
 
 | Request Scope | Route To |
 |---------------|----------|
-| Foundry projects, agents (Prompt/Hosted/Voice), model deployments (including GPT vision and language model prompting), fine-tuning, quota, project RBAC, Foundry VNet | `microsoft-foundry` |
+| Foundry projects, agents (Prompt/Hosted/Voice), model deployments (including GPT vision and language model prompting), fine-tuning, quota, project RBAC, Foundry VNet | `azure-microsoft-foundry` |
 | Foundry IQ knowledge bases and connectors | `foundry-iq` (separate `foundry-iq-skills` plugin; if absent, say so) |
 | Azure API Management AI Gateway policies (`llm-content-safety`, semantic cache, token limits) | `azure-aigateway` |
 | Classic AI Search, Speech SDK/REST/batch, Document Intelligence, Content Understanding, Translator, Azure Language (text analysis, CLU, question answering, LUIS migration), Azure Vision Image Analysis/Read, Face, standalone Content Safety, OpenAI SDK | Stay in `azure-ai` |

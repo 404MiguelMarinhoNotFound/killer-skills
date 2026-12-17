@@ -13,6 +13,10 @@ description: >-
   endpoints; use databricks-model-serving for that.
 compatibility: Requires databricks CLI (>= v1.11.0)
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-unity-gateway
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.1.0"
   cli_command_groups: "ai-gateway, account budgets"
 parent: databricks-core

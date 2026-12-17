@@ -8,7 +8,7 @@ token forms, SDK initialization and custom model expiry, use
 [request and access](request-and-access.md); for batch output storage, time to
 live, per-file failures and `404` lookups, use [batch jobs](batch-jobs.md).
 Route Microsoft Foundry Voice Agents (`kind: voice` / `azd ai agent`) to
-`microsoft-foundry`.
+`azure-microsoft-foundry`.
 
 ## Workflow
 

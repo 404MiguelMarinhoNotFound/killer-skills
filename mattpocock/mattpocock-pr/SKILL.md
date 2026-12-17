@@ -1,7 +1,11 @@
 ---
-name: pr
+name: mattpocock-pr
 description: "Use when writing a PR body."
 metadata:
+  ks-source: https://github.com/mattpocock/skills.git#skills
+  ks-upstream-name: pr
+  ks-commit: 61703f8f71d668e40369940cc95e0d758d02e67b
+  ks-via: killer-skills
   credits:
     skill: show-me
     author: Dex Horthy

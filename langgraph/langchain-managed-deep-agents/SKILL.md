@@ -1,6 +1,11 @@
 ---
 name: langchain-managed-deep-agents
 description: "Use when building, configuring, testing, migrating to, or deploying a LangSmith Managed Agent (called Managed Deep Agents in earlier docs) with the mda CLI (Python or TypeScript), or working from a LangSmith Studio export."
+metadata:
+  ks-source: https://github.com/langchain-ai/langchain-skills.git#skills
+  ks-upstream-name: langchain-managed-deep-agents
+  ks-commit: 104ef73e27066c3eaaa1a8f5bc5fe44aed4c9aca
+  ks-via: killer-skills
 ---
 
 # Managed Agents

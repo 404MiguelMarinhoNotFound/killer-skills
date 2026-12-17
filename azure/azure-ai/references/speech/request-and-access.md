@@ -4,7 +4,7 @@ For Speech REST or SDK calls that fail with `400`/`401`/`403`/`404` or SDK
 `ConnectionFailure` after a custom domain, private endpoint, network rule or
 Microsoft Entra ID change, and for custom speech endpoints that silently lost
 accuracy. Batch job storage and lookups: [batch jobs](batch-jobs.md). SDK
-logs: [diagnostics](diagnostics.md). Voice agents: `microsoft-foundry`.
+logs: [diagnostics](diagnostics.md). Voice agents: `azure-microsoft-foundry`.
 
 ## Workflow
 

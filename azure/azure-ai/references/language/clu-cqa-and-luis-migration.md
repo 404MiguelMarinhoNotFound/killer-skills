@@ -3,7 +3,7 @@
 For CLU and orchestration prediction errors, custom question answering (CQA)
 projects, and apps or bots that still call LUIS or QnA Maker. Text analysis
 limits: [runtime and limits](runtime-and-limits.md). Building agents or
-prompting models in Foundry: `microsoft-foundry`.
+prompting models in Foundry: `azure-microsoft-foundry`.
 
 ## LUIS and QnA Maker are retired
 

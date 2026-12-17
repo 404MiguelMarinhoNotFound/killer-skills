@@ -6,6 +6,11 @@ description: >-
   Use for wrong answers, missing tool calls, new business rules, or context and
   token-cost optimization. Diagnose first, prove a regression fails, implement
   the smallest fix, and verify it passes without breaking existing behavior.
+metadata:
+  ks-source: https://github.com/mlflow/skills.git
+  ks-upstream-name: mlflow-agent-improvement
+  ks-commit: 6a141c1ddf3e7bb1d2afa53047b22fb3090d0f20
+  ks-via: killer-skills
 ---
 
 # Fix agent behavior

@@ -41,12 +41,12 @@ After architecture planning, research each selected component to gather best pra
 | Durable Task Scheduler | [Durable Task Scheduler](services/durable-task-scheduler/README.md) | — |
 | **Security & Identity** | | |
 | Key Vault | [Key Vault](services/key-vault/README.md) | `azure-keyvault-expiration-audit` |
-| Managed Identity | — | `entra-app-registration` |
+| Managed Identity | — | `azure-entra-app-registration` |
 | **Observability** | | |
-| Application Insights | [App Insights](services/app-insights/README.md) | `appinsights-instrumentation` (invoke for instrumentation) |
+| Application Insights | [App Insights](services/app-insights/README.md) | `azure-appinsights-instrumentation` (invoke for instrumentation) |
 | Log Analytics | — | `azure-observability`, `azure-kusto` |
 | **AI Services** | | |
-| Azure OpenAI | [Foundry](services/foundry/README.md) | `microsoft-foundry` (invoke for AI patterns and model guidance) |
+| Azure OpenAI | [Foundry](services/foundry/README.md) | `azure-microsoft-foundry` (invoke for AI patterns and model guidance) |
 | AI Search | — | `azure-ai` (invoke for search configuration) |
 
 ## Research Instructions
@@ -81,8 +81,8 @@ Invoke related skills for specialized scenarios:
 | Using Azure Functions | Stay in **azure-prepare** — load [selection.md](services/functions/templates/selection.md) → Follow [composition.md](services/functions/templates/recipes/composition.md) algorithm |
 | PostgreSQL with passwordless auth | Handle directly without a separate skill |
 | Need detailed security hardening | Handle directly with service-specific security guidance and platform best practices |
-| Setting up App Insights instrumentation | `appinsights-instrumentation` |
-| Building AI applications | `microsoft-foundry` |
+| Setting up App Insights instrumentation | `azure-appinsights-instrumentation` |
+| Building AI applications | `azure-microsoft-foundry` |
 | Estimate a planned deployment's cost | `cost-estimation` from the separately installed `azure-cost` plugin |
 
 **Skill/Reference Invocation Pattern:**
@@ -132,7 +132,7 @@ Add research findings to `.azure/deployment-plan.md` under a `## Research Summar
 
 ### AI Application
 
-1. Invoke: `microsoft-foundry` (AI patterns and best practices)
+1. Invoke: `azure-microsoft-foundry` (AI patterns and best practices)
 2. Load: [services/container-apps/README.md](services/container-apps/README.md) → [bicep.md](services/container-apps/bicep.md) or [terraform.md](services/container-apps/terraform.md)
 3. Load: [services/cosmos-db/README.md](services/cosmos-db/README.md) → [partitioning.md](services/cosmos-db/partitioning.md) (vector storage)
 4. Review Key Vault and Foundry references directly for API key management

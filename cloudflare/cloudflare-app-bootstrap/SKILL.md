@@ -1,6 +1,11 @@
 ---
 name: cloudflare-app-bootstrap
 description: Get a Cloudflare Workers app to a working local request by connecting its bindings, secrets, and initial data, then verifying real application behavior. Use for app setup or onboarding after the project exists; use frameworks-on-cloudflare or cf-cli to create or configure the project, and wrangler or cf-cli for isolated commands.
+metadata:
+  ks-source: https://github.com/cloudflare/skills.git#skills
+  ks-upstream-name: cloudflare-app-bootstrap
+  ks-commit: 7d75cd65aafa46b251bbf1eb1ec935a6fd924660
+  ks-via: killer-skills
 ---
 
 # Cloudflare App Bootstrap
@@ -11,7 +16,7 @@ Take the project from its current state to a working local request that exercise
 
 Inspect the app directory, lockfile, scripts, framework and adapter versions, Cloudflare configuration (`cloudflare.config.ts`, or a Wrangler configuration file), and existing setup instructions. In a monorepo, identify the application root before installing or generating files. Install from the existing lockfile and reuse the project's dependency and configuration conventions.
 
-If the project has no Cloudflare configuration yet, set it up first with the `frameworks-on-cloudflare` skill for a framework app, or the `cf-cli` skill otherwise. Identify the source of any framework-generated configuration and edit that source. Do not replace a working app with a starter to resolve a configuration problem.
+If the project has no Cloudflare configuration yet, set it up first with the `frameworks-on-cloudflare` skill for a framework app, or the `cloudflare-cf-cli` skill otherwise. Identify the source of any framework-generated configuration and edit that source. Do not replace a working app with a starter to resolve a configuration problem.
 
 ## Connect only the resources the app needs
 

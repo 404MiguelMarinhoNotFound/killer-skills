@@ -14,6 +14,10 @@ description: >-
   patterns, or advanced SQL features on Databricks.
 compatibility: Requires databricks CLI (>= v1.0.0)
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-dbsql
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.1.0"
   project_files: "*.sql, */*.sql"
 parent: databricks-core

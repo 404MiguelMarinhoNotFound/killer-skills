@@ -1,6 +1,11 @@
 ---
 name: langchain-build-agent
 description: "Provides the latest guidance for building or modifying LLM applications with the LangChain open source libraries: Deep Agents, LangGraph, and LangChain, including how the libraries best fit together. The stack evolves quickly, so it's important to verify prior knowledge against this guidance. Also covers when LangSmith Managed Agents (formerly Managed Deep Agents) fits."
+metadata:
+  ks-source: https://github.com/langchain-ai/langchain-skills.git#skills
+  ks-upstream-name: langchain-build-agent
+  ks-commit: 104ef73e27066c3eaaa1a8f5bc5fe44aed4c9aca
+  ks-via: killer-skills
 ---
 
 # Build and modify LangChain applications

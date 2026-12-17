@@ -1,6 +1,11 @@
 ---
 name: cloudflare-email-service
 description: Implement or troubleshoot Cloudflare Email Sending and Email Routing integrations and their delivery configuration.
+metadata:
+  ks-source: https://github.com/cloudflare/skills.git#skills
+  ks-upstream-name: cloudflare-email-service
+  ks-commit: 7d75cd65aafa46b251bbf1eb1ec935a6fd924660
+  ks-via: killer-skills
 ---
 
 # Cloudflare Email Service

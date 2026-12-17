@@ -1,6 +1,11 @@
 ---
 name: langchain-eval-engineering
 description: Inspect an agent repository and optional traces, interview the user, write reviewed Task Specs, build and audit Harbor tasks, and bootstrap reusable project World Knowledge Skills. Use for agent evals, benchmark design, Task generation, controlled Environments, synthetic data, Verifiers, Harbor runs, calibration, or continuous benchmark maintenance.
+metadata:
+  ks-source: https://github.com/langchain-ai/langchain-skills.git#skills
+  ks-upstream-name: langchain-eval-engineering
+  ks-commit: 104ef73e27066c3eaaa1a8f5bc5fe44aed4c9aca
+  ks-via: killer-skills
 ---
 
 # Eval Engineering

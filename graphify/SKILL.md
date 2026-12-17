@@ -1,6 +1,11 @@
 ---
 name: graphify
 description: "Use for any question about a codebase, its architecture, file relationships, or project content — especially when graphify-out/ exists, where the existing graph should answer the question before any raw file search. Turns any input (code, docs, papers, images, videos) into a persistent knowledge graph with god nodes, community detection, and query/path/explain tools."
+metadata:
+  ks-source: https://github.com/Graphify-Labs/graphify.git#graphify
+  ks-upstream-name: graphify
+  ks-commit: 08d047a1e1e3f6fb7369e866bc8e335aeb48feb3
+  ks-via: killer-skills
 ---
 
 # /graphify

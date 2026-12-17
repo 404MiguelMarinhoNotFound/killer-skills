@@ -3,6 +3,10 @@ name: databricks-lakeflow-connect
 description: "Lakeflow Connect managed ingestion into Unity Catalog from databases (SQL Server, PostgreSQL, MySQL, Oracle) by CDC or query-based. Use when creating, running or debugging these pipelines."
 compatibility: Requires databricks CLI (>= v1.2.0)
 metadata:
+  ks-source: https://github.com/databricks/databricks-agent-skills.git#skills
+  ks-upstream-name: databricks-lakeflow-connect
+  ks-commit: a68c22ea3c83fa3e2dfe8fdd95ea8d70214dd1af
+  ks-via: killer-skills
   version: "0.3.0"
 parent: databricks-core
 ---

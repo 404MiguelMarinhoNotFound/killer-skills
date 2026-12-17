@@ -3,7 +3,7 @@
 For classic Azure AI Search (`Microsoft.Search/searchServices`) index schemas,
 vector/hybrid/semantic queries, indexer/skillset errors and Azure Monitor logs.
 Route **Foundry IQ knowledge bases and connectors** to `foundry-iq`, and generic
-Foundry agent creation to `microsoft-foundry`.
+Foundry agent creation to `azure-microsoft-foundry`.
 
 ## Workflow
 

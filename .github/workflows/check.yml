@@ -1,0 +1,58 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      POWERSHELL_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pester 5
+        shell: pwsh
+        run: |
+          if (-not (Get-Module -ListAvailable Pester | Where-Object { $_.Version -ge [version]'5.5' })) {
+            Install-Module Pester -MinimumVersion 5.5 -Force -SkipPublisherCheck -Scope CurrentUser
+          }
+
+      - name: Check skills
+        shell: pwsh
+        run: ./install.ps1 -Check
+
+      - name: Tests (PowerShell 7)
+        shell: pwsh
+        run: Invoke-Pester tests -CI
+
+      - name: Tests (Windows PowerShell 5.1)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          Install-Module Pester -MinimumVersion 5.5 -Force -SkipPublisherCheck -Scope CurrentUser
+          Import-Module Pester -MinimumVersion 5.5
+          Invoke-Pester tests/Install.Tests.ps1 -CI
+
+      - name: install.ps1 on Windows PowerShell 5.1
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          powershell -NoProfile -File install.ps1 -Check
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          $h = Join-Path $env:RUNNER_TEMP 'home with space'
+          powershell -NoProfile -File install.ps1 -HomeDir $h -Target claude
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (-not (Test-Path (Join-Path $h '.claude\skills\superpowers-brainstorming\SKILL.md'))) { throw 'skill not installed' }
+          powershell -NoProfile -File install.ps1 -HomeDir $h -Uninstall -Target claude
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          if (Test-Path (Join-Path $h '.claude\skills\superpowers-brainstorming')) { throw 'skill not removed' }
+          if (-not (Test-Path 'superpowers\superpowers-brainstorming\SKILL.md')) { throw 'uninstall touched the repo' }
+
+      - name: UI-UX router
+        run: python ui-ux-router/scripts/check_index.py
