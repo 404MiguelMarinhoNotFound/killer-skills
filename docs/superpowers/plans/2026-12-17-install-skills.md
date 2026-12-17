@@ -46,6 +46,9 @@
 | `targets.local.json` | Per-machine overrides (git-ignored, optional). |
 | `tests/Naming.Tests.ps1`, `tests/Pull.Tests.ps1`, `tests/Install.Tests.ps1`, `tests/Cli.Tests.ps1` | Pester 5 tests. |
 | `tools/migrate-router-names.py` | One-off: rewrites `ui-ux-router` to the new names using the lock's rename maps. Deleted in the same task after use. |
+| `bootstrap.ps1` | One-command setup: clone to, or pull, `~/.killer-skills`, run the install, offer the hook. |
+| `docs/install.md`, `docs/maintaining.md`, `AGENTS.md`, `CLAUDE.md` | Docs for people and LLMs. |
+| `tests/Bootstrap.Tests.ps1` | Bootstrap tests. |
 | `.github/workflows/check.yml` | CI: `install.ps1 -Check`, Pester, and `check_index.py` on ubuntu-latest and windows-latest. |
 | `sources.json`, `sources.lock.json`, `.gitignore`, `README.md` (modify) | Labels, renamed keys, ignore for `targets.local.json`, docs. |
 
@@ -398,6 +401,7 @@ Normalization, run after the existing layout step for each entry, in this order:
 
     After the targets, print each `Find-PluginOverlap` result as `note: <entry> also comes from a Claude Code plugin; add it to skip.claude to avoid loading it twice`.
   - **`-WhatIf`:** the same output, prefixed with `would:`. Changes nothing.
+  - **`-Json`:** prints only one JSON document to stdout: `{ "ok": bool, "skipped": [{"name","problems"}], "targets": [{"name","path","active","detectedBy","added","updated","removed","conflicts","actions":[{"kind","name","reason"}]}], "notes": [string] }`. It works with `-WhatIf` and `-Check`, and exit codes are unchanged.
   - **`-List`:** a table with the columns `Name`, `Source` (`ks-source`, or `local`), `Commit` (7 characters), and `Installed in` (comma-separated target names whose record contains the name).
   - **`-InstallHook`:** writes `.git/hooks/post-merge`, LF line endings, executable on non-Windows (`chmod +x`):
     ```sh
@@ -415,6 +419,7 @@ Normalization, run after the existing layout step for each entry, in this order:
   - `-Check ignores listed names`: the same fixture, with that skill's name in `checkIgnore`, exits 0 and prints `(ignored)`.
   - `default run output`: with `~/.claude` present, the output matches `^claude +.*\+3 added`, and agents prints `agents not detected, skipped`.
   - `-WhatIf creates nothing`.
+  - `-Json parses`: `ConvertFrom-Json` on the output gives `targets[0].added -eq 3` for claude.
   - `-List shows targets`: after the install, the `y-c` row contains `claude`.
   - `-InstallHook writes an executable hook containing '# killer-skills'`, and a second run is idempotent.
   - `-InstallHook refuses a foreign hook`.
@@ -446,23 +451,81 @@ Normalization, run after the existing layout step for each entry, in this order:
 
 ---
 
-### Task 10: CI and README
+### Task 10: bootstrap.ps1
 
 **Files:**
-- Create: `.github/workflows/check.yml`
+- Create: `bootstrap.ps1`
+- Test: `tests/Bootstrap.Tests.ps1`
+
+**Interfaces:**
+- Consumes: `install.ps1` (Task 8), and its `-InstallHook` and `-HomeDir`.
+- Produces: `bootstrap.ps1 [-Repo <url>] [-Dir <path>] [-Hook] [-NoHook] [-WhatIf] [-HomeDir <path>]`.
+  - Defaults: `-Repo https://github.com/404MiguelMarinhoNotFound/killer-skills.git`, `-Dir <HomeDir>/.killer-skills`, `-HomeDir` the user profile. `-HomeDir` is passed through to `install.ps1`.
+  - It must work when piped through `iex`, so it uses no `$PSScriptRoot`.
+  - Steps:
+    1. If there's no `git`, throw `git is not installed; install it and run this again`.
+    2. If `Dir` is missing, `git clone --quiet <Repo> <Dir>`.
+    3. If it exists, has a `.git`, and `git -C Dir remote get-url origin` matches `Repo` (compared with `.git`, case and trailing `/` ignored), run `git -C Dir pull --ff-only --quiet`. If the pull fails, throw `could not update <Dir>: <git output>; resolve it there and run this again`.
+    4. If it exists otherwise, throw `<Dir> exists and is not a clone of <Repo>; move it or pass -Dir`.
+    5. Run `& <pwsh-or-powershell> -NoProfile -File <Dir>/install.ps1 [-WhatIf] -HomeDir …` and pass its exit code through.
+    6. Hook: `-Hook` runs `install.ps1 -InstallHook`; `-NoHook` does nothing. Otherwise, if interactive (`[Environment]::UserInteractive` and `-not [Console]::IsInputRedirected`), ask `Sync skills automatically after every git pull? [Y/n]`. If not interactive, print `to sync after every git pull, run: pwsh <Dir>/install.ps1 -InstallHook`.
+    7. Last line: `killer-skills ready: <Dir> at <short commit>`.
+- [ ] **Step 1: Write the failing tests**, using a fixture bare repo in `TestDrive:` (with a space in the path) that holds a minimal `install.ps1` stub, which writes a marker file and its args:
+  - `fresh clone` creates Dir and runs install.
+  - `re-run pulls`: push a new commit to the fixture, re-run, and the clone's HEAD equals the new commit.
+  - `foreign dir refused`.
+  - `different origin refused`.
+  - `non-interactive never prompts`: run with stdin redirected and without `-Hook`/`-NoHook`; it finishes and prints the `-InstallHook` hint.
+  - `-Hook installs the hook`: the stub receives `-InstallHook`.
+  - `works via scriptblock`: `& ([scriptblock]::Create((Get-Content -Raw bootstrap.ps1))) -Repo <fixture> -Dir <d> -NoHook` succeeds.
+- [ ] **Step 2: Run** `pwsh -NoProfile -c "Invoke-Pester tests/Bootstrap.Tests.ps1 -Output Detailed"`. Expect FAIL.
+- [ ] **Step 3: Implement** `bootstrap.ps1`.
+- [ ] **Step 4: Run.** Expect PASS.
+- [ ] **Step 5: Commit** with the message `bootstrap: one-command setup and update`.
+
+---
+
+### Task 11: CI and docs
+
+**Files:**
+- Create: `.github/workflows/check.yml`, `docs/install.md`, `docs/maintaining.md`, `AGENTS.md`, `CLAUDE.md`
 - Modify: `README.md`
 
 - [ ] **Step 1: Write `check.yml`.** It runs on push and pull_request, with a matrix of `ubuntu-latest` and `windows-latest`. Steps: checkout; on windows `Install-Module Pester -MinimumVersion 5.5 -Force -SkipPublisherCheck`; `pwsh -NoProfile -File install.ps1 -Check`; `pwsh -NoProfile -c "Invoke-Pester tests -CI"`; `python ui-ux-router/scripts/check_index.py`. Add one windows-only step, `powershell -NoProfile -c "Invoke-Pester tests/Install.Tests.ps1 -CI"`, so Windows PowerShell 5.1 is covered.
-- [ ] **Step 2: Update the README.**
-  - Replace the "Using the skills → By hand" bullet with an **Install** section: clone anywhere; `pwsh ./install.ps1`; what gets detected; `-WhatIf`, `-List`, `-Uninstall`, `-InstallHook`; and `targets.local.json`.
-  - Add a **Naming** paragraph: `<label>-<skill>` for pulled skills, bare names for local ones, provenance in `ks-*` metadata.
-  - Update the `sources.json` field table: add `label` and `flatten`, remove `prefix`, reword `names`.
-- [ ] **Step 3: Verify:** run `pwsh -NoProfile -c "Invoke-Pester tests -CI"` and `pwsh ./install.ps1 -Check` locally. Both exit 0.
-- [ ] **Step 4: Commit and push** with the message `ci and docs for install`, using `git push -u origin claude/elegant-franklin-k62t1p`.
+- [ ] **Step 2: Write `docs/install.md`**, for people and LLMs. Every instruction is a literal command, with no "e.g." and no placeholders except `<your-fork-url>`. Sections:
+  1. **Quick start**: the one-liner for Windows (`irm … | iex`) and for macOS/Linux (`pwsh -c "irm … | iex"`), then a sample of the successful output.
+  2. **What it changes**: `~/.killer-skills`, `~/.claude/skills`, `~/.agents/skills`, the record file and the hook. Nothing else is touched.
+  3. **Verify**: `pwsh ~/.killer-skills/install.ps1 -List`, and `-Json` with the fields to check (`ok`, `targets[].active`, `conflicts`).
+  4. **Update**: re-run the one-liner, or `git -C ~/.killer-skills pull` with the hook installed.
+  5. **Remove**: `install.ps1 -Uninstall`, then delete `~/.killer-skills`.
+  6. **Options**: every `install.ps1` and `bootstrap.ps1` parameter in a table, `targets.local.json` with an example, and what detection checks.
+  7. **Exit codes**: 0 success; 1 for a check failure or error. The hook always exits 0.
+  8. **Troubleshooting**, as a table of symptom, cause and command:
+     - `conflicts` (`-Adopt`);
+     - an agent not detected (`targets.local.json` with `state: on`);
+     - skills not showing in Codex or Copilot (`mode: copy`);
+     - a pull that didn't sync (`-InstallHook`, or the branch isn't `main`);
+     - `could not update` (resolve it in `~/.killer-skills`);
+     - a skill duplicated by a plugin (`skip`).
+- [ ] **Step 3: Write `docs/maintaining.md`.** Move the README's "Maintaining this repo" section here unchanged, then update the field table: add `label` and `flatten`, remove `prefix`, reword `names`, and add the naming rule with its examples table from the spec.
+- [ ] **Step 4: Write `AGENTS.md`** (under 40 lines):
+  - what the repo is;
+  - layout: families are folders, each skill is a folder named `<label>-<skill>`, and local skills have bare names;
+  - **rules**:
+    - to install, update or remove these skills on a machine, follow `docs/install.md`;
+    - never hand-edit a pulled folder; change `sources.json` and run `pwsh ./pull.ps1 <key>`;
+    - local skills are listed under `local` in `sources.json`;
+    - run `pwsh ./install.ps1 -Check` and `Invoke-Pester tests` before committing;
+    - UI-UX changes need `python ui-ux-router/scripts/check_index.py` to pass.
+
+  Write `CLAUDE.md` as the single line `@AGENTS.md`.
+- [ ] **Step 5: Rewrite `README.md`** as: title and one-paragraph intro; **Quick start** (the one-liner, linking to `docs/install.md`); **Update / Remove** (2 lines each); **What's inside** (the current families table, with names updated); **Naming** (one paragraph with 3 examples); **Maintaining** (2 lines, linking to `docs/maintaining.md`).
+- [ ] **Step 6: Verify:** `pwsh -NoProfile -c "Invoke-Pester tests -CI"` and `pwsh ./install.ps1 -Check` both exit 0, and `grep -c "irm https://raw.githubusercontent.com/404MiguelMarinhoNotFound/killer-skills/main/bootstrap.ps1" README.md docs/install.md` is at least 1 in each.
+- [ ] **Step 7: Commit and push** with the message `ci and docs: quick start, install guide, AGENTS.md`, using `git push -u origin claude/elegant-franklin-k62t1p`.
 
 ---
 
 ## Left for the user, on the real machine (not tasks here)
 
-- On Windows, run `pwsh ./install.ps1 -WhatIf`, then `pwsh ./install.ps1`, and confirm Claude Code, Codex and Copilot each show `superpowers-brainstorming`. If Codex or Copilot doesn't discover junctions, set `"mode": "copy"` for `agents` in `targets.local.json` and re-run.
+- On Windows, run the Quick start one-liner from the README (or `pwsh ./install.ps1 -WhatIf`, then `pwsh ./install.ps1`), and confirm Claude Code, Codex and Copilot each show `superpowers-brainstorming`. If Codex or Copilot doesn't discover junctions, set `"mode": "copy"` for `agents` in `targets.local.json` and re-run.
 - `pwsh ./install.ps1 -InstallHook` to opt in to syncing on `git pull`.

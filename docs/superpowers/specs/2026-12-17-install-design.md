@@ -170,7 +170,30 @@ It runs on Windows PowerShell 5.1 and PowerShell 7+, like `pull.ps1`. Output is 
 - `-InstallHook` writes `.git/hooks/post-merge` only (no `post-checkout`), so a plain `git pull` syncs too. The hook syncs only when the default branch is checked out, so switching to a feature branch or an old commit never strips skills from the agents. A hook failure prints a warning and never fails the git operation. A manual run on another branch works, but warns first. The hooks are opt-in and local, so nothing is committed into `.git`.
 - With links, edits and updates to existing skills show up immediately. The sync only matters for added and removed skills.
 
-### 8. Tests
+### 8. Setup in one command, and docs an LLM can follow (decided)
+
+**`bootstrap.ps1`**, run from GitHub with one line:
+
+```powershell
+irm https://raw.githubusercontent.com/404MiguelMarinhoNotFound/killer-skills/main/bootstrap.ps1 | iex
+```
+
+1. It needs `git`.
+2. If `~/.killer-skills` doesn't exist, it clones the repo there. If it's already a clone of the same repo, it runs `git pull --ff-only`. If it's anything else, it stops and explains.
+3. It runs `install.ps1`.
+4. It offers the git hook: `-Hook` installs it, `-NoHook` skips it, and otherwise it asks, but **only if the session is interactive**. A non-interactive run, such as an LLM running it, never waits for input. It prints the command to run instead.
+
+Re-running the same line is how you update. `-Repo <url>` (for forks) and `-Dir <path>` change the defaults. With `irm | iex`, parameters are passed as `& ([scriptblock]::Create((irm <url>))) -Hook`.
+
+**Docs:**
+- `README.md`: a short, task-shaped page with Quick start, Update / Remove, What's inside, Naming and Maintaining.
+- `docs/install.md`: written so an LLM can follow it without guessing. It has the exact commands per OS, what success prints, exit codes, how to verify (`install.ps1 -List`), and a troubleshooting table (symptom, cause, command).
+- `docs/maintaining.md`: `pull.ps1`, the `sources.json` fields, and adding a skill (moved out of the README).
+- `AGENTS.md` at the repo root: what the repo is, the rule that an agent asked to install, update or remove these skills follows `docs/install.md`, and the rule that pulled folders are never hand-edited.
+- `CLAUDE.md`: one line, `@AGENTS.md`.
+- `install.ps1 -Json`: prints the result as JSON (per target: added, removed and conflicts, plus skipped skills), so an agent can check the outcome without parsing text.
+
+### 9. Tests
 
 Pester tests, run against temporary folders, never real home folders:
 
@@ -208,4 +231,3 @@ The checker runs over the real repo in CI.
 - Verify on the real machine, with a throwaway probe skill: whether Codex and Copilot discover linked skills in `~/.agents/skills` (otherwise set that target to `copy`), and whether Claude Code follows junctions.
 - The exact format of the record file, and the hashing method for copies.
 - Wording of the output.
-- The README section on installing, which replaces the current "By hand" bullet.
