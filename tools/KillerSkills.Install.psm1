@@ -82,6 +82,10 @@ function Get-DefaultHome {
 }
 
 function Expand-HomePath([string]$Path, [string]$HomeDir) {
+    # Windows PowerShell 5.1 (.NET Framework) throws "Illegal characters in path" for
+    # wildcards in GetFullPath, while PowerShell 7 accepts them. Refuse them everywhere,
+    # so a caller that passes a pattern fails in every test run, not only on 5.1.
+    if ($Path.IndexOfAny([char[]]@('*', '?')) -ge 0) { throw "Expand-HomePath got a wildcard pattern: $Path" }
     $p = $Path
     if ($p -eq '~') { $p = $HomeDir }
     elseif ($p.StartsWith('~/') -or $p.StartsWith('~\')) { $p = Join-Path $HomeDir $p.Substring(2) }
@@ -108,9 +112,11 @@ function Test-DetectSign($Sign, [string]$HomeDir) {
     }
     $glob = Get-JsonProperty $Sign 'glob'
     if ($glob) {
-        $full = Expand-HomePath $glob $HomeDir
-        $parent = Split-Path $full -Parent
-        $leaf = Split-Path $full -Leaf
+        # Only the folder part is a path; the last part is a pattern for -Filter.
+        $cut = $glob.LastIndexOfAny([char[]]@('/', '\'))
+        if ($cut -lt 0) { return $null }
+        $parent = Expand-HomePath $glob.Substring(0, $cut) $HomeDir
+        $leaf = $glob.Substring($cut + 1)
         if ((Test-Path -LiteralPath $parent -PathType Container) -and
             @(Get-ChildItem -LiteralPath $parent -Filter $leaf -Force -ErrorAction SilentlyContinue).Count -gt 0) {
             return "glob $glob"
